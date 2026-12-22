@@ -1,4 +1,4 @@
-# User Guide: Speech Sound Studio v1.0.0
+# User Guide: Speech Sound Studio v1.1.0
 
 ## From start to finish
 1. Open **Safety** and check whether you should see a professional first.
@@ -20,12 +20,15 @@
 | 10 Review | Progress, home plan, print |
 
 5. Press **✓ Good** or **✗ Not yet** after each try. A step is met at 80% or better on
-   20+ tries on each of your two most recent practice days for that step.
+   20+ tries on each of your two most recent days with at least 20 tries for that step.
+
+**Home** shows your streak and a Continue button. Colored tile edges mean: orange, marked
+in screening; blue, started; green, a step is met. **◐** switches light and dark.
 
 ## Tools
 - **Animation:** pause, slow down, or drag the slider.
 - **Mirror:** shows your camera beside the diagram.
-- **Record:** up to 30 seconds, then listen back. Discarded when you leave the sound.
+- **Record:** up to 30 seconds, then listen back. Kept while you move between steps; discarded when you leave the sound.
 - **Progress:** export or import a backup, or erase everything.
 
 Voices come from your device and vary in quality. If there is no sound, install an

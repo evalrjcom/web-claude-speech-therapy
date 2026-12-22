@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Verify (or --fix) the CSP script hash and version consistency for v1.0.0."""
+"""Verify (or --fix) the CSP script hash and version consistency for v1.1.0."""
 import base64, hashlib, pathlib, re, sys
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 APP = ROOT / f"speech_therapy_v{VERSION}.html"
 
@@ -19,7 +19,7 @@ def main() -> int:
         else:
             errors.append("CSP hash is stale (run with --fix)")
     names = [APP, ROOT / "index.html", ROOT / "README.md", ROOT / f"docs/USER_GUIDE_v{VERSION}.md",
-             ROOT / f"docs/DEVELOPER_GUIDE_v{VERSION}.md"]
+             ROOT / f"docs/DEVELOPER_GUIDE_v{VERSION}.md", ROOT / f"docs/ROADMAP_v{VERSION}.md"]
     for path in names:
         found = set(re.findall(r"(?:\bv|_v)(\d+\.\d+\.\d+)", path.read_text(encoding="utf-8")))
         if found != {VERSION}:

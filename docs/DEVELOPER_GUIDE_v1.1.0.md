@@ -1,6 +1,6 @@
-# Developer Guide: Speech Sound Studio v1.0.0
+# Developer Guide: Speech Sound Studio v1.1.0
 
-One self-contained file, `speech_therapy_v1.0.0.html`. No dependencies or build step.
+One self-contained file, `speech_therapy_v1.1.0.html`. No dependencies or build step.
 
 ## Layout of the script
 | Part | Purpose |
@@ -10,13 +10,14 @@ One self-contained file, `speech_therapy_v1.0.0.html`. No dependencies or build 
 | `PROBLEMS` | Problem finder mapping |
 | `frames`, `mouthView` | Animation timeline and SVG rendering |
 | `sanitize` | Validates all stored or imported progress |
-| `route` | Hash router; runs cleanups (animation, camera, mic) |
+| `update` | Reload, change, save: use it for every write |
+| `route` | Hash router; step changes redraw only `#panel`, other moves run cleanups |
 
 ## After any script edit
 The CSP allows only the script whose SHA-256 it lists:
 
-    python3 tools/check_v1.0.0.py --fix   # rewrite the hash
-    python3 tools/check_v1.0.0.py         # verify hash and version names
+    python3 tools/check_v1.1.0.py --fix   # rewrite the hash
+    python3 tools/check_v1.1.0.py         # verify hash and version names
 
 ## Releasing a new version
 Rename the app, both guides and the check tool to the new version. Update every in-file

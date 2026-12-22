@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.1.0 (2026-12-21)
+### Fixed
+- Recording and camera were lost when changing steps
+- A met step reverted when a new practice day started
+- A malformed backup could erase all progress; import now asks first
+- Two open tabs could overwrite each other's progress
+- Unreadable saved data was overwritten
+- Search found nothing for "ee" or "lisp"
+- "Play word" stopped working after answering in the listening game
+- First spoken word could use an online voice while voices were loading
+- Camera stayed on in a hidden tab, or after failing to start
+- "Clear answers" did not ask first; "forehead" removed from /h/ words
+### Added
+- Redesigned interface: phone tab bar, dashboard, dark mode toggle, progress bars,
+  status colors, search suggestions, diagram key, listening rounds of 10
+
 ## 1.0.0 (2026-12-21)
 - Initial release: vowels, diphthongs, r-colored vowels, consonants and blends
 - Animated side and front mouth diagrams
