@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-E+kyQS9tFTIWZq8MyaZb2cZoMz2vto6cWBGvZmsU4oI='; style-src 'unsafe-inline'; media-src blob: mediastream:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Hq1BwrqEVngWMIrWzYAFLLZpzMOXjKinhMgnOvnolIc='; style-src 'unsafe-inline'; media-src blob: mediastream:; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Speech Sound Studio v1.2.0</title>
-<!-- speech_therapy_v1.2.0.html -->
+<title>Speech Sound Studio v1.3.0</title>
+<!-- speech_therapy_v1.3.0.html -->
 <style>
-/* v1.2.0 UI: new design system, manual dark mode, bottom tab bar on phones */
+/* 1.1.0 UI: new design system, manual dark mode, bottom tab bar on phones */
 :root{--bg:#f3f5fb;--card:#fff;--ink:#141c2e;--dim:#566079;--line:#dde3f0;--brand:#3454d1;--brand2:#6d3fd1;--on:#fff;--tongue:#e8707f;--lip:#c8485f;--soft:#e9a0a8;--ok:#14804a;--no:#c0392b;--shadow:0 1px 2px #10182812,0 6px 18px #1018280d;color-scheme:light}
 :root[data-theme=dark]{--bg:#0d1220;--card:#171e2e;--ink:#e9edf7;--dim:#a6b0c6;--line:#2b354d;--brand:#93adff;--brand2:#b79cff;--on:#0d1220;--ok:#4ccf8a;--no:#ff8578;--shadow:none;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(66px + env(safe-area-inset-bottom))}
@@ -47,11 +47,24 @@ table{border-collapse:collapse;width:100%;margin-bottom:12px}td,th{border-bottom
 .screenrow{display:grid;grid-template-columns:3.5em 1fr auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
 details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}summary{cursor:pointer;font-weight:600}details .grid{margin-top:10px}
 .tipblock ul{margin-bottom:4px;padding-left:20px}.tipblock p{margin-top:0;overflow-wrap:anywhere}
-.views{display:grid;grid-template-columns:2fr 1fr;gap:8px}figure{margin:0;text-align:center}svg{width:100%;height:auto}figcaption{font-size:.8rem;color:var(--dim)}
-.legend{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;font-size:.75rem;color:var(--dim)}.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}.k-tongue::before{background:var(--tongue)}.k-lips::before{background:var(--lip)}.k-air::before{background:#2f9be0}.k-soft::before{background:var(--soft)}
-.head,.wall{fill:none;stroke:var(--dim);stroke-width:2.5}.cavity{fill:var(--line);opacity:.5}.bone{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round}
-.soft{fill:var(--soft);stroke:var(--lip)}.tongue{fill:var(--tongue);stroke:var(--lip);stroke-width:2}.lip{fill:var(--lip)}.hole{fill:#3a1620}
-.tooth{fill:#fff;stroke:#7a8193}.folds{fill:none;stroke:var(--lip);stroke-width:4}.air{fill:#2f9be0;opacity:.85}.lbl{font-size:11px;fill:var(--dim)}
+/* 1.3.0: high-definition diagrams */
+.views{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}figure{margin:0;text-align:center}svg{width:100%;height:auto}figcaption{font-size:.8rem;color:var(--dim)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;font-size:.75rem;color:var(--dim);margin-bottom:8px}.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}.k-tongue::before{background:#d8606f}.k-lips::before{background:#a52f49}.k-air::before{background:#35b6ff}.k-soft::before{background:#d67985}.k-contact::before{background:#ffc21a}
+.hd{shape-rendering:geometricPrecision;text-rendering:geometricPrecision}.side{background:linear-gradient(#eaf3ff,#dbe6f7);border-radius:14px}:root[data-theme=dark] .side{background:linear-gradient(#1c2740,#121a2c)}
+.side path,.side circle,.front path,.front rect{stroke-linejoin:round;stroke-linecap:round}
+.skin{fill:url(#g-skin);stroke:#9a5f45;stroke-width:1.6}.nasal{fill:#8d3f52;stroke:#6d2b3d}.turbinate{fill:none;stroke:#d9808b;stroke-width:6;opacity:.85}
+.side .airway{fill:url(#g-cavity)}.front .airway{fill:url(#f-cavity)}
+.palate-bone,.side .bone,.cartilage{fill:url(#g-bone);stroke:#a68c60;stroke-width:1}.mucosa{fill:none;stroke:#e58a93;stroke-width:5}.side .gum{fill:#d96c7b}.wallfill{fill:url(#g-soft);stroke:#9c4553}
+.side .tongue{fill:url(#g-tongue);stroke:#8e2b40;stroke-width:2}.side .soft{fill:url(#g-soft);stroke:#8e2b40;stroke-width:1.4}.fibres{fill:none;stroke:#8e2b40;stroke-width:1.2;opacity:.28}.shine{fill:none;stroke:#fff;stroke-width:2.2;opacity:.45}
+.side .tooth{fill:url(#g-tooth);stroke:#7d8496;stroke-width:1}.side .lip{fill:url(#g-lip);stroke:#7e2137;stroke-width:1}
+.folds{fill:none;stroke:#ffd9de;stroke-width:4.5}.waves{fill:none;stroke:#e98a00;stroke-width:2;opacity:.75}
+.flow{fill:none;stroke:#35b6ff;stroke-width:7;stroke-dasharray:10 14;opacity:.4}.air{fill:#8fdcff;stroke:#0b76c5;stroke-width:.8}.puff{fill:none;stroke:#0b8ee0;stroke-width:2.5}
+.spot{fill:#ffd21f;stroke:#7a5200;stroke-width:1}.leader{stroke:var(--dim);stroke-width:.8;fill:none;opacity:.8}.lbl{font-size:10.5px;fill:var(--ink)}.side .lbl{paint-order:stroke;stroke:var(--card);stroke-width:3px}
+.face{fill:url(#f-skin)}.front .lip{fill:url(#f-lip);stroke:#7e2137;stroke-width:1.2}.front .tooth{fill:url(#f-tooth);stroke:#9aa0b0;stroke-width:.6}.front .gum{fill:#c95668}.front .tongue{fill:url(#f-tongue);stroke:#8e2b40}.crease{fill:none;stroke:#a5604a;stroke-width:1.2;opacity:.55}.front .shine{stroke-width:2.6;opacity:.35}
+.phases{justify-content:center;margin-bottom:8px}.phase{font-size:.8rem;padding:4px 10px;min-height:34px;border-radius:99px}.phase[data-on]{background:var(--brand);color:var(--on);border-color:var(--brand)}.tools{margin-top:8px}
+.card:fullscreen{overflow:auto;border-radius:0}.card:fullscreen figure{max-width:900px;margin:auto}
+.chart{max-width:440px;display:block;margin:auto}.quad{fill:none;stroke:var(--line);stroke-width:1.5}.chart a circle{fill:var(--card);stroke:var(--line)}.chart a text{fill:var(--ink);font-size:12px}.chart a.here circle{fill:var(--brand);stroke:var(--brand)}.chart a.here text{fill:var(--on);font-weight:700}.arrow{fill:none;stroke:#e98a00;stroke-width:2.5;stroke-linecap:round}
+.scroll{overflow-x:auto}.ipa{font-size:.72rem;min-width:520px}.ipa th,.ipa td{border:1px solid var(--line);text-align:center;padding:3px}.ipa a{display:inline-block;min-width:24px;padding:3px;border-radius:6px;font-size:1rem;text-decoration:none}.ipa a.here{background:var(--brand);color:var(--on);font-weight:700}
 .cap{text-align:center;font-weight:600;margin:6px 0;min-height:1.5em}input[type=range]{flex:1;min-width:120px;padding:0}
 .badge{font-size:.78rem;border:1px solid var(--line);border-radius:8px;padding:4px}.badge.on{border-color:#d98200}
 video{width:100%;max-height:260px;transform:scaleX(-1);border-radius:8px;margin-top:8px}audio{width:100%;margin-top:8px}[hidden]{display:none!important}
@@ -65,14 +78,14 @@ video{width:100%;max-height:260px;transform:scaleX(-1);border-radius:8px;margin-
 <body>
 <button type="button" class="skip" id="skip">Skip to content</button>
 <header><div class="bar">
-<h1>🗣 Speech Sound Studio <span class="small">v1.2.0</span></h1>
+<h1>🗣 Speech Sound Studio <span class="small">v1.3.0</span></h1>
 <nav class="tabs" aria-label="Main"><a href="#/home"><span aria-hidden="true">🏠</span>Home</a><a href="#/screen"><span aria-hidden="true">📝</span>Screen</a><a href="#/finder"><span aria-hidden="true">🔍</span>Finder</a><a href="#/sounds"><span aria-hidden="true">🔤</span>Sounds</a><a href="#/tips"><span aria-hidden="true">💡</span>Tips</a><a href="#/progress"><span aria-hidden="true">📈</span>Progress</a><a href="#/safety"><span aria-hidden="true">🛟</span>Safety</a></nav>
 <button type="button" id="theme" aria-label="Switch light or dark theme">◐</button>
 <form id="search" role="search"><input type="search" id="q" maxlength="40" list="suggest" placeholder="Jump to: r, sh, ee, lisp, rabbit…" aria-label="Search sounds"><datalist id="suggest"></datalist><button>Go</button></form>
 </div></header>
 <main id="main"><noscript>This app needs JavaScript.</noscript></main>
 <div id="toast" role="status"></div>
-<footer class="small">Speech Sound Studio v1.2.0 (speech_therapy_v1.2.0.html). Practice aid, not medical care.</footer>
+<footer class="small">Speech Sound Studio v1.3.0 (speech_therapy_v1.3.0.html). Practice aid, not medical care.</footer>
 <script>
 'use strict';
 /* ---------- Clinical content (General American English) ---------- */
@@ -317,7 +330,7 @@ const PROBLEMS = [
  ['Drops a sound in blends ("poon" for "spoon")','b_sp b_st b_bl b_tr'],['Mixes up "sheep" and "ship"','iy ih'],['Mixes up "bed" and "bad"','eh ae'],
  ['Mixes up "cup", "cap" and "cop"','uh ae ah'],['Mixes up "pool" and "pull"','oo uu'],['Mixes up "coat" and "caught"','oh aw'],['Unclear gliding vowels (my, now, boy, say, go)','ai au oi ey oh']
 ];
-/* ---------- v1.2.0 NEW: teaching tips from published SLP sources ----------
+/* ---------- 1.2.0 NEW: teaching tips from published SLP sources ----------
    Paraphrased, not quoted. Credentials are as printed on each page (read December 2026). */
 const SOURCES = {
   lowery: ['Mary Lowery, M.S., CCC-SLP', 'Cues for Children with Speech Errors (Handy Handouts)', 'https://www.handyhandouts.com/pdf/6_CuesforChildren.pdf'],
@@ -459,17 +472,16 @@ function say(text) {
 }
 const speakBtn = (word, text) => h('button', {type: 'button', class: 'word', 'aria-label': 'Hear ' + word, onclick: () => say(word)}, '🔊 ' + (text || word));
 
-/* ---------- Mouth diagrams ---------- */
+/* ---------- Mouth diagrams (1.3.0: high-definition vector anatomy) ---------- */
 const PALATE = 'M108 203 C116 180 126 180 134 173 C150 152 170 143 192 143 C214 143 232 150 248 158';
-const lerp = (a, b, t) => a + (b - a) * t;
 const LIPS = { /* side: protrude, gap(null = follow jaw); front: width, open, round */
   neutral:[0,null,88,18,0], closed:[0,0,88,0,0], bite:[0,2,86,6,0], spread:[-4,null,108,16,0],
   open:[0,null,92,54,.3], round:[9,null,56,34,1], tight:[14,null,32,18,1], protrude:[11,null,60,22,.8]};
 function lipVals(p) {
-  const [out, gap, w, open] = LIPS[p.lip];
+  const [out, gap, w, open, round] = LIPS[p.lip];
   const jawPx = p.jaw * 40;
   return {out, gap: gap === null ? 6 + jawPx * 0.8 : gap, w, open: (p.lip === 'closed' || p.lip === 'bite') ? open : open + jawPx * 0.5,
-    bite: p.lip === 'bite' ? 1 : 0, jawPx};
+    bite: p.lip === 'bite' ? 1 : 0, jawPx, round};
 }
 function mix(a, b, t) {
   const q = {velum: lerp(a.velum, b.velum, t)};
@@ -479,6 +491,28 @@ function mix(a, b, t) {
   q.L = Object.fromEntries(Object.keys(A).map(k => [k, lerp(A[k], B[k], t)]));
   return q;
 }
+/* Where the articulators meet or narrow, per pose: [x, y, text] */
+const CONTACT = {
+  pbm:[76,204,'lips closed'], fv:[99,207,'teeth on lip'], th:[106,207,'tongue at teeth'], alv:[132,178,'tip on ridge'],
+  l:[132,178,'tip on ridge'], s:[128,188,'narrow groove'], sh:[150,166,'blade near palate'], chstop:[143,171,'closure'],
+  r:[164,171,'tip or hump raised'], k:[222,151,'back on soft palate'], y:[190,147,'middle near palate'],
+  h:[270,352,'breath at voice box'], oo:[66,202,'rounded lips']
+};
+/* Colour stops for every gradient; referenced from CSS as url(#g-name) */
+const GRADIENTS = {
+  skin:['#f6d2b5','#dfa583'], tongue:['#f49aa0','#c4485d'], lip:['#dd6f7f','#a52f49'], cavity:['#5a1f31','#2c0e19'],
+  bone:['#f7ecd4','#d6bf94'], tooth:['#ffffff','#d9dde6'], soft:['#eea1a9','#bf5f6e'], glow:['#fff3a0','#ffb300']
+};
+function addDefs(root, prefix) {
+  const defs = svg('defs', {}, root);
+  for (const [name, [a, b]] of Object.entries(GRADIENTS)) {
+    const glow = name === 'glow';
+    const g = svg(glow ? 'radialGradient' : 'linearGradient', glow ? {id: prefix + name} : {id: prefix + name, x1: 0, y1: 0, x2: 0, y2: 1}, defs);
+    svg('stop', {offset: 0, 'stop-color': a}, g);
+    svg('stop', {offset: 1, 'stop-color': b, 'stop-opacity': glow ? 0 : 1}, g);
+  }
+  return defs;
+}
 function smooth(pts) { /* Catmull-Rom to Bezier */
   let d = 'M' + pts[0];
   for (let i = 0; i < pts.length - 1; i++) {
@@ -487,110 +521,185 @@ function smooth(pts) { /* Catmull-Rom to Bezier */
   }
   return d;
 }
-/* Turn a sound into timed frames: {pose, ms, air, label} */
+/* Turn a sound into timed frames: {pose, name, ms, air, label, voiced} */
 function frames(s) {
-  const rest = {pose: POSE.rest, ms: 700, air: 'none', label: 'Rest'};
+  const rest = {pose: POSE.rest, name: 'rest', ms: 800, air: 'none', label: 'Rest'};
   const f = [rest];
   let voiced = s.voiced;
-  const push = (name, ms, air, label) => {
-    const pose = {...POSE[name], velum: air === 'nasal' ? 0 : 1};
-    f.push({pose, ms, air, label, voiced});
-  };
+  const push = (name, ms, air, label) => f.push({pose: {...POSE[name], velum: air === 'nasal' ? 0 : 1}, name, ms, air, label, voiced});
   const one = (name, air, sym) => {
-    if (air === 'stop') { push(name, 800, 'hold', 'Close and hold /' + sym + '/'); push(s.id === 'ch' || s.id === 'j' || sym === 'tʃ' || sym === 'dʒ' ? 'sh' : 'uh', 700, 'burst', 'Release /' + sym + '/'); }
-    else push(name, 1400, air, 'Hold /' + sym + '/');
+    if (air === 'stop') { push(name, 1000, 'hold', 'Close and hold /' + sym + '/'); push(sym === 'tʃ' || sym === 'dʒ' ? 'sh' : 'uh', 900, 'burst', 'Release /' + sym + '/'); }
+    else push(name, 1600, air, 'Hold /' + sym + '/');
   };
   if (s.parts) s.parts.forEach((id, i) => { voiced = BY[id].voiced; one(s.poses[i], s.airs[i], BY[id].ipa); });
   else if (s.air === 'stop') one(s.poses[0], 'stop', s.ipa);
-  else if (s.poses.length > 1) { push(s.poses[0], 1000, 'oral', 'Start'); push(s.poses[1], 1300, 'oral', 'Glide'); }
-  else push(s.poses[0], 2200, s.air, 'Hold /' + s.ipa + '/');
-  f.push({...rest, ms: 500});
+  else if (s.poses.length > 1) { push(s.poses[0], 1200, 'oral', 'Start'); push(s.poses[1], 1500, 'oral', 'Glide'); }
+  else push(s.poses[0], 2400, s.air, 'Hold /' + s.ipa + '/');
+  f.push({...rest, ms: 600});
   return f;
 }
-function mouthView(s) {
-  const side = svg('svg', {viewBox: '20 60 330 320', role: 'img', 'aria-label': 'Side view of tongue, lips and soft palate for ' + s.label});
-  const air = svg('g', {}), path = (cls, d) => svg('path', {class: cls, d: d || ''}, side);
-  path('head', 'M150 62 C95 70 70 108 64 135 L42 165 L62 176');
-  path('cavity', 'M70 130 C130 92 240 92 305 140 L312 190 C270 140 215 132 160 138 C120 142 90 150 70 138 Z');
-  path('bone', PALATE);
-  path('wall', 'M306 140 C316 210 308 290 300 370');
-  const jawG = svg('g', {}, side), velum = path('soft'), tongue = path('tongue'),
-        upLip = path('lip'), loLip = path('lip');
-  path('tooth', 'M103 186 L117 183 L111 207 L103 206 Z');
-  const loTooth = path('tooth'), jawLine = svg('path', {class: 'head'}, jawG);
-  const folds = path('folds'); side.append(air);
-  const t = (x, y, txt) => { svg('text', {x, y, class: 'lbl'}, side).textContent = txt; };
-  t(150, 106, 'nose passage'); t(186, 135, 'palate'); t(312, 215, 'throat'); t(192, 362, 'voice box');
-  const dots = Array.from({length: 9}, () => svg('circle', {r: 4, class: 'air'}, air));
 
-  const front = svg('svg', {viewBox: '0 0 160 130', role: 'img', 'aria-label': 'Front view of lips for ' + s.label});
-  const lipOut = svg('path', {class: 'lip'}, front), hole = svg('path', {class: 'hole'}, front),
-        teethT = svg('rect', {class: 'tooth', rx: 3}, front), teethB = svg('rect', {class: 'tooth', rx: 3}, front),
-        ftongue = svg('ellipse', {class: 'tongue'}, front);
-  const oval = (w, h2) => `M${80-w/2} 65 Q${80-w/2} ${65-h2} 80 ${65-h2*0.9} Q${80+w/2} ${65-h2} ${80+w/2} 65 Q${80+w/2} ${65+h2} 80 ${65+h2} Q${80-w/2} ${65+h2} ${80-w/2} 65Z`;
+/* Cut-away side view. Static parts are drawn once; draw() updates only what moves. */
+function sideView(s) {
+  const root = svg('svg', {viewBox: '10 50 370 345', class: 'hd side', role: 'img', 'aria-label': 'Side view of tongue, lips, teeth and soft palate for ' + s.label});
+  addDefs(root, 'g-');
+  const el = (cls, d, parent) => svg('path', d ? {class: cls, d} : {class: cls}, parent || root);
+  const skin = el('skin');
+  el('nasal', 'M62 163 C78 134 118 103 170 96 C224 90 278 104 302 136 L308 170 C290 152 268 146 248 156 C214 134 168 132 140 152 C112 164 86 172 62 163Z');
+  ['M112 138 C140 118 190 116 232 128', 'M108 153 C142 138 186 134 214 142', 'M140 116 C170 101 224 101 256 118'].forEach(d => el('turbinate', d));
+  const airway = el('airway');
+  el('palate-bone', 'M108 186 C112 165 122 160 138 152 C158 135 180 132 196 133 C220 133 236 142 250 156 L248 158 C232 150 214 143 192 143 C170 143 150 152 134 173 C126 180 116 180 108 203 L103 198Z');
+  el('mucosa', PALATE);
+  el('gum', 'M104 190 C110 180 122 178 134 173 C126 184 118 188 116 194Z');
+  const jaw = el('bone'), hyoid = el('bone'), tongue = el('tongue'), fibres = el('fibres'), shine = el('shine');
+  const velum = el('soft');
+  el('wallfill', 'M303 136 C318 210 312 290 302 392 L326 392 C334 290 336 190 322 130Z');
+  el('cartilage', 'M262 318 C250 300 252 282 262 272 C268 288 276 304 272 322Z'); /* epiglottis */
+  el('cartilage', 'M244 336 C238 356 240 374 250 392 L262 392 L262 340Z');
+  el('cartilage', 'M296 336 C304 356 302 374 298 392 L288 392 L288 340Z');
+  const folds = el('folds'), waves = el('waves');
+  /* upper incisor with root */
+  el('tooth', 'M106 181 C112 176 119 178 119 185 L112 208 C110 211 105 211 103 207 L104 190Z');
+  const loTooth = el('tooth'), upLip = el('lip'), loLip = el('lip'), lipShine = el('shine');
+  const contact = svg('g', {class: 'contact'}, root);
+  const halo = svg('circle', {r: 17, fill: 'url(#g-glow)'}, contact), dot = svg('circle', {r: 3.5, class: 'spot'}, contact);
+  const air = svg('g', {}, root), flow = el('flow', null, air);
+  const dots = Array.from({length: 26}, () => svg('circle', {class: 'air'}, air));
+  const puffs = [0, 1, 2].map(() => svg('path', {class: 'puff'}, air));
+  const labels = svg('g', {class: 'labels'}, root);
+  [['nasal cavity',150,82,175,116], ['hard palate',206,71,190,138], ['soft palate',300,88,270,165], ['ridge',62,92,128,176],
+   ['teeth',24,135,106,190], ['lips',20,250,72,212], ['tongue',122,372,185,265], ['throat',335,230,297,235],
+   ['epiglottis',336,292,266,296], ['voice box',336,372,286,354], ['jaw',44,348,104,292]].forEach(([text, x, y, tx, ty]) => {
+    svg('path', {class: 'leader', d: `M${x} ${y} L${tx} ${ty}`}, labels);
+    svg('text', {x, y: y - 3, class: 'lbl', 'text-anchor': x > 300 ? 'end' : x < 40 ? 'start' : 'middle'}, labels).textContent = text;
+  });
 
-  function draw(p, airMode, clock, voiced) {
-    const L = p.L || lipVals(p), dy = L.jawPx;
-    tongue.setAttribute('d', smooth([[262,335], p.root, p.back, p.mid, p.blade, p.tip]) +
-      ` C${p.tip[0]+4} ${p.tip[1]+16} ${p.tip[0]+22} ${p.tip[1]+14} ${Math.max(p.tip[0]+20,135)} ${245+dy*0.5} C165 ${300+dy*0.4} 215 330 262 335Z`);
+  function draw(p, L, cur, clock) {
+    const dy = L.jawPx, x = 84 - L.out, uy = 196, lx = x + L.bite * 17, ly = uy + 6 + L.gap;
+    const T = p.tip, floor = [Math.max(T[0] + 20, 136), 247 + dy * 0.5];
+    skin.setAttribute('d', `M372 52 L168 52 C112 62 86 96 80 130 C74 142 56 156 44 166 C38 176 50 180 66 174 L${x+20} 185 L${x+8} ${uy+4} L${x+24} ${ly+12} C${x+4} ${ly+24} 72 ${250+dy} 82 ${272+dy} C88 ${292+dy} 112 ${302+dy} 140 ${304+dy} C185 ${308+dy} 214 ${322+dy*0.4} 230 350 C236 368 234 382 232 394 L360 394 C352 320 372 260 372 190Z`);
+    airway.setAttribute('d', `M104 204 C108 180 126 180 134 173 C150 152 170 143 192 143 C214 143 232 150 248 156 C270 140 292 140 306 150 C316 215 308 295 302 392 L250 392 C244 362 250 338 236 326 C200 312 168 300 120 ${262+dy} L106 ${224+dy} L${x+16} ${ly+3} L${x+14} ${uy+6}Z`);
+    jaw.setAttribute('d', `M104 ${230+dy*0.7} C98 ${255+dy} 92 ${275+dy} 100 ${288+dy} C112 ${300+dy} 140 ${297+dy} 158 ${294+dy*0.9} C150 ${284+dy} 132 ${284+dy} 126 ${272+dy} C122 ${258+dy} 122 ${240+dy*0.8} 120 ${230+dy*0.7}Z`);
+    hyoid.setAttribute('d', `M214 ${310+dy*0.3} q16 -8 32 2 q-10 10 -30 8 z`);
+    const top = smooth([[264,338], p.root, p.back, p.mid, p.blade, T]);
+    tongue.setAttribute('d', top + ` C${T[0]+4} ${T[1]+17} ${T[0]+22} ${T[1]+14} ${floor} C152 ${276+dy*0.6} 138 ${280+dy*0.8} 130 ${280+dy} C170 ${300+dy*0.5} 215 336 264 338Z`);
+    /* muscle fibres fan from the chin to the surface, so tongue shape changes are easy to see */
+    fibres.setAttribute('d', [p.root, p.back, p.mid, p.blade, [T[0]+8, T[1]+8]].map(q =>
+      `M134 ${279+dy} Q${(q[0]+134)/2} ${(q[1]+279+dy)/2+16} ${q[0]*0.94+134*0.06} ${q[1]*0.9+(279+dy)*0.1}`).join(''));
+    shine.setAttribute('d', smooth([p.back, p.mid, p.blade, T].map(q => [q[0]+1, q[1]+6])));
     const vx = lerp(270, 303, p.velum), vy = lerp(236, 186, p.velum);
-    velum.setAttribute('d', `M246 157 C272 ${lerp(172,162,p.velum)} ${vx} ${vy-28} ${vx} ${vy} C${vx-14} ${vy-6} ${vx-26} ${lerp(190,172,p.velum)} 244 167Z`);
-    const x = 84 - L.out, uy = 196;
-    upLip.setAttribute('d', `M${x+22} 183 C${x-8} 180 ${x-16} ${uy} ${x} ${uy+6} C${x+10} ${uy+9} ${x+18} ${uy+2} ${x+22} 195Z`);
-    const lx = x + L.bite * 17, ly = uy + 6 + L.gap;
-    loLip.setAttribute('d', `M${x+24} ${ly+14} C${lx-12} ${ly+20} ${lx-14} ${ly} ${lx+2} ${ly} C${lx+14} ${ly-2} ${lx+20} ${ly+6} ${x+24} ${ly+14}Z`);
-    loTooth.setAttribute('d', `M106 ${210+dy*0.7} L114 ${209+dy*0.7} L120 ${232+dy*0.7} L108 ${233+dy*0.7}Z`);
-    jawLine.setAttribute('d', `M${x+20} ${ly+14} C70 ${250+dy} 80 ${285+dy} 115 ${295+dy} C170 ${308+dy} 215 325 232 370`);
-    const wob = voiced && airMode !== 'none' && airMode !== 'hold' ? Math.sin(clock / 22) * 5 : 0;
-    folds.setAttribute('d', `M248 352 Q${270+wob} ${344+wob} 292 352 M248 360 Q${270-wob} ${368-wob} 292 360`);
-    /* air route follows the current tongue shape */
-    const up = q => [q[0], q[1] - 9];
-    const route = airMode === 'nasal' ? [[282,345],[292,270],[292,190],[265,125],[170,115],[80,140],[35,160]]
-      : [[282,345],[292,270],up(p.back),up(p.mid),up(p.blade),up(p.tip),[x+6,uy+4+L.gap/2],[30,uy+4+L.gap/2]];
-    dots.forEach((c, i) => {
-      let u = (clock / (airMode === 'burst' ? 650 : 1800) + i / dots.length) % 1;
-      if (airMode === 'hold') u *= p.blade[1] < 186 || p.tip[1] < 186 ? 0.55 : p.back[1] < 172 ? 0.22 : 0.75;
-      const k = u * (route.length - 1), j = Math.min(Math.floor(k), route.length - 2), f = k - j;
-      c.setAttribute('cx', lerp(route[j][0], route[j+1][0], f));
-      c.setAttribute('cy', lerp(route[j][1], route[j+1][1], f));
-      c.style.display = airMode === 'none' ? 'none' : '';
-    });
-    const w = L.w, o = Math.max(L.open, 0);
-    lipOut.setAttribute('d', oval(w + 24, o / 2 + 15));
-    hole.setAttribute('d', oval(w, o / 2 + 0.5));
-    const tw = w * 0.56, show = o > 7 && L.bite < 0.5;
-    Object.entries({x: 80 - tw/2, y: 65 - o*0.45, width: tw, height: Math.min(o*0.28, 11)}).forEach(a => teethT.setAttribute(...a));
-    Object.entries({x: 80 - tw/2, y: 65 + o*0.45 - Math.min(o*0.2, 8), width: tw, height: Math.min(o*0.2, 8)}).forEach(a => teethB.setAttribute(...a));
-    if (L.bite > 0.5) Object.entries({x: 80 - w*0.3, y: 57, width: w*0.6, height: 13}).forEach(a => teethT.setAttribute(...a));
-    teethT.style.display = show || L.bite > 0.5 ? '' : 'none';
-    teethB.style.display = show ? '' : 'none';
-    const protruding = p.tip[0] < 100, raised = p.tip[1] < 186;
-    ftongue.style.display = protruding || (o > 12 && raised) ? '' : (o > 20 ? '' : 'none');
-    Object.entries({cx: 80, cy: protruding ? 65 : raised ? 63 : 65 + o*0.3,
-      rx: protruding ? w*0.26 : raised ? w*0.17 : w*0.28, ry: protruding ? 6 : raised ? o*0.22 : o*0.17}).forEach(a => ftongue.setAttribute(...a));
-  }
+    velum.setAttribute('d', `M236 151 C274 ${lerp(170,157,p.velum)} ${vx} ${vy-28} ${vx} ${vy} C${vx-1} ${vy+9} ${vx-9} ${vy+6} ${vx-10} ${vy} C${vx-18} ${vy-10} ${vx-30} ${lerp(192,170,p.velum)} 232 162Z`);
+    loTooth.setAttribute('d', `M106 ${211+dy*0.7} C108 ${208+dy*0.7} 113 ${208+dy*0.7} 115 ${210+dy*0.7} L121 ${232+dy*0.7} C118 ${237+dy*0.7} 110 ${238+dy*0.7} 107 ${233+dy*0.7}Z`);
+    upLip.setAttribute('d', `M${x+22} 184 C${x+2} 181 ${x-15} ${uy-4} ${x-4} ${uy+5} C${x+3} ${uy+11} ${x+16} ${uy+8} ${x+22} 195Z`);
+    loLip.setAttribute('d', `M${x+24} ${ly+15} C${lx-6} ${ly+22} ${lx-16} ${ly+5} ${lx-2} ${ly} C${lx+10} ${ly-4} ${lx+22} ${ly+4} ${x+24} ${ly+15}Z`);
+    lipShine.setAttribute('d', `M${x-6} ${uy+1} q6 -8 16 -10 M${lx-5} ${ly+6} q6 8 18 9`);
+    const voicing = cur.voiced && cur.air !== 'none' && cur.air !== 'hold', wob = voicing ? Math.sin(clock / 22) * 6 : 0;
+    folds.setAttribute('d', `M250 356 Q${271+wob} ${348+wob} 292 356 M250 364 Q${271-wob} ${372-wob} 292 364`);
+    waves.setAttribute('d', voicing ? [0, 1, 2].map(i => { const r = 6 + ((clock / 28 + i * 9) % 27);
+      return `M${300+r*0.6} ${360-r*0.8} q${r*0.6} ${r*0.8} 0 ${r*1.6} M${244-r*0.6} ${360-r*0.8} q${-r*0.6} ${r*0.8} 0 ${r*1.6}`; }).join('') : '');
 
+    /* contact glow */
+    const c = CONTACT[cur.name], show = !!c && cur.air !== 'burst';
+    contact.style.display = show ? '' : 'none';
+    if (show) {
+      for (const e of [halo, dot]) { e.setAttribute('cx', c[0]); e.setAttribute('cy', c[1]); }
+      halo.setAttribute('r', 15 + Math.sin(clock / 160) * 3);
+    }
+
+    /* air route follows the live tongue shape */
+    const up = q => [q[0], q[1] - 9], my = uy + 5 + L.gap / 2;
+    const route = cur.air === 'nasal' ? [[276,392],[288,300],[292,200],[268,132],[180,106],[106,130],[66,164],[38,190]]
+      : [[276,392],[290,300],up(p.back),up(p.mid),up(p.blade),up(T),[x+6,my],[20,my]];
+    const reach = cur.air !== 'hold' ? 1 : (T[1] < 186 || p.blade[1] < 186) ? 0.55 : p.back[1] < 172 ? 0.22 : 0.74;
+    const point = u => { const k = u * (route.length - 1), j = Math.min(Math.floor(k), route.length - 2), f = k - j;
+      return [lerp(route[j][0], route[j+1][0], f), lerp(route[j][1], route[j+1][1], f)]; };
+    const moving = cur.air !== 'none';
+    air.style.display = moving ? '' : 'none';
+    if (!moving) return;
+    flow.setAttribute('d', 'M' + Array.from({length: 29}, (_, i) => point(i / 28 * reach)).join(' L'));
+    flow.style.strokeDashoffset = -(clock / 28) % 24;
+    const friction = cur.air === 'oral' && !!c && cur.name !== 'oo', speed = cur.air === 'burst' ? 800 : 2400;
+    dots.forEach((d, i) => {
+      const u = ((clock / speed + i / dots.length) % 1) * reach, q = point(u);
+      const jit = friction && u > 0.7 ? Math.sin(clock / 30 + i * 9) * 4 : Math.sin(clock / 180 + i * 2) * 1.5;
+      d.setAttribute('cx', q[0]); d.setAttribute('cy', q[1] + jit); d.setAttribute('r', 1.6 + (i % 3) * 0.8);
+    });
+    puffs.forEach((e, i) => { /* expanding arcs at the lips when a stop is released */
+      const r = 5 + ((clock / 12 + i * 12) % 36);
+      e.style.display = cur.air === 'burst' ? '' : 'none';
+      e.setAttribute('d', `M${x-12} ${my-r} q${-r*0.8} ${r} 0 ${r*2}`);
+      e.style.opacity = 1 - r / 42;
+    });
+  }
+  return {node: root, draw, labels};
+}
+
+/* Front view: face, lips with a cupid's bow, individual teeth and tongue */
+function frontView(s) {
+  const root = svg('svg', {viewBox: '0 0 160 130', class: 'hd front', role: 'img', 'aria-label': 'Front view of lips, teeth and tongue for ' + s.label});
+  const defs = addDefs(root, 'f-'), clip = svg('clipPath', {id: 'f-mouth'}, defs), clipPath = svg('path', {}, clip);
+  svg('rect', {x: 0, y: 0, width: 160, height: 130, rx: 18, class: 'face'}, root);
+  svg('path', {class: 'crease', d: 'M62 6 C56 14 64 18 72 15 M98 6 C104 14 96 18 88 15 M76 24 L74 40 M84 24 L86 40'}, root);
+  const lipOut = svg('path', {class: 'lip'}, root), hole = svg('path', {class: 'airway'}, root);
+  const inner = svg('g', {'clip-path': 'url(#f-mouth)'}, root);
+  const gumT = svg('rect', {class: 'gum'}, inner), gumB = svg('rect', {class: 'gum'}, inner);
+  const teethT = Array.from({length: 8}, () => svg('rect', {class: 'tooth', rx: 2.5}, inner));
+  const teethB = Array.from({length: 8}, () => svg('rect', {class: 'tooth', rx: 2}, inner));
+  const tongue = svg('path', {class: 'tongue'}, inner), groove = svg('path', {class: 'crease'}, inner);
+  const bite = svg('g', {}, root), biteTeeth = Array.from({length: 4}, () => svg('rect', {class: 'tooth', rx: 3}, bite));
+  const gloss = svg('path', {class: 'shine'}, root);
+  const set = (e, a) => { for (const k in a) e.setAttribute(k, a[k]); };
+  const draw = (p, L) => {
+    const w = L.w, o = Math.max(L.open, 0), l = 80 - w / 2, r = 80 + w / 2, y = 68;
+    const top = y - o / 2, bot = y + o / 2, R = L.round;
+    const th = 13 + R * 4, bow = 4 * (1 - R);
+    lipOut.setAttribute('d', `M${l-12} ${y} C${l} ${top-th*0.6} ${80-w*0.22} ${top-th-2} 80 ${top-th+bow} C${80+w*0.22} ${top-th-2} ${r} ${top-th*0.6} ${r+12} ${y} C${r} ${bot+th*0.9} ${80+w*0.3} ${bot+th+5} 80 ${bot+th+5} C${80-w*0.3} ${bot+th+5} ${l} ${bot+th*0.9} ${l-12} ${y}Z`);
+    const d = `M${l} ${y} C${l+w*0.12} ${top} ${r-w*0.12} ${top} ${r} ${y} C${r-w*0.12} ${bot} ${l+w*0.12} ${bot} ${l} ${y}Z`;
+    hole.setAttribute('d', d); clipPath.setAttribute('d', d);
+    const tw = Math.min(w * 0.11, 11), x0 = 80 - tw * 4, edgeT = y - o * 0.42, edgeB = y + o * 0.42, open = o > 6;
+    set(gumT, {x: x0, y: edgeT - 9, width: tw * 8, height: 6}); set(gumB, {x: x0, y: edgeB + 3, width: tw * 8, height: 6});
+    teethT.forEach((t, i) => set(t, {x: x0 + i * tw + 0.4, y: edgeT - 4, width: tw - 0.8, height: (i === 3 || i === 4) ? 11 : 9}));
+    teethB.forEach((t, i) => set(t, {x: x0 + i * tw + 0.4, y: edgeB - 4, width: tw - 0.8, height: 8}));
+    for (const e of [gumT, gumB, ...teethT, ...teethB]) e.style.display = open && L.bite < 0.5 ? '' : 'none';
+    const out = p.tip[0] < 100, raised = p.tip[1] < 186;
+    const tw2 = w * (out ? 0.27 : raised ? 0.2 : 0.34), tip = out ? y - 4 : raised ? y - o * 0.3 : y + o * 0.14;
+    tongue.setAttribute('d', `M${80-tw2} ${bot+6} C${80-tw2} ${tip-3} ${80-tw2*0.5} ${tip-5} 80 ${tip-4} C${80+tw2*0.5} ${tip-5} ${80+tw2} ${tip-3} ${80+tw2} ${bot+6}Z`);
+    groove.setAttribute('d', `M80 ${tip} L80 ${Math.max(tip + 1, bot)}`);
+    tongue.style.display = groove.style.display = out || open ? '' : 'none';
+    bite.style.display = L.bite > 0.5 ? '' : 'none';
+    biteTeeth.forEach((t, i) => set(t, {x: 80 - 2 * tw * 1.35 + i * tw * 1.35 + 0.5, y: y - 8, width: tw * 1.35 - 1, height: 14}));
+    gloss.setAttribute('d', `M${80-w*0.2} ${bot+th*0.6} Q80 ${bot+th*0.95} ${80+w*0.2} ${bot+th*0.6} M${80-w*0.24} ${top-th*0.55} q${w*0.08} -4 ${w*0.16} -2`);
+  };
+  return {node: root, draw};
+}
+
+const lerp = (a, b, t) => a + (b - a) * t;
+function mouthView(s) {
+  const side = sideView(s), front = frontView(s);
   const F = frames(s), total = F.reduce((a, f) => a + f.ms, 0);
   const caption = h('p', {class: 'cap', 'aria-live': 'off'});
-  const scrub = h('input', {type: 'range', min: 0, max: total - 1, value: 0, 'aria-label': 'Animation position'});
-  let time = 0, clock = 0, last = 0, raf = 0, speed = 1;
+  const scrub = h('input', {type: 'range', min: 0, max: total - 1, step: 'any', value: 0, 'aria-label': 'Animation position'});
+  const starts = F.map((_, i) => F.slice(0, i).reduce((a, f) => a + f.ms, 0));
+  let time = 0, clock = 0, last = 0, raf = 0, speed = 1, index = -1;
   let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function at(ms) {
-    let i = 0;
-    while (i < F.length - 1 && ms >= F[i].ms) ms -= F[i++].ms;
-    const cur = F[i], prev = F[i-1] || cur;
-    const e = Math.min(ms / Math.min(350, cur.ms), 1);
-    return {cur, pose: mix(prev.pose, cur.pose, e * e * (3 - 2 * e))};
-  }
+  /* timeline chips: tap to freeze on one phase */
+  const chips = F.slice(1, -1).map((f, k) => h('button', {type: 'button', class: 'phase', onclick: () => {
+    setPlay(false); time = starts[k+1] + Math.min(700, f.ms - 1); clock = time; render(); }}, (k + 1) + '. ' + f.label));
   function render() {
-    const {cur, pose} = at(time);
-    draw(pose, cur.air, clock, cur.voiced);
-    if (caption.textContent !== cur.label) caption.textContent = cur.label;
+    let i = 0;
+    while (i < F.length - 1 && time >= starts[i] + F[i].ms) i++;
+    const cur = F[i], prev = F[i-1] || cur, e = Math.min((time - starts[i]) / Math.min(480, cur.ms), 1);
+    const pose = mix(prev.pose, cur.pose, e * e * e * (e * (e * 6 - 15) + 10)); /* smootherstep */
+    side.draw(pose, pose.L, cur, clock); front.draw(pose, pose.L);
+    if (i !== index) {
+      index = i; caption.textContent = cur.label + (CONTACT[cur.name] && cur.air !== 'burst' ? ' · ' + CONTACT[cur.name][2] : '');
+      chips.forEach((c, k) => c.toggleAttribute('data-on', k + 1 === i));
+    }
     scrub.value = time;
   }
   function tick(now) {
     const dt = Math.min(now - (last || now), 60) * speed; last = now;
-    if (visible) { time = (time + dt) % total; clock += dt; render(); } // 1.1.0 PERF: no redraw while scrolled away
+    if (visible) { time = (time + dt) % total; clock += dt; render(); } /* no redraw while scrolled away */
     raf = requestAnimationFrame(tick);
   }
   const playBtn = h('button', {type: 'button', onclick: () => setPlay(!playing)});
@@ -600,20 +709,69 @@ function mouthView(s) {
     playBtn.textContent = on ? '⏸ Pause' : '▶ Play';
   }
   scrub.addEventListener('input', () => { setPlay(false); time = +scrub.value; clock = time; render(); });
-  if (!playing) { let ms = 0; for (const f of F.slice(0, 1)) ms += f.ms; time = ms + 400; }
+  if (!playing) time = F[0].ms + 700;
   let visible = true;
-  const seen = new IntersectionObserver(es => { visible = es.at(-1).isIntersecting; }); seen.observe(side);
-  render(); setPlay(playing);
-  onLeave(() => { cancelAnimationFrame(raf); seen.disconnect(); });
+  const seen = new IntersectionObserver(es => { visible = es.at(-1).isIntersecting; }); seen.observe(side.node);
   const speeds = h('select', {'aria-label': 'Animation speed', onchange: e => { speed = +e.target.value; }},
     [['1','Normal'],['0.5','Slow'],['0.25','Very slow']].map(([v, l]) => h('option', {value: v}, l)));
-  return h('div', {class: 'card'},
-    h('div', {class: 'legend'}, ['Tongue','Lips','Air','Soft palate'].map(n => h('span', {class: 'k-' + n.split(' ')[0].toLowerCase()}, n))), // 1.1.0 UI: diagram key
+  const toggle = (text, on, change) => { const b = h('button', {type: 'button', 'aria-pressed': String(on)}, text);
+    b.addEventListener('click', () => { on = !on; b.setAttribute('aria-pressed', String(on)); change(on); }); return b; };
+  const zoom = toggle('🔍 Zoom mouth', false, on => side.node.setAttribute('viewBox', on ? '20 110 300 200' : '10 50 370 345'));
+  const tags = toggle('🏷 Labels', true, on => { side.labels.style.display = on ? '' : 'none'; });
+  const card = h('div', {class: 'card'});
+  /* full screen is hidden where the browser cannot do it (for example iPhone Safari) */
+  const full = document.fullscreenEnabled ? h('button', {type: 'button', onclick: () =>
+    (document.fullscreenElement ? document.exitFullscreen() : card.requestFullscreen()).catch(() => toast('Full screen is not available.'))}, '⛶ Full screen') : null;
+  card.append(
+    h('div', {class: 'legend'}, ['Tongue','Lips','Air','Soft palate','Contact'].map(n => h('span', {class: 'k-' + n.split(' ')[0].toLowerCase()}, n))),
+    h('figure', {}, side.node, h('figcaption', {}, 'Side view, cut through the middle (face looks left)')),
+    caption, h('div', {class: 'row phases'}, chips),
+    h('div', {class: 'row'}, playBtn, speeds, scrub),
+    h('div', {class: 'row tools'}, zoom, tags, ...(full ? [full] : [])),
     h('div', {class: 'views'},
-      h('figure', {}, side, h('figcaption', {}, 'Side view (face looks left)')),
-      h('figure', {}, front, h('figcaption', {}, 'Front view (mirror this)'),
-        h('p', {class: 'badge ' + (s.voiced ? 'on' : '')}, (s.voiced ? '🔔 Voice ON' : '🤫 Voice OFF') + (s.parts ? ' on the last sound' : s.voiced ? ': throat buzzes' : ': throat is quiet')))),
-    caption, h('div', {class: 'row'}, playBtn, speeds, scrub));
+      h('figure', {}, front.node, h('figcaption', {}, 'Front view (mirror this)')),
+      h('p', {class: 'badge ' + (s.voiced ? 'on' : '')}, (s.voiced ? '🔔 Voice ON' : '🤫 Voice OFF') + (s.parts ? ' on the last sound' : s.voiced ? ': throat buzzes' : ': throat is quiet'))));
+  render(); setPlay(playing);
+  onLeave(() => { cancelAnimationFrame(raf); seen.disconnect(); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); });
+  return card;
+}
+
+/* 1.3.0 NEW: where this sound sits, as a vowel chart or a consonant place/manner chart */
+const VOWEL_AT = {iy:[34,26], ih:[72,52], ey:[52,66], eh:[66,100], ae:[92,146], ah:[238,150], aw:[262,108], oh:[262,66], uu:[222,48], oo:[262,26], uh:[190,104], schwa:[156,86], er:[164,62]};
+const GLIDES = {ey:['ey','ih'], oh:['oh','uu'], ai:['ah','ih'], au:['ae','uu'], oi:['aw','ih'], ar:['ah','er'], or:['oh','er'], air:['eh','er'], ear:['ih','er']};
+function vowelChart(s) {
+  const root = svg('svg', {viewBox: '0 0 300 190', class: 'hd chart', role: 'group', 'aria-label': 'Vowel chart: front to back, high to low'});
+  svg('path', {class: 'quad', d: 'M22 16 L278 16 L278 164 L92 164Z M44 66 L278 66 M66 116 L278 116 M150 16 L185 164'}, root);
+  [['front',30,184,'start'], ['back',278,184,'end'], ['high',298,30,'end'], ['low',298,160,'end']].forEach(([t, x, y, a]) => {
+    svg('text', {x, y, class: 'lbl', 'text-anchor': a}, root).textContent = t; });
+  const glide = GLIDES[s.id], active = new Set(glide || [s.id]);
+  for (const [id, [x, y]] of Object.entries(VOWEL_AT)) {
+    const link = svg('a', {href: '#/sound/' + id + '/place', class: active.has(id) ? 'here' : ''}, root);
+    svg('circle', {cx: x, cy: y, r: 12}, link);
+    svg('text', {x, y: y + 4, 'text-anchor': 'middle'}, link).textContent = BY[id].ipa;
+  }
+  if (glide) { /* arrow for two-part vowels */
+    const [a, b] = glide.map(id => VOWEL_AT[id]), ang = Math.atan2(b[1]-a[1], b[0]-a[0]);
+    const at = (d, turn) => [b[0] - Math.cos(ang + turn) * d, b[1] - Math.sin(ang + turn) * d];
+    svg('path', {class: 'arrow', d: `M${at(Math.hypot(b[0]-a[0], b[1]-a[1]) - 14, 0)} L${at(14, 0)} M${at(22, 0.45)} L${at(14, 0)} L${at(22, -0.45)}`}, root);
+  }
+  return root;
+}
+const PLACES = ['Both lips','Lip + teeth','Teeth','Ridge','Behind ridge','Palate','Soft palate','Voice box'];
+const MANNERS = [['Stop', ['p b','','','t d','','','k g','']], ['Nasal', ['m','','','n','','','ng','']],
+  ['Fricative', ['','f v','th dh','s z','sh zh','','','h']], ['Affricate', ['','','','','ch j','','','']],
+  ['Liquid', ['','','','l','r','','','']], ['Glide', ['w','','','','','y','','']]];
+function consonantChart(s) {
+  const active = new Set(s.parts || [s.id]);
+  return h('div', {class: 'scroll'}, h('table', {class: 'ipa'},
+    h('tr', {}, h('td'), PLACES.map(p => h('th', {scope: 'col'}, p))),
+    MANNERS.map(([name, cells]) => h('tr', {}, h('th', {scope: 'row'}, name), cells.map(c =>
+      h('td', {}, c.split(' ').filter(Boolean).map(id => h('a', {href: '#/sound/' + id + '/place', class: active.has(id) ? 'here' : ''}, BY[id].ipa))))))));
+}
+function placeChart(s) {
+  const v = ['vowel','rcolored','diphthong'].includes(s.group);
+  return h('div', {class: 'card noprint'}, h('h3', {}, v ? 'Vowel chart' : 'Consonant chart'), v ? vowelChart(s) : consonantChart(s),
+    h('p', {class: 'small'}, v ? 'Position of the highest part of the tongue. Tap a vowel to open it.' : 'Columns: where the sound is made. Rows: how the air moves. In pairs, the second sound uses voice.'));
 }
 
 /* ---------- Mirror camera and recorder (nothing leaves the device) ---------- */
@@ -749,7 +907,7 @@ function stageBody(s, stage) {
     case 'listen': return [h('p', {}, 'Train the ear first. Today\'s target is ' + sym + ', ' + cueWord + '.'), listenGame(s)];
     case 'place': return [h('h3', {}, 'Set your mouth, step by step'), ol(s.steps),
       s.parts ? h('p', {}, 'Practice the parts: ', s.parts.map(p => h('a', {class: 'chip', href: '#/sound/' + p}, '/' + BY[p].ipa + '/ ' + BY[p].key))) : null,
-      tipsFor(s).length ? [h('h3', {}, 'Tips from speech-language pathologists'), tipsFor(s).map(t => tipBlock(t[0], t[3]))] : null, // v1.2.0 NEW
+      tipsFor(s).length ? [h('h3', {}, 'Tips from speech-language pathologists'), tipsFor(s).map(t => tipBlock(t[0], t[3]))] : null, // 1.2.0 NEW
       h('h3', {}, 'If it sounds wrong'), h('dl', {}, s.fixes.flatMap(([p, f]) => [h('dt', {}, p), h('dd', {}, f)]))];
     case 'alone': return [h('p', {}, 'Say ' + sym + ' by itself 20 times. Check the diagram and the mirror each time.'),
       h('p', {}, s.air === 'stop' ? 'Quick sounds: say them crisply without adding a big "uh".' : 'Long sounds: hold for 2 to 3 seconds, smooth and easy.'),
@@ -773,7 +931,7 @@ function stageBody(s, stage) {
   }
 }
 
-/* v1.2.0 NEW: source credit under each group of tips */
+/* 1.2.0 NEW: source credit under each group of tips */
 function tipBlock(source, items) {
   const [who, title, url] = SOURCES[source];
   return h('div', {class: 'tipblock'}, ul(items),
@@ -877,7 +1035,7 @@ function pageSound(id, stage) {
       h('a', {href: '#/sound/' + S[(n + S.length - 1) % S.length].id}, '‹ Previous'), h('a', {href: '#/sounds'}, 'All sounds'), h('a', {href: '#/sound/' + S[(n + 1) % S.length].id}, 'Next ›')),
     h('h2', {}, title),
     s.age ? h('p', {class: 'small'}, 'Typical US English age (90% of children): ' + s.age + ' years;months. Crowe & McLeod, 2020.') : null,
-    h('div', {class: 'split'}, h('div', {class: 'noprint'}, mouthView(s), mediaTools()), h('div', {id: 'panel'}, stepPanel(id, stage)))];
+    h('div', {class: 'split'}, h('div', {class: 'noprint'}, mouthView(s), mediaTools(), placeChart(s)), h('div', {id: 'panel'}, stepPanel(id, stage)))];
 }
 function pageProgress() {
   const msg = h('p', {role: 'status'});
@@ -943,7 +1101,7 @@ function route(event) {
   else nodes = (Object.hasOwn(pages, page) ? pages[page] : pageHome)();
   $('main').replaceChildren(...nodes.flat(Infinity).filter(Boolean));
   const title = $('main').querySelector('h2');
-  document.title = (title ? title.textContent + ' · ' : '') + 'Speech Sound Studio v1.2.0';
+  document.title = (title ? title.textContent + ' · ' : '') + 'Speech Sound Studio v1.3.0';
   if (event) { scrollTo(0, 0); title?.setAttribute('tabindex', '-1'); title?.focus({preventScroll: true}); }
   shown = key;
   showStep();

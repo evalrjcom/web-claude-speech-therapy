@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0 (2026-12-22)
+- High-definition vector side view: nasal cavity, palate, tongue muscle, teeth, epiglottis, voice box
+- Detailed front view with lips, individual teeth and tongue
+- Contact glow, live air stream, stop-release puff, voice waves, smoother transitions
+- Phase buttons, zoom, label toggle, full screen (where the browser supports it)
+- Vowel chart and consonant place/manner chart with the current sound highlighted
+- Fixed: two change-note comments carried the wrong version
+
 ## 1.2.0 (2026-12-21)
 - Added a Teaching tips page and per-sound tips on step 3, summarized from named
   speech-language pathologists (CCC-SLP) and ASHA, with source links

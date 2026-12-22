@@ -1,4 +1,4 @@
-# User Guide: Speech Sound Studio v1.2.0
+# User Guide: Speech Sound Studio v1.3.0
 
 ## From start to finish
 1. Open **Safety** and check whether you should see a professional first.
@@ -30,7 +30,10 @@ Open **Tips** for advice for helpers, or step 3 (Place) on a sound for tips on t
 Each group links to its source. Not every sound has one.
 
 ## Tools
-- **Animation:** pause, slow down, or drag the slider.
+- **Animation:** pause, slow down, drag the slider, or tap a numbered phase.
+- **Zoom, Labels, Full screen:** change what the side view shows. Full screen is hidden where unsupported.
+- **Yellow glow:** where the mouth parts touch or nearly touch.
+- **Vowel or consonant chart:** shows where the sound sits; tap another to open it.
 - **Mirror:** shows your camera beside the diagram.
 - **Record:** up to 30 seconds, then listen back. Kept while you move between steps; discarded when you leave the sound.
 - **Progress:** export or import a backup, or erase everything.
