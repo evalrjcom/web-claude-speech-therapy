@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-whHtDgAUmB/Qv7fhKKlN8OnYHBlRRSftR1FzpKsl2zo='; style-src 'unsafe-inline'; media-src blob: mediastream:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mIA02azo9PWOh8zMuGEGdTQv8FiHPJKPjn3/L0njWMM='; style-src 'unsafe-inline'; media-src blob: mediastream:; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Speech Sound Studio v1.0.0</title>
 <!-- speech_therapy_v1.0.0.html -->
@@ -506,7 +506,7 @@ function mouthView(s) {
     h('div', {class: 'views'},
       h('figure', {}, side, h('figcaption', {}, 'Side view (face looks left)')),
       h('figure', {}, front, h('figcaption', {}, 'Front view (mirror this)'),
-        h('p', {class: 'badge ' + (s.voiced ? 'on' : '')}, s.voiced ? '🔔 Voice ON at the end: throat buzzes' : '🤫 Voice OFF: throat is quiet'))),
+        h('p', {class: 'badge ' + (s.voiced ? 'on' : '')}, (s.voiced ? '🔔 Voice ON' : '🤫 Voice OFF') + (s.parts ? ' on the last sound' : s.voiced ? ': throat buzzes' : ': throat is quiet')))),
     caption, h('div', {class: 'row'}, playBtn, speeds, scrub));
 }
 
