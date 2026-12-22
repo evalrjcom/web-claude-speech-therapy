@@ -1,0 +1,32 @@
+# User Guide: Speech Sound Studio v1.0.0
+
+## From start to finish
+1. Open **Safety** and check whether you should see a professional first.
+2. Run **Screening**: say each word without hearing a model, mark ✓ or ✗.
+3. Open a marked sound (or use **Problem finder** or the search box).
+4. Work through the steps on the sound page:
+
+| Step | What you do |
+|---|---|
+| 1 Get ready | Quiet room, posture, mirror |
+| 2 Listen | Tell the target word from a similar one |
+| 3 Place | Follow the mouth instructions and animation |
+| 4 Sound alone | 20 or more tries |
+| 5 Syllables | Join to vowels |
+| 6 Words | Start, middle, end of word |
+| 7 Phrases | Short carrier phrases |
+| 8 Sentences | Read or repeat |
+| 9 Conversation | Real talk with a listener |
+| 10 Review | Progress, home plan, print |
+
+5. Press **✓ Good** or **✗ Not yet** after each try. A step is met at 80% or better on
+   20+ tries on each of your two most recent practice days for that step.
+
+## Tools
+- **Animation:** pause, slow down, or drag the slider.
+- **Mirror:** shows your camera beside the diagram.
+- **Record:** up to 30 seconds, then listen back. Discarded when you leave the sound.
+- **Progress:** export or import a backup, or erase everything.
+
+Voices come from your device and vary in quality. If there is no sound, install an
+English (US) voice in your system settings.

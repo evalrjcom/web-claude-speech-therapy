@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IAnBGWlxNzgv5MedIsKYB/nm88urK2cI8M8kJvb5wcU='; style-src 'unsafe-inline'; media-src blob: mediastream:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Speech Sound Studio v1.0.0</title>
+<!-- speech_therapy_v1.0.0.html -->
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--ink:#172033;--dim:#586378;--line:#d8deea;--brand:#2450b8;--on:#fff;--tongue:#e8707f;--lip:#c8485f;--soft:#e9a0a8}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1420;--card:#19202f;--ink:#e8ecf5;--dim:#a3adc2;--line:#303a4f;--brand:#8fb0ff;--on:#0f1420}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header,main,footer{max-width:1060px;margin:auto;padding:12px 16px}h1{font-size:1.25rem;margin:0}h2{line-height:1.25}
+a{color:var(--brand)}header nav{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0}header nav a[data-on]{font-weight:700}
+form{display:flex;gap:6px}input[type=search]{flex:1;min-width:0}
+button,.btn,select,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+button,.btn{cursor:pointer;text-decoration:none;display:inline-block}.btn{background:var(--brand);color:var(--on)}
+button[aria-pressed=true]{background:var(--brand);color:var(--on)}.good{border-color:#1a8f4c}.bad{border-color:#c0392b}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.between{justify-content:space-between;margin-bottom:10px}
+.split{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}@media(min-width:860px){.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.grid,.words{display:flex;flex-wrap:wrap;gap:8px}.col{flex-direction:column;align-items:flex-start}
+.tile{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;text-align:center;text-decoration:none;min-width:76px}.tile small{display:block;color:var(--dim)}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 10px;margin:2px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.steps a{border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:.85rem;text-decoration:none;background:var(--card)}
+.steps a[aria-current]{background:var(--brand);color:var(--on)}
+.small{font-size:.85rem;color:var(--dim)}.warn{border-left:5px solid #d98200;background:var(--card);padding:10px 12px}
+dt{font-weight:600}dd{margin:0 0 8px}li{margin-bottom:4px}
+table{border-collapse:collapse;width:100%;margin-bottom:12px}td,th{border-bottom:1px solid var(--line);text-align:left;padding:6px}
+.screenrow{display:grid;grid-template-columns:4em 1fr auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:8px}summary{cursor:pointer}
+.views{display:grid;grid-template-columns:2fr 1fr;gap:8px}figure{margin:0;text-align:center}svg{width:100%;height:auto}figcaption{font-size:.8rem;color:var(--dim)}
+.head,.wall{fill:none;stroke:var(--dim);stroke-width:2.5}.cavity{fill:var(--line);opacity:.5}.bone{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round}
+.soft{fill:var(--soft);stroke:var(--lip)}.tongue{fill:var(--tongue);stroke:var(--lip);stroke-width:2}.lip{fill:var(--lip)}.hole{fill:#3a1620}
+.tooth{fill:#fff;stroke:#7a8193}.folds{fill:none;stroke:var(--lip);stroke-width:4}.air{fill:#2f9be0;opacity:.85}.lbl{font-size:11px;fill:var(--dim)}
+.cap{text-align:center;font-weight:600;margin:6px 0;min-height:1.5em}input[type=range]{flex:1;min-width:120px;padding:0}
+.badge{font-size:.78rem;border:1px solid var(--line);border-radius:8px;padding:4px}.badge.on{border-color:#d98200}
+video{width:100%;max-height:260px;transform:scaleX(-1);border-radius:8px;margin-top:8px}audio{width:100%;margin-top:8px}[hidden]{display:none!important}
+.printonly{display:none}
+@media print{header,footer,.noprint{display:none!important}.printonly{display:block}.split{display:block}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header>
+<h1>🗣 Speech Sound Studio <span class="small">v1.0.0</span></h1>
+<nav aria-label="Main"><a href="#/home">Home</a><a href="#/screen">Screening</a><a href="#/finder">Problem finder</a><a href="#/sounds">All sounds</a><a href="#/progress">Progress</a><a href="#/safety">Safety</a></nav>
+<form id="search" role="search"><input type="search" id="q" maxlength="40" placeholder="Jump to a sound: r, sh, str, rabbit…" aria-label="Search sounds"><button>Go</button></form>
+</header>
+<main id="main"><noscript>This app needs JavaScript.</noscript></main>
+<footer class="small">Speech Sound Studio v1.0.0 (speech_therapy_v1.0.0.html). Practice aid, not medical care.</footer>
+<script>
+'use strict';
+/* ---------- Clinical content (General American English) ---------- */
+const P = (tip, blade, mid, back, root, jaw, lip) => ({tip, blade, mid, back, root, jaw, lip, velum: 1});
+const POSE = {
+  rest:  P([122,218],[145,207],[185,199],[235,210],[272,262],0.10,'neutral'),
+  pbm:   P([122,220],[145,209],[185,201],[235,212],[272,262],0.10,'closed'),
+  fv:    P([122,220],[145,209],[185,200],[235,210],[272,262],0.18,'bite'),
+  th:    P([93,208],[128,200],[176,196],[232,208],[272,262],0.20,'neutral'),
+  alv:   P([129,179],[150,181],[186,192],[235,208],[272,262],0.20,'neutral'),
+  l:     P([129,178],[153,198],[190,208],[237,204],[276,262],0.35,'neutral'),
+  s:     P([124,197],[145,174],[183,171],[233,198],[268,262],0.10,'spread'),
+  sh:    P([139,184],[158,164],[190,158],[234,188],[266,262],0.12,'protrude'),
+  chstop:P([134,178],[155,164],[190,162],[234,190],[266,262],0.10,'protrude'),
+  r:     P([157,176],[167,197],[197,184],[240,181],[292,262],0.25,'protrude'),
+  k:     P([130,232],[151,205],[194,172],[240,158],[280,245],0.30,'neutral'),
+  y:     P([124,224],[148,180],[189,151],[235,192],[258,268],0.15,'spread'),
+  h:     P([122,226],[145,214],[185,208],[235,216],[275,262],0.45,'neutral'),
+  iy:    P([122,222],[145,183],[184,155],[235,196],[254,274],0.12,'spread'),
+  ih:    P([122,224],[146,193],[187,168],[236,200],[260,272],0.24,'spread'),
+  ey:    P([121,226],[145,197],[188,172],[236,202],[262,272],0.30,'spread'),
+  eh:    P([120,231],[145,208],[188,188],[236,208],[270,270],0.48,'neutral'),
+  ae:    P([117,240],[143,226],[188,212],[236,218],[284,268],0.82,'spread'),
+  ah:    P([122,246],[150,240],[196,236],[248,230],[296,266],0.95,'open'),
+  aw:    P([128,240],[155,232],[205,224],[254,212],[296,262],0.68,'round'),
+  oh:    P([132,234],[158,222],[208,204],[252,192],[290,260],0.42,'round'),
+  uu:    P([134,230],[160,213],[207,189],[248,178],[282,258],0.28,'round'),
+  oo:    P([138,230],[164,208],[209,178],[248,164],[278,256],0.12,'tight'),
+  uh:    P([120,232],[146,218],[190,204],[238,212],[282,266],0.52,'neutral'),
+  er:    P([150,200],[166,182],[200,165],[238,190],[290,260],0.22,'protrude')
+};
+
+/* id, symbol, keyword, group, poses, voiced, air, age band, placement steps, [problem, fix][], initial, medial, final, sentences, minimal pairs */
+const S = [];
+function add(id, ipa, key, group, poses, voiced, air, age, steps, fixes, ini, med, fin, sents, pairs) {
+  const w = x => x ? x.split(',') : [];
+  S.push({id, ipa, key, group, poses, voiced, air, age, steps,
+    fixes: fixes.split('|').map(f => f.split('>')),
+    words: {initial: w(ini), medial: w(med), final: w(fin)},
+    sentences: sents.split('|'), pairs: pairs ? pairs.split(',').map(p => p.split('/')) : []});
+}
+const st = s => s.split('|');
+
+/* --- Stops --- */
+add('p','p','pie','stop',['pbm','eh'],0,'stop','2;0–2;11',
+ st('Press your lips together gently.|Keep the back of the roof of your mouth lifted so no air goes through your nose.|Build up a little air behind your lips.|Pop your lips open. No voice: your throat stays quiet.|Hold a strip of paper in front of your lips. It should jump.'),
+ 'Sounds like "b">Make the puff bigger and keep the voice off; use the paper test.|Air leaks through nose>Gently pinch the nose to compare; see an SLP if air escapes often.',
+ 'pie,pea,pan,pig,pool','apple,happy,puppy,open,paper','cup,map,top,hop,sheep','Pat put the pie on the plate.|A happy puppy played in the park.|Pop the top off the cup.','pie/bye,pea/bee,cap/cab');
+add('b','b','boy','stop',['pbm','eh'],1,'stop','2;0–2;11',
+ st('Press your lips together.|Turn your voice on; feel your throat buzz.|Build a little air behind your lips.|Open your lips with a soft pop while the voice stays on.'),
+ 'Sounds like "p">Start the voice before opening the lips; hand on throat.|Sounds like "m">Keep air out of the nose; the sound should be short.',
+ 'bee,boy,ball,bed,bus','baby,robot,table,rabbit,bubble','tub,web,cab,crib,cube','Bob has a big blue ball.|The baby is in the crib.|Ben rode the bus to the barn.','bat/mat,bear/pear,cab/cap');
+add('t','t','top','stop',['alv','eh'],0,'stop','3;0–3;11',
+ st('Open your mouth a little.|Lift your tongue tip to the bumpy ridge just behind your top teeth.|Let the sides of your tongue touch your top side teeth.|Drop the tip quickly and let a puff of air out. No voice.'),
+ 'Says "k" instead (backing)>Watch in the mirror: only the tip goes up; the back stays down.|Tongue touches the teeth>Slide the tip back onto the ridge.',
+ 'two,top,toe,ten,tie','guitar,hotel,until,sometime,bathtub','hat,boat,cat,feet,night','Tim took ten toys to town.|The cat sat on the mat.|Today we eat hot potatoes.','two/do,tea/key,bat/back');
+add('d','d','dog','stop',['alv','eh'],1,'stop','2;0–2;11',
+ st('Lift your tongue tip to the ridge behind your top teeth.|Seal the sides of your tongue against the side teeth.|Turn your voice on.|Drop the tip quickly while the throat keeps buzzing.'),
+ 'Sounds like "t">Hum first, then tap; keep the throat buzzing.|Sounds like "g">Keep the back of the tongue down; watch the tip in the mirror.',
+ 'dog,day,doll,duck,door','ladder,body,spider,radio,pudding','bed,red,food,road,hand','Dad dug in the dirt all day.|The red bird is on the road.|Did you feed the dog?','dip/tip,dough/go,bed/bet');
+add('k','k','key','stop',['k','eh'],0,'stop','3;0–3;11',
+ st('Keep your tongue tip down behind your bottom teeth.|Raise the back of your tongue to touch the soft palate.|Hold the air behind your tongue.|Drop the back of the tongue and let the air cough out softly. No voice.'),
+ 'Says "t" instead (fronting)>Hold the tongue tip down with a clean spoon or lie on your back so gravity helps.|No release>Start from a gentle pretend cough.',
+ 'key,car,cat,cup,kite','monkey,cookie,bucket,bacon,pocket','book,duck,cake,bike,sock','Kate can cook a cake.|The duck took my cookie.|Kick the black bike.','key/tea,cake/take,back/bat');
+add('g','g','go','stop',['k','eh'],1,'stop','3;0–3;11',
+ st('Keep your tongue tip down.|Lift the back of your tongue to the soft palate.|Turn your voice on.|Release the back of the tongue with the voice still buzzing.'),
+ 'Says "d" instead>Keep the tip anchored low; try a gargling movement first.|Sounds like "k">Add voice: hum, then release.',
+ 'go,gate,gum,game,goat','wagon,tiger,sugar,again,finger','dog,bug,pig,leg,egg','Gary got a green gift.|The big dog dug a hole.|Go get the eggs again.','go/dough,gate/date,bag/back');
+
+/* --- Nasals --- */
+add('m','m','moon','nasal',['pbm'],1,'nasal','2;0–2;11',
+ st('Close your lips.|Let your soft palate relax and hang down.|Turn your voice on and hum.|Feel the buzz on your nose and lips. Air flows out of your nose.'),
+ 'Sounds stuffy, like "b">Check for a blocked nose; a doctor should look if it persists.|Lips stay open>Use a mirror and hold lips lightly with two fingers.',
+ 'moon,me,map,mom,milk','hammer,lemon,camel,summer,tummy','home,drum,arm,game,swim','Mom made me a muffin.|The camel came home.|Sam swims in summer.','me/bee,mat/bat');
+add('n','n','no','nasal',['alv'],1,'nasal','2;0–2;11',
+ st('Put your tongue tip on the ridge behind your top teeth.|Keep your lips open.|Turn your voice on.|Let the sound come out of your nose and hold it.'),
+ 'Says "m">Keep lips apart and watch in the mirror.|Says "d">Keep the tip up and let the air out of the nose longer.',
+ 'no,net,nose,nine,nut','banana,pony,dinner,money,tennis','sun,moon,pan,rain,ten','Nan needs nine nuts.|The pony ran in the rain.|Ten men sang one song.','no/toe,net/met,ran/rang');
+add('ng','ŋ','ring','nasal',['k'],1,'nasal','3;0–3;11',
+ st('Keep your tongue tip low.|Press the back of your tongue up to the soft palate.|Turn your voice on.|Keep holding and let the sound come out through your nose. Do not release a "g".'),
+ 'Says "n" instead>Hold the tip down; feel the back lift.|Adds a "g" at the end>Stretch the hum and stop the voice before moving the tongue.',
+ '','singer,hanger,ringing,swinging,longing','ring,sing,king,long,swing','The king can sing a long song.|Bring the ring to the swing.|The singer is singing.','sing/sin,king/kin,rang/ran');
+
+/* --- Fricatives --- */
+add('f','f','fan','fricative',['fv'],0,'oral','3;0–3;11',
+ st('Gently rest your top teeth on your bottom lip.|Do not press hard.|Blow a steady stream of air. No voice.|Hold it for two or three seconds.'),
+ 'Says "p">Keep the lip touching the teeth and let air leak out; feel it on your hand.|Both lips come together>Smile slightly so only teeth and bottom lip meet.',
+ 'fan,four,fish,foot,fire','coffee,muffin,waffle,dolphin,sofa','leaf,knife,roof,off,laugh','Fay found five fish.|The dolphin had fun.|Jeff left a leaf on the roof.','fan/pan,fine/vine,leaf/leap');
+add('v','v','van','fricative',['fv'],1,'oral','4;0–4;11',
+ st('Rest your top teeth on your bottom lip.|Blow air gently.|Turn your voice on; your lip should tickle.|Hold the buzz.'),
+ 'Says "b">Do not close both lips; keep the air flowing.|Sounds like "f">Hand on throat and switch voice on.',
+ 'van,vest,vine,vase,vote','seven,river,oven,movie,shovel','five,cave,glove,stove,wave','Vera has a violet vest.|Seven beavers live by the river.|Move the van at five.','van/fan,vest/best,vine/wine');
+add('th','θ','think','fricative',['th'],0,'oral','6;0–6;11',
+ st('Look in the mirror and smile a little.|Put your tongue tip lightly between your teeth, or just behind the top teeth.|Keep your tongue flat and wide.|Blow softly. No voice.|You should feel cool air over your tongue.'),
+ 'Says "f">Lift the lip away from the teeth; show the tongue.|Says "t" or "s">Keep the tip forward and soft so air keeps flowing.',
+ 'think,thumb,three,thick,thorn','bathtub,toothbrush,birthday,nothing,python','bath,teeth,mouth,path,moth','I think I have three thumbs up.|Beth brushed her teeth in the bath.|Nothing is wrong with Thursday.','thin/fin,think/sink,bath/bat');
+add('dh','ð','this','fricative',['th'],1,'oral','5;0–5;11',
+ st('Put your tongue tip lightly between your teeth.|Keep the tongue relaxed and flat.|Turn your voice on.|Push air gently; feel the tip buzz.'),
+ 'Says "d">Keep the tongue forward and let the sound continue.|Says "v">Show the tongue, keep the lip down.',
+ 'this,that,them,there,those','mother,father,feather,weather,brother','breathe,smooth,bathe,soothe','This is the other feather.|My mother and father are there.|They like that weather.','they/day,then/den,breathe/breeze');
+add('s','s','sun','fricative',['s'],0,'oral','4;0–4;11',
+ st('Bring your teeth almost together and smile slightly.|Put your tongue tip just behind the top teeth, not touching. (Tip-down behind the bottom teeth is also fine.)|Touch the sides of your tongue to your top side teeth.|Make a narrow groove down the middle.|Blow a thin, steady stream of air. No voice.'),
+ 'Frontal lisp (sounds like "th")>Close teeth, then keep the tongue behind them.|Lateral lisp (slushy)>Seal the sides of the tongue; try moving from a long "t-t-t-sss". An SLP is strongly advised.|Says "t">Stretch the air: it must keep flowing.',
+ 'sun,sock,soap,seal,six','pencil,dinosaur,bicycle,messy,castle','bus,house,mouse,glass,ice','Sam sat in the sun.|The mouse is inside the house.|Six seals saw some soap.','sun/thun,sip/ship,sue/zoo,sea/tea');
+add('z','z','zoo','fricative',['s'],1,'oral','4;0–4;11',
+ st('Set your mouth exactly as for "s".|Turn your voice on.|Keep the air flowing through the middle groove.|Feel your throat buzz like a bee.'),
+ 'Sounds like "s">Say "sss", then add voice without moving.|Lisp>Fix "s" first, then add voice.',
+ 'zoo,zip,zebra,zero,zigzag','lizard,puzzle,music,scissors,dizzy','nose,cheese,bees,rose,buzz','Zoe saw a zebra at the zoo.|The lazy lizard dozes.|Bees buzz on the roses.','zip/sip,zoo/sue,buzz/bus');
+add('sh','ʃ','shoe','fricative',['sh'],0,'oral','4;0–4;11',
+ st('Round your lips and push them forward a little.|Pull your tongue back slightly from the "s" position.|Raise the middle of your tongue toward the roof; sides touch the top side teeth.|Blow a wide, quiet stream of air, like "shhh".'),
+ 'Says "s">Round the lips and slide the tongue back.|Slushy sides>Keep the tongue sides firm against the teeth.',
+ 'shoe,ship,shop,sheep,shell','washer,fishing,ocean,tissue,mushroom','fish,dish,brush,leash,wash','She sells shiny shells.|The ship is in the ocean.|Wash the dish and brush.','ship/sip,shoe/sue,shop/chop');
+add('zh','ʒ','measure','fricative',['sh'],1,'oral','5;0–5;11',
+ st('Set your mouth as for "sh".|Turn your voice on.|Keep the lips rounded and the air flowing.|Hold the buzz.'),
+ 'Sounds like "j">Do not let the tongue touch the roof first; keep it flowing.|Sounds like "sh">Add voice.',
+ '','measure,treasure,vision,television,usual','beige,garage,rouge,massage','We measure the treasure.|I usually watch television.|The garage is beige.','');
+add('h','h','hat','fricative',['h'],0,'oral','2;0–2;11',
+ st('Open your mouth and relax your tongue.|Get your mouth ready for the vowel that comes next.|Breathe out gently, as if fogging a mirror.|Glide into the vowel.'),
+ 'Sound is missing>Use the mirror-fog or hand-on-mouth test.|Harsh throat scrape>Use an easier, softer sigh.',
+ 'hat,hi,house,hop,hand','ahead,behind,beehive,unhappy,forehead','','Harry has a happy horse.|Hold my hand behind the house.|He hid ahead of us.','hat/at,hear/ear,hill/ill');
+
+/* --- Affricates --- */
+add('ch','tʃ','chair','affricate',['chstop','sh'],0,'stop','4;0–4;11',
+ st('Round your lips a little.|Press your tongue tip and blade just behind the ridge, as if for "t".|Hold the air.|Release slowly into "sh": "t-sh", then faster: "ch".'),
+ 'Says "sh">Start with a firm tongue touch.|Says "t" or "ts">Keep lips rounded and pull the tongue back.',
+ 'chair,cheese,chin,chip,chalk','teacher,kitchen,ketchup,peaches,nachos','beach,watch,match,couch,lunch','Charlie chose cheese for lunch.|The teacher sat on the chair.|Watch the chicks at the beach.','chip/ship,chair/share,watch/wash');
+add('j','dʒ','jam','affricate',['chstop','sh'],1,'stop','4;0–4;11',
+ st('Set your mouth as for "ch".|Turn your voice on.|Press the tongue behind the ridge.|Release into a buzzing "zh": "d-zh" becomes "j".'),
+ 'Says "d">Round the lips and release slowly.|Says "ch">Add voice.',
+ 'jam,jet,jar,jump,juice','magic,pigeon,pajamas,soldier,engine','cage,bridge,page,badge,orange','Jack jumped with joy.|The pigeon is in the cage.|Magic jam is in the jar.','jam/yam,joke/choke,age/aid');
+
+/* --- Liquids and glides --- */
+add('l','l','leaf','liquid',['l'],1,'oral','4;0–4;11',
+ st('Open your mouth so you can see your tongue.|Lift just the tongue tip to the ridge behind your top teeth.|Keep it pressed there.|Let the sides of your tongue stay down so air goes around them.|Turn your voice on: "lll".'),
+ 'Says "w" (gliding)>Keep lips unrounded and smiling; watch the mirror.|Says "y">Raise the tip, not the middle of the tongue.|Final "l" sounds like "oo">Finish with the tip touching the ridge.',
+ 'leaf,lion,lamp,leg,lake','balloon,yellow,jelly,pillow,hello','ball,bell,pool,owl,snail','Lily likes lemon lollipops.|The yellow balloon fell.|A snail will crawl up the wall.','light/white,lip/yip,low/row');
+add('r','ɹ','red','liquid',['r'],1,'oral','5;0–5;11',
+ st('Choose your shape. Bunched: tip down, middle-back of the tongue humped up. Retroflex: tip curled up and back, not touching. Both are correct.|Press the back sides of your tongue against your top back teeth.|Pull the root of your tongue back slightly.|Round your lips only a little.|Turn your voice on and growl gently: "errr".'),
+ 'Says "w" (gliding)>Keep lips less rounded and feel the sides of the tongue touch the back teeth.|Vowel-like "r">Start from "l" and drag the tip back along the roof; or from "ee" and pull the tongue back.|Tongue tip touches the roof>Lower it slightly so air flows.',
+ 'red,rain,rug,rope,rabbit','carrot,parrot,giraffe,arrow,cherry','car,door,bear,four,star','Rita ran in the rain.|The rabbit ate a red carrot.|A parrot sat near the door.','red/wed,rip/whip,row/low');
+add('w','w','we','glide',['oo','uh'],1,'oral','2;0–2;11',
+ st('Round your lips tightly, as if to blow a candle.|Raise the back of your tongue.|Turn your voice on.|Glide smoothly into the next vowel.'),
+ 'Says "v">Keep teeth away from the lip.|Lips not moving>Exaggerate "oo" then "ee": "oo-ee" makes "we".',
+ 'we,wet,wig,wagon,window','away,kiwi,sandwich,highway,always','','We will walk to the window.|The wagon went away.|Wendy ate a sandwich.','we/vee,wet/yet,wig/rig');
+add('y','j','yes','glide',['y','uh'],1,'oral','3;0–3;11',
+ st('Start with a wide smile, as for "ee".|Raise the middle of your tongue close to the roof.|Turn your voice on.|Glide quickly into the next vowel.'),
+ 'Says "w">Spread the lips.|Says "l">Keep the tongue tip down.',
+ 'yes,you,yo-yo,yellow,yard','canyon,onion,lawyer,beyond,million','','You can play with your yo-yo.|Yes, the yard is yellow.|A million onions.','yes/less,yell/well,yet/jet');
+
+/* --- Vowels --- */
+const VF = 'Vowel sounds like a neighbor>Exaggerate jaw and lip shape, then compare the two minimal-pair words.|Vowel too short or unclear>Hold it for two seconds, then say it in the word.';
+function vowel(id, ipa, key, poses, shape, words, sents, pairs, group) {
+  add(id, ipa, key, group || 'vowel', poses, 1, 'oral', '',
+    st(shape + '|Turn your voice on; air flows freely with nothing blocking it.|Hold the sound for two seconds and watch your mouth in the mirror.'),
+    VF, words[0], words[1], words[2], sents, pairs);
+}
+vowel('iy','iː','see',['iy'],'Smile. Jaw nearly closed.|Lift the front of your tongue high and forward.',['eat,each,even','feet,seal,green','see,bee,key'],'Please keep the green seeds.|We see three sheep.','sheep/ship,leave/live,eat/it');
+vowel('ih','ɪ','sit',['ih'],'Relax your smile. Jaw slightly open.|Keep the front of the tongue high but loose.',['it,in,is','sit,pig,fish',''],'This big fish is in it.|Sit still with Jim.','ship/sheep,sit/set,fill/feel');
+vowel('ey','eɪ','say',['ey','ih'],'Start with a half-open mouth, tongue mid-high and forward.|Glide upward toward "ih".',['ate,age,eight','cake,rain,game','day,say,play'],'They play games all day.|Kate made a cake.','late/let,pain/pen,wait/wet');
+vowel('eh','ɛ','bed',['eh'],'Open your jaw halfway. Lips relaxed.|Tongue in the middle height, toward the front.',['egg,end,any','bed,red,ten',''],'Ten red hens fed Ed.|Get the pen on the desk.','bed/bad,pen/pin,men/man');
+vowel('ae','æ','cat',['ae'],'Drop your jaw and spread your lips wide.|Keep your tongue low and pushed forward.',['at,ant,apple','cat,hat,bag',''],'The fat cat sat on a hat.|Dad has a black bag.','bad/bed,hat/hut,cap/cup');
+vowel('ah','ɑ','hot',['ah'],'Open your mouth wide, as for a doctor.|Tongue low and toward the back. Lips unrounded.',['on,odd,olive','hot,pot,father','ma,spa'],'Bob got a hot pot.|Stop at the top spot.','hot/hut,cot/cat,lock/luck');
+vowel('aw','ɔ','saw',['aw'],'Open your jaw and round your lips slightly.|Tongue low-back. (Many American speakers say this the same as "ah"; that is a normal dialect feature.)',['off,all,autumn','ball,talk,dawn','saw,paw,law'],'Paul saw the hawk at dawn.|I thought the dog was lost.','caught/coat,ball/bowl,saw/so');
+vowel('oh','oʊ','go',['oh','uu'],'Round your lips into a circle. Tongue mid-back.|Glide toward "oo" as the lips close a little.',['oat,open,old','boat,home,nose','go,no,toe'],'Joe rode the boat home.|Open the old gold box.','coat/caught,boat/boot,bowl/ball');
+vowel('uu','ʊ','book',['uu'],'Round your lips loosely.|Lift the back of the tongue fairly high, relaxed.',['','book,foot,cook',''],'Look at the good cookbook.|The cook took a look.','pull/pool,full/fool,look/luck');
+vowel('oo','uː','food',['oo'],'Round your lips tightly into a small circle.|Raise the back of your tongue high.',['ooze,oops','food,moon,soup','two,blue,shoe'],'Sue has two blue shoes.|The goose flew to the moon.','pool/pull,fool/full,suit/soot');
+vowel('uh','ʌ','cup',['uh'],'Let your jaw drop a little and relax your lips.|Rest the tongue in the middle of your mouth. Say a short, strong "uh".',['up,under,us','cup,bus,duck',''],'The duck jumped up in the mud.|Run for the bus.','cup/cap,luck/lock,but/bat');
+vowel('schwa','ə','about',['uh','rest'],'Relax everything: jaw, lips and tongue.|Say a quick, quiet "uh". It only occurs in unstressed syllables.',['about,away,ago','banana,pencil,lemon','sofa,zebra,soda'],'A banana is on the sofa.|The camera is above the table.','');
+vowel('er','ɝ','bird',['er'],'Bunch the middle of your tongue up, or curl the tip back slightly.|Press the tongue sides to the back teeth; lips slightly rounded.',['earth,urn,early','bird,nurse,girl','her,fur,sir'],'The early bird heard her.|The nurse turned the fern.','bird/bud,hurt/hut,turn/ton','rcolored');
+vowel('ar','ɑɹ','car',['ah','r'],'Start with a wide open "ah".|Glide your tongue up and back into "r".',['arm,art,army','farm,park,shark','car,star,jar'],'The car is parked at the farm.|A shark swam far.','car/core,hard/heard,barn/born','rcolored');
+vowel('or','ɔɹ','for',['oh','r'],'Start with rounded lips as for "oh".|Glide into "r", keeping the lips rounded.',['or,orange,organ','corn,fork,horse','door,four,more'],'Four horses ate corn.|Open the door for George.','for/far,born/barn,pour/par','rcolored');
+vowel('air','ɛɹ','air',['eh','r'],'Start with "eh".|Pull the tongue up and back into "r".',['air,area','fairy,parent,careful','bear,chair,hair'],'The bear sat on the chair.|Sara has fair hair.','bear/beer,hair/her,fair/far','rcolored');
+vowel('ear','ɪɹ','ear',['ih','r'],'Start with a small smile on "ih".|Pull the tongue back into "r".',['ear,earring','beard,period,zero','deer,near,cheer'],'I hear a deer near here.|We cheer all year.','ear/air,beer/bear,fear/fur','rcolored');
+vowel('ai','aɪ','my',['ah','ih'],'Open wide for "ah".|Glide up and forward to "ih", closing the jaw.',['I,ice,eye','bike,kite,five','my,pie,sky'],'I like my white bike.|Five kites fly high.','my/may,bite/bait,ride/road','diphthong');
+vowel('au','aʊ','now',['ae','uu'],'Open wide, tongue low.|Glide back while rounding your lips to "oo".',['out,owl,ouch','house,mouse,cloud','cow,now,how'],'A brown cow is outside now.|The mouse ran about the house.','now/no,town/tone,loud/load','diphthong');
+vowel('oi','ɔɪ','boy',['aw','ih'],'Start with rounded lips on "aw".|Glide to "ih" as your lips spread.',['oil,oyster','coin,noise,voice','boy,toy,joy'],'The boy enjoys his toy.|Join the noisy choir.','boil/bile,toy/tie,oil/aisle','diphthong');
+
+/* --- Blends: id, sound ids, words, sentences, position --- */
+const BY = Object.fromEntries(S.map(s => [s.id, s]));
+function blend(label, parts, words, sents, pos) {
+  const c = parts.split(' ').map(p => BY[p]);
+  const final = pos === 'final';
+  const fam = final ? 'final' : (c[c.length-1].id === 'l' ? 'lblend' : c[c.length-1].id === 'r' ? 'rblend' : c[0].id === 's' ? 'sblend' : 'wblend');
+  S.push({id: 'b_' + label, ipa: c.map(x => x.ipa).join(''), key: words.split(',')[0], label, group: fam,
+    poses: c.map(x => x.poses[0]), airs: c.map(x => x.air), voiced: c[c.length-1].voiced, air: c[0].air, age: '', parts: c.map(x => x.id),
+    steps: [
+      'Check each sound alone first: ' + c.map(x => '/' + x.ipa + '/').join(', then ') + '. Tap a link below if one is hard.',
+      'Say them slowly with a small gap: ' + c.map(x => x.ipa).join(' … ') + '.',
+      'Shrink the gap until the sounds slide together.',
+      final ? 'Put a vowel in front and keep every consonant to the very end.' : 'Add a vowel: ' + c.map(x => x.ipa).join('') + ' + "ee", "ah", "oo".',
+      'Do not add an extra "uh" between the sounds.'],
+    fixes: [['A sound is dropped (cluster reduction)', 'Tap one finger for each consonant while saying it.'], ['An extra "uh" sneaks in', 'Stretch the first sound, or move to the next without opening the jaw.']],
+    words: {initial: final ? [] : words.split(','), medial: [], final: final ? words.split(',') : []},
+    sentences: sents.split('|'), pairs: []});
+}
+[['bl','b l','blue,block,black,blow','The blue block is black.|Blow the bubbles.'],
+ ['cl','k l','clap,clock,cloud,clean','Clap by the clock.|Clean the cloudy glass.'],
+ ['fl','f l','fly,flag,floor,flower','The flag flew.|A fly is on the flower.'],
+ ['gl','g l','glue,glass,glove,globe','Glue the glass globe.|My glove glows.'],
+ ['pl','p l','play,plane,plum,plate','Please play with the plane.|A plum is on the plate.'],
+ ['sl','s l','slide,sleep,slow,slipper','Slide slowly.|The sleepy sloth slept.'],
+ ['br','b r','bread,brush,brown,broom','Brush the brown bread crumbs.|Bring the broom.'],
+ ['cr','k r','crab,cry,crown,crayon','The crab wore a crown.|Don\'t crush the crayon.'],
+ ['dr','d r','drum,dress,drink,drive','Drive to the drum shop.|Drink from the dry cup.'],
+ ['fr','f r','frog,fruit,from,friend','My friend has a frog.|Fresh fruit from France.'],
+ ['gr','g r','green,grass,grape,grin','Green grass grows.|Grab the grapes.'],
+ ['pr','p r','prize,pretty,pray,print','The prize is pretty.|Print the price.'],
+ ['tr','t r','tree,truck,train,trip','The truck is by the tree.|We took a train trip.'],
+ ['thr','th r','three,throw,throne,thread','Throw three threads.|Through the throne room.'],
+ ['sk','s k','sky,skate,school,skip','Skip to school.|We skate under the sky.'],
+ ['sm','s m','smile,smoke,small,smell','Smell the small rose.|Smile at me.'],
+ ['sn','s n','snow,snake,snack,snail','The snake had a snack.|Snails like snow.'],
+ ['sp','s p','spoon,spider,spin,spot','A spider sat on the spoon.|Spin to the spot.'],
+ ['st','s t','star,stop,stick,stone','Stop by the stone.|A star is on the stick.'],
+ ['sw','s w','swim,swing,sweet,swan','The swan can swim.|Sweet dreams on the swing.'],
+ ['tw','t w','twin,twelve,twig,twist','The twins found twelve twigs.|Twist twice.'],
+ ['dw','d w','dwarf,dwell,dwindle','The dwarf planet dwells far away.|Supplies dwindle.'],
+ ['qu','k w','queen,quick,quiet,quilt','The queen is quiet.|Quick, get the quilt.'],
+ ['spl','s p l','splash,split,splendid','Splash in the pool.|Split it in half.'],
+ ['spr','s p r','spray,spring,sprout','Spray the spring sprouts.|Sprint to the tree.'],
+ ['str','s t r','street,straw,strong,string','A strong string.|Stroll down the street.'],
+ ['scr','s k r','scrub,scream,screen,screw','Scrub the screen.|I scream for ice cream.'],
+ ['squ','s k w','square,squirrel,squeeze,squid','The squirrel sat in the square.|Squeeze the squid toy.'],
+ ['shr','sh r','shrimp,shrink,shrub,shred','The shrimp hid in the shrub.|Shred the paper.']
+].forEach(b => blend(...b));
+[['-st','s t','nest,fast,toast,list'],['-sk','s k','desk,mask,ask,tusk'],['-sp','s p','wasp,crisp,clasp,gasp'],
+ ['-nd','n d','hand,pond,wind,sand'],['-nt','n t','tent,ant,paint,plant'],['-mp','m p','jump,lamp,camp,stamp'],
+ ['-nk','ng k','pink,bank,sink,trunk'],['-lt','l t','belt,salt,melt,bolt'],['-ld','l d','cold,gold,field,child'],
+ ['-lk','l k','milk,silk,elk,bulk'],['-lp','l p','help,gulp,scalp,pulp'],['-ft','f t','gift,left,raft,soft'],
+ ['-pt','p t','kept,slept,wept,adapt'],['-ct','k t','fact,act,duct,insect'],['-ts','t s','hats,boats,cats,nuts'],['-ks','k s','box,socks,six,ducks']
+].forEach(([l,p,w]) => { const a = w.split(','); blend(l, p, w, 'I can say ' + a[0] + ' and ' + a[1] + '.|Look at the ' + a[2] + ' and the ' + a[3] + '.', 'final'); });
+S.forEach(s => { BY[s.id] = s; s.label = s.label || s.ipa; });
+
+const GROUPS = [['vowel','Vowels'],['rcolored','R-colored vowels'],['diphthong','Diphthongs'],['stop','Stops'],['nasal','Nasals'],['fricative','Fricatives'],['affricate','Affricates'],['liquid','Liquids (L, R)'],['glide','Glides'],['lblend','L-blends'],['rblend','R-blends'],['sblend','S-blends'],['wblend','W-blends'],['final','Final blends']];
+
+/* What the listener hears -> where to go */
+const PROBLEMS = [
+ ['"Wabbit" for "rabbit" (W for R)','r'],['"Bud" for "bird" or weak "er"','er ar or air ear r'],['"Wion" or "yion" for "lion" (L trouble)','l'],
+ ['Tongue shows on S or Z ("thun" for "sun")','s z'],['Slushy, wet S or SH (air out the sides)','s z sh'],['"Tar" for "car" (front of mouth for back)','k g ng'],
+ ['"Tun" for "sun", "pan" for "fan" (stops long sounds)','s z f v sh'],['"Fink" or "tink" for "think"','th'],['"Dis" or "vis" for "this"','dh'],
+ ['"Sip" for "ship"','sh zh'],['"Ship" for "chip", or "dam" for "jam"','ch j'],['Leaves off last sounds ("ca" for "cat")','t d p n'],
+ ['Drops a sound in blends ("poon" for "spoon")','b_sp b_st b_bl b_tr'],['Mixes up "sheep" and "ship"','iy ih'],['Mixes up "bed" and "bad"','eh ae'],
+ ['Mixes up "cup", "cap" and "cop"','uh ae ah'],['Mixes up "pool" and "pull"','oo uu'],['Mixes up "coat" and "caught"','oh aw'],['Unclear gliding vowels (my, now, boy, say, go)','ai au oi ey oh']
+];
+/* ---------- Helpers (no innerHTML anywhere: all text goes through textContent) ---------- */
+const $ = id => document.getElementById(id);
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) e.setAttribute(k, v === true ? '' : v);
+  }
+  e.append(...kids.flat(Infinity).filter(k => k != null && k !== false));
+  return e;
+}
+function svg(tag, attrs, parent) {
+  const e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.append(e);
+  return e;
+}
+const cleanups = [];
+const onLeave = fn => cleanups.push(fn);
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
+
+/* ---------- Storage (validated on every load; survives blocked storage) ---------- */
+const KEY = 'speech-practice-v1';
+const blank = () => ({tries: {}, screen: {}});
+function sanitize(raw) {
+  const out = blank();
+  if (!raw || typeof raw !== 'object') return out;
+  const count = n => Number.isInteger(n) && n >= 0 && n < 1e6;
+  for (const [id, stages] of Object.entries(raw.tries || {})) {
+    if (!Object.hasOwn(BY, id) || !stages || typeof stages !== 'object') continue;
+    for (const [stage, days] of Object.entries(stages)) {
+      if (!STAGE_IDS.includes(stage) || !days || typeof days !== 'object') continue;
+      for (const [day, r] of Object.entries(days)) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !r || !count(r.c) || !count(r.t) || r.c > r.t) continue;
+        ((out.tries[id] ||= {})[stage] ||= {})[day] = {c: r.c, t: r.t};
+      }
+    }
+  }
+  for (const [id, v] of Object.entries(raw.screen || {})) if (Object.hasOwn(BY, id) && (v === 0 || v === 1)) out.screen[id] = v;
+  return out;
+}
+let db = blank(), storageOK = true;
+function load() { try { db = sanitize(JSON.parse(localStorage.getItem(KEY))); } catch { db = blank(); storageOK = false; } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch { storageOK = false; } }
+
+/* ---------- Speech output (prefers on-device voices) ---------- */
+const synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
+let rate = 0.8;
+function voice() {
+  const v = synth.getVoices().filter(x => /^en[-_]/i.test(x.lang));
+  return v.find(x => x.localService && /US/i.test(x.lang)) || v.find(x => x.localService) || null;
+}
+function say(text) {
+  if (!synth) return;
+  synth.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  const v = voice(); if (v) u.voice = v;
+  u.lang = 'en-US'; u.rate = rate;
+  synth.speak(u);
+}
+const speakBtn = (word, text) => h('button', {type: 'button', class: 'word', 'aria-label': 'Hear ' + word, onclick: () => say(word)}, '🔊 ' + (text || word));
+
+/* ---------- Mouth diagrams ---------- */
+const PALATE = 'M108 203 C116 180 126 180 134 173 C150 152 170 143 192 143 C214 143 232 150 248 158';
+const lerp = (a, b, t) => a + (b - a) * t;
+const LIPS = { /* side: protrude, gap(null = follow jaw); front: width, open, round */
+  neutral:[0,null,88,18,0], closed:[0,0,88,0,0], bite:[0,2,86,6,0], spread:[-4,null,108,16,0],
+  open:[0,null,92,54,.3], round:[9,null,56,34,1], tight:[14,null,32,18,1], protrude:[11,null,60,22,.8]};
+function lipVals(p) {
+  const [out, gap, w, open] = LIPS[p.lip];
+  const jawPx = p.jaw * 40;
+  return {out, gap: gap === null ? 6 + jawPx * 0.8 : gap, w, open: (p.lip === 'closed' || p.lip === 'bite') ? open : open + jawPx * 0.5,
+    bite: p.lip === 'bite' ? 1 : 0, jawPx};
+}
+function mix(a, b, t) {
+  const q = {velum: lerp(a.velum, b.velum, t)};
+  for (const k of ['tip','blade','mid','back','root']) q[k] = [lerp(a[k][0], b[k][0], t), lerp(a[k][1], b[k][1], t)];
+  q.jaw = lerp(a.jaw, b.jaw, t);
+  const A = a.L || lipVals(a), B = b.L || lipVals(b);
+  q.L = Object.fromEntries(Object.keys(A).map(k => [k, lerp(A[k], B[k], t)]));
+  return q;
+}
+function smooth(pts) { /* Catmull-Rom to Bezier */
+  let d = 'M' + pts[0];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i-1] || pts[i], p1 = pts[i], p2 = pts[i+1], p3 = pts[i+2] || p2;
+    d += ' C' + [p1[0]+(p2[0]-p0[0])/6, p1[1]+(p2[1]-p0[1])/6] + ' ' + [p2[0]-(p3[0]-p1[0])/6, p2[1]-(p3[1]-p1[1])/6] + ' ' + p2;
+  }
+  return d;
+}
+/* Turn a sound into timed frames: {pose, ms, air, label} */
+function frames(s) {
+  const rest = {pose: POSE.rest, ms: 700, air: 'none', label: 'Rest'};
+  const f = [rest];
+  let voiced = s.voiced;
+  const push = (name, ms, air, label) => {
+    const pose = {...POSE[name], velum: air === 'nasal' ? 0 : 1};
+    f.push({pose, ms, air, label, voiced});
+  };
+  const one = (name, air, sym) => {
+    if (air === 'stop') { push(name, 800, 'hold', 'Close and hold /' + sym + '/'); push(s.id === 'ch' || s.id === 'j' || sym === 'tʃ' || sym === 'dʒ' ? 'sh' : 'uh', 700, 'burst', 'Release /' + sym + '/'); }
+    else push(name, 1400, air, 'Hold /' + sym + '/');
+  };
+  if (s.parts) s.parts.forEach((id, i) => { voiced = BY[id].voiced; one(s.poses[i], s.airs[i], BY[id].ipa); });
+  else if (s.air === 'stop') one(s.poses[0], 'stop', s.ipa);
+  else if (s.poses.length > 1) { push(s.poses[0], 1000, 'oral', 'Start'); push(s.poses[1], 1300, 'oral', 'Glide'); }
+  else push(s.poses[0], 2200, s.air, 'Hold /' + s.ipa + '/');
+  f.push({...rest, ms: 500});
+  return f;
+}
+function mouthView(s) {
+  const side = svg('svg', {viewBox: '20 60 330 320', role: 'img', 'aria-label': 'Side view of tongue, lips and soft palate for ' + s.label});
+  const air = svg('g', {}), path = (cls, d) => svg('path', {class: cls, d: d || ''}, side);
+  path('head', 'M150 62 C95 70 70 108 64 135 L42 165 L62 176');
+  path('cavity', 'M70 130 C130 92 240 92 305 140 L312 190 C270 140 215 132 160 138 C120 142 90 150 70 138 Z');
+  path('bone', PALATE);
+  path('wall', 'M306 140 C316 210 308 290 300 370');
+  const jawG = svg('g', {}, side), velum = path('soft'), tongue = path('tongue'),
+        upLip = path('lip'), loLip = path('lip');
+  path('tooth', 'M103 186 L117 183 L111 207 L103 206 Z');
+  const loTooth = path('tooth'), jawLine = svg('path', {class: 'head'}, jawG);
+  const folds = path('folds'); side.append(air);
+  const t = (x, y, txt) => { svg('text', {x, y, class: 'lbl'}, side).textContent = txt; };
+  t(150, 106, 'nose passage'); t(186, 135, 'palate'); t(312, 215, 'throat'); t(192, 362, 'voice box');
+  const dots = Array.from({length: 9}, () => svg('circle', {r: 4, class: 'air'}, air));
+
+  const front = svg('svg', {viewBox: '0 0 160 130', role: 'img', 'aria-label': 'Front view of lips for ' + s.label});
+  const lipOut = svg('path', {class: 'lip'}, front), hole = svg('path', {class: 'hole'}, front),
+        teethT = svg('rect', {class: 'tooth', rx: 3}, front), teethB = svg('rect', {class: 'tooth', rx: 3}, front),
+        ftongue = svg('ellipse', {class: 'tongue'}, front);
+  const oval = (w, h2) => `M${80-w/2} 65 Q${80-w/2} ${65-h2} 80 ${65-h2*0.9} Q${80+w/2} ${65-h2} ${80+w/2} 65 Q${80+w/2} ${65+h2} 80 ${65+h2} Q${80-w/2} ${65+h2} ${80-w/2} 65Z`;
+
+  function draw(p, airMode, clock, voiced) {
+    const L = p.L || lipVals(p), dy = L.jawPx;
+    tongue.setAttribute('d', smooth([[262,335], p.root, p.back, p.mid, p.blade, p.tip]) +
+      ` C${p.tip[0]+4} ${p.tip[1]+16} ${p.tip[0]+22} ${p.tip[1]+14} ${Math.max(p.tip[0]+20,135)} ${245+dy*0.5} C165 ${300+dy*0.4} 215 330 262 335Z`);
+    const vx = lerp(270, 303, p.velum), vy = lerp(236, 186, p.velum);
+    velum.setAttribute('d', `M246 157 C272 ${lerp(172,162,p.velum)} ${vx} ${vy-28} ${vx} ${vy} C${vx-14} ${vy-6} ${vx-26} ${lerp(190,172,p.velum)} 244 167Z`);
+    const x = 84 - L.out, uy = 196;
+    upLip.setAttribute('d', `M${x+22} 183 C${x-8} 180 ${x-16} ${uy} ${x} ${uy+6} C${x+10} ${uy+9} ${x+18} ${uy+2} ${x+22} 195Z`);
+    const lx = x + L.bite * 17, ly = uy + 6 + L.gap;
+    loLip.setAttribute('d', `M${x+24} ${ly+14} C${lx-12} ${ly+20} ${lx-14} ${ly} ${lx+2} ${ly} C${lx+14} ${ly-2} ${lx+20} ${ly+6} ${x+24} ${ly+14}Z`);
+    loTooth.setAttribute('d', `M106 ${210+dy*0.7} L114 ${209+dy*0.7} L120 ${232+dy*0.7} L108 ${233+dy*0.7}Z`);
+    jawLine.setAttribute('d', `M${x+20} ${ly+14} C70 ${250+dy} 80 ${285+dy} 115 ${295+dy} C170 ${308+dy} 215 325 232 370`);
+    const wob = voiced && airMode !== 'none' && airMode !== 'hold' ? Math.sin(clock / 22) * 5 : 0;
+    folds.setAttribute('d', `M248 352 Q${270+wob} ${344+wob} 292 352 M248 360 Q${270-wob} ${368-wob} 292 360`);
+    /* air route follows the current tongue shape */
+    const up = q => [q[0], q[1] - 9];
+    const route = airMode === 'nasal' ? [[282,345],[292,270],[292,190],[265,125],[170,115],[80,140],[35,160]]
+      : [[282,345],[292,270],up(p.back),up(p.mid),up(p.blade),up(p.tip),[x+6,uy+4+L.gap/2],[30,uy+4+L.gap/2]];
+    dots.forEach((c, i) => {
+      let u = (clock / (airMode === 'burst' ? 650 : 1800) + i / dots.length) % 1;
+      if (airMode === 'hold') u *= p.blade[1] < 186 || p.tip[1] < 186 ? 0.55 : p.back[1] < 172 ? 0.22 : 0.75;
+      const k = u * (route.length - 1), j = Math.min(Math.floor(k), route.length - 2), f = k - j;
+      c.setAttribute('cx', lerp(route[j][0], route[j+1][0], f));
+      c.setAttribute('cy', lerp(route[j][1], route[j+1][1], f));
+      c.style.display = airMode === 'none' ? 'none' : '';
+    });
+    const w = L.w, o = Math.max(L.open, 0);
+    lipOut.setAttribute('d', oval(w + 24, o / 2 + 15));
+    hole.setAttribute('d', oval(w, o / 2 + 0.5));
+    const tw = w * 0.56, show = o > 7 && L.bite < 0.5;
+    Object.entries({x: 80 - tw/2, y: 65 - o*0.45, width: tw, height: Math.min(o*0.28, 11)}).forEach(a => teethT.setAttribute(...a));
+    Object.entries({x: 80 - tw/2, y: 65 + o*0.45 - Math.min(o*0.2, 8), width: tw, height: Math.min(o*0.2, 8)}).forEach(a => teethB.setAttribute(...a));
+    if (L.bite > 0.5) Object.entries({x: 80 - w*0.3, y: 57, width: w*0.6, height: 13}).forEach(a => teethT.setAttribute(...a));
+    teethT.style.display = show || L.bite > 0.5 ? '' : 'none';
+    teethB.style.display = show ? '' : 'none';
+    const protruding = p.tip[0] < 100, raised = p.tip[1] < 186;
+    ftongue.style.display = protruding || (o > 12 && raised) ? '' : (o > 20 ? '' : 'none');
+    Object.entries({cx: 80, cy: protruding ? 65 : raised ? 63 : 65 + o*0.3,
+      rx: protruding ? w*0.26 : raised ? w*0.17 : w*0.28, ry: protruding ? 6 : raised ? o*0.22 : o*0.17}).forEach(a => ftongue.setAttribute(...a));
+  }
+
+  const F = frames(s), total = F.reduce((a, f) => a + f.ms, 0);
+  const caption = h('p', {class: 'cap', 'aria-live': 'off'});
+  const scrub = h('input', {type: 'range', min: 0, max: total - 1, value: 0, 'aria-label': 'Animation position'});
+  let time = 0, clock = 0, last = 0, raf = 0, speed = 1;
+  let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function at(ms) {
+    let i = 0;
+    while (i < F.length - 1 && ms >= F[i].ms) ms -= F[i++].ms;
+    const cur = F[i], prev = F[i-1] || cur;
+    const e = Math.min(ms / Math.min(350, cur.ms), 1);
+    return {cur, pose: mix(prev.pose, cur.pose, e * e * (3 - 2 * e))};
+  }
+  function render() {
+    const {cur, pose} = at(time);
+    draw(pose, cur.air, clock, cur.voiced);
+    if (caption.textContent !== cur.label) caption.textContent = cur.label;
+    scrub.value = time;
+  }
+  function tick(now) {
+    const dt = Math.min(now - (last || now), 60) * speed; last = now;
+    time = (time + dt) % total; clock += dt; render();
+    raf = requestAnimationFrame(tick);
+  }
+  const playBtn = h('button', {type: 'button', onclick: () => setPlay(!playing)});
+  function setPlay(on) {
+    playing = on; cancelAnimationFrame(raf); last = 0;
+    if (on) raf = requestAnimationFrame(tick);
+    playBtn.textContent = on ? '⏸ Pause' : '▶ Play';
+  }
+  scrub.addEventListener('input', () => { setPlay(false); time = +scrub.value; clock = time; render(); });
+  if (!playing) { let ms = 0; for (const f of F.slice(0, 1)) ms += f.ms; time = ms + 400; }
+  render(); setPlay(playing);
+  onLeave(() => cancelAnimationFrame(raf));
+  const speeds = h('select', {'aria-label': 'Animation speed', onchange: e => { speed = +e.target.value; }},
+    [['1','Normal'],['0.5','Slow'],['0.25','Very slow']].map(([v, l]) => h('option', {value: v}, l)));
+  return h('div', {class: 'card'},
+    h('div', {class: 'views'},
+      h('figure', {}, side, h('figcaption', {}, 'Side view (face looks left)')),
+      h('figure', {}, front, h('figcaption', {}, 'Front view (mirror this)'),
+        h('p', {class: 'badge ' + (s.voiced ? 'on' : '')}, s.voiced ? '🔔 Voice ON at the end: throat buzzes' : '🤫 Voice OFF: throat is quiet'))),
+    caption, h('div', {class: 'row'}, playBtn, speeds, scrub));
+}
+
+/* ---------- Mirror camera and recorder (nothing leaves the device) ---------- */
+function mediaTools() {
+  const video = h('video', {playsinline: true, muted: true, hidden: true}), audio = h('audio', {controls: true, hidden: true});
+  const note = h('p', {class: 'small', role: 'status'});
+  let cam = null, mic = null, rec = null, url = null, timer = 0, camBusy = false, micBusy = false, dead = false;
+  const stop = stream => stream && stream.getTracks().forEach(t => t.stop());
+  const camBtn = h('button', {type: 'button'}, '🪞 Mirror');
+  const recBtn = h('button', {type: 'button'}, '🎙 Record');
+  camBtn.addEventListener('click', async () => {
+    if (camBusy) return;
+    if (cam) { stop(cam); cam = null; video.hidden = true; return; }
+    camBusy = true;
+    try {
+      const s = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'user'}});
+      if (dead) return stop(s);
+      cam = s; video.srcObject = s; video.muted = true; video.hidden = false; await video.play();
+    } catch { note.textContent = 'Camera unavailable or permission denied. Use a hand mirror.'; }
+    finally { camBusy = false; }
+  });
+  recBtn.addEventListener('click', async () => {
+    if (micBusy) return;
+    if (rec && rec.state === 'recording') return rec.stop();
+    if (!window.MediaRecorder) { note.textContent = 'Recording is not supported in this browser.'; return; }
+    micBusy = true;
+    try {
+      const s = await navigator.mediaDevices.getUserMedia({audio: true});
+      if (dead) return stop(s);
+      mic = s; const chunks = [];
+      rec = new MediaRecorder(s);
+      rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+      rec.onstop = () => {
+        clearTimeout(timer); stop(s); recBtn.textContent = '🎙 Record';
+        if (dead || !chunks.length) return;
+        if (url) URL.revokeObjectURL(url);
+        url = URL.createObjectURL(new Blob(chunks, {type: rec.mimeType}));
+        audio.src = url; audio.hidden = false; note.textContent = 'Listen back: did it match the model?';
+      };
+      rec.start(); recBtn.textContent = '⏹ Stop'; note.textContent = 'Recording (30 seconds maximum)…';
+      timer = setTimeout(() => rec.state === 'recording' && rec.stop(), 30000);
+    } catch { stop(mic); note.textContent = 'Microphone unavailable or permission denied.'; }
+    finally { micBusy = false; }
+  });
+  onLeave(() => { dead = true; clearTimeout(timer); if (rec && rec.state === 'recording') rec.stop(); stop(cam); stop(mic); if (url) URL.revokeObjectURL(url); });
+  return h('div', {class: 'card noprint'}, h('div', {class: 'row'}, camBtn, recBtn), video, audio, note);
+}
+
+/* ---------- Ten-step program ---------- */
+const STAGES = [
+ ['ready','Get ready'],['listen','Listen'],['place','Place'],['alone','Sound alone'],['syll','Syllables'],
+ ['words','Words'],['phrases','Phrases'],['sentences','Sentences'],['talk','Conversation'],['home','Review']
+];
+const STAGE_IDS = STAGES.map(s => s[0]);
+const SCORED = ['alone','syll','words','phrases','sentences','talk'];
+function stats(id, stage) {
+  const days = Object.entries(db.tries[id]?.[stage] || {}).sort();
+  const good = r => r.t >= 20 && r.c / r.t >= 0.8;
+  return {days, today: db.tries[id]?.[stage]?.[today()] || {c: 0, t: 0},
+    mastered: days.length >= 2 && days.slice(-2).every(([, r]) => good(r))};
+}
+function scorer(s, stage) {
+  const out = h('p', {class: 'score', role: 'status'});
+  const history = [];
+  const paint = () => {
+    const x = stats(s.id, stage), r = x.today;
+    out.textContent = 'Today: ' + r.c + ' / ' + r.t + (r.t ? ' (' + Math.round(100 * r.c / r.t) + '%)' : '') +
+      (x.mastered ? '  ✅ Goal met on 2 days. Move to the next step.' : '  Goal: 80% of 20+ tries on 2 days.');
+  };
+  const mark = ok => {
+    const day = today();
+    const r = (((db.tries[s.id] ||= {})[stage] ||= {})[day] ||= {c: 0, t: 0});
+    r.t++; r.c += ok; history.push([day, ok]); save(); paint();
+  };
+  const undo = () => {
+    const last = history.pop(); if (!last) return;
+    const r = db.tries[s.id]?.[stage]?.[last[0]];
+    if (r && r.t) { r.t--; r.c -= last[1]; save(); paint(); }
+  };
+  paint();
+  return h('div', {class: 'card noprint'}, h('div', {class: 'row'},
+    h('button', {type: 'button', class: 'good', onclick: () => mark(1)}, '✓ Good'),
+    h('button', {type: 'button', class: 'bad', onclick: () => mark(0)}, '✗ Not yet'),
+    h('button', {type: 'button', onclick: undo}, '↶ Undo')), out);
+}
+const ul = (items, cls) => h('ul', {class: cls}, items.map(i => h('li', {}, i)));
+const ol = items => h('ol', {}, items.map(i => h('li', {}, i)));
+const wordGrid = list => h('div', {class: 'words'}, list.map(w => speakBtn(w)));
+const isVowel = s => ['vowel','rcolored','diphthong'].includes(s.group);
+const allWords = s => [...s.words.initial, ...s.words.medial, ...s.words.final];
+function syllables(s) {
+  const sym = s.label.replace('-', ''), V = ['ee','ay','ah','oh','oo'];
+  if (isVowel(s)) return ['b','m','d','h','s'].map(c => c + ' + ' + sym).concat([sym + ' + t', sym + ' + m']);
+  if (s.group === 'final') return V.map(v => v + ' + ' + sym);
+  const out = [];
+  if (s.words.initial.length) out.push(...V.map(v => sym + ' + ' + v));
+  if (s.words.medial.length) out.push(...V.map(v => v + ' + ' + sym + ' + ' + v));
+  if (s.words.final.length) out.push(...V.map(v => v + ' + ' + sym));
+  return out;
+}
+function listenGame(s) {
+  const pairs = s.pairs.filter(([a, b]) => a !== 'thun' && b !== 'thun');
+  if (!pairs.length || !synth) return h('div', {}, h('p', {}, 'Listen to each word and notice the target sound. Say nothing yet.'), wordGrid(allWords(s).slice(0, 8)));
+  const box = h('div', {class: 'card'}), msg = h('p', {role: 'status'});
+  let right = 0, n = 0, pair, answer;
+  const choices = h('div', {class: 'row'});
+  function next() {
+    pair = pairs[Math.floor(Math.random() * pairs.length)]; answer = Math.floor(Math.random() * 2);
+    choices.replaceChildren(...pair.map((w, i) => h('button', {type: 'button', onclick: () => {
+      if (answer === null) return;
+      n++; const ok = i === answer; right += ok; answer = null;
+      msg.textContent = (ok ? '✓ Yes. ' : '✗ It was "' + pair[1 - i] + '". ') + right + ' of ' + n + ' correct.';
+    }}, w)));
+  }
+  next();
+  box.append(h('p', {}, 'Press Play, then pick the word you heard. Aim for 8 of 10 before you practice saying it.'),
+    h('div', {class: 'row'}, h('button', {type: 'button', onclick: () => { if (answer !== null) say(pair[answer]); }}, '🔊 Play word'),
+      h('button', {type: 'button', onclick: () => { next(); msg.textContent = ''; say(pair[answer]); }}, 'Next pair')), choices, msg);
+  return box;
+}
+function stageBody(s, stage) {
+  const sym = '/' + s.ipa + '/';
+  const cueWord = 'the sound in "' + s.key + '"';
+  switch (stage) {
+    case 'ready': return [ol(['Choose a quiet room. Turn off TV and music.','Sit tall, feet supported, shoulders relaxed.','Have a mirror (or the Mirror button) and a drink of water.','Take three easy breaths: in through the nose, out through the mouth.','Plan 10 to 15 minutes. Short daily practice beats one long weekly session.','Hearing matters: if hearing has not been checked recently, arrange a hearing test.'])];
+    case 'listen': return [h('p', {}, 'Train the ear first. Today\'s target is ' + sym + ', ' + cueWord + '.'), listenGame(s)];
+    case 'place': return [h('h3', {}, 'Set your mouth, step by step'), ol(s.steps),
+      s.parts ? h('p', {}, 'Practice the parts: ', s.parts.map(p => h('a', {class: 'chip', href: '#/sound/' + p}, '/' + BY[p].ipa + '/ ' + BY[p].key))) : null,
+      h('h3', {}, 'If it sounds wrong'), h('dl', {}, s.fixes.flatMap(([p, f]) => [h('dt', {}, p), h('dd', {}, f)]))];
+    case 'alone': return [h('p', {}, 'Say ' + sym + ' by itself 20 times. Check the diagram and the mirror each time.'),
+      h('p', {}, s.air === 'stop' ? 'Quick sounds: say them crisply without adding a big "uh".' : 'Long sounds: hold for 2 to 3 seconds, smooth and easy.'),
+      h('p', {class: 'small'}, 'Computer voices say single sounds badly, so copy the sound inside "' + s.key + '": '), speakBtn(s.key), scorer(s, stage)];
+    case 'syll': return [h('p', {}, 'Join the sound to vowels. Start slowly, then smoothly.'), h('div', {class: 'words'}, syllables(s).map(x => h('span', {class: 'tile'}, x))), scorer(s, stage)];
+    case 'words': return [h('p', {}, 'Tap a word to hear it, then say it 3 times. Master one position before the next.'),
+      Object.entries(s.words).filter(([, l]) => l.length).map(([pos, l]) => [h('h3', {}, pos[0].toUpperCase() + pos.slice(1) + ' position'), wordGrid(l)]), scorer(s, stage)];
+    case 'phrases': { const w = allWords(s).slice(0, 8);
+      return [h('p', {}, 'Say each phrase. Keep the target sound clear.'), h('div', {class: 'words'}, w.map((x, i) => speakBtn(['I see ','Say ','Find the word ','Not '][i % 4] + x))), scorer(s, stage)]; }
+    case 'sentences': return [h('p', {}, 'Read or repeat. First slowly, then at a normal pace.'), h('div', {class: 'words col'}, s.sentences.map(x => speakBtn(x))), scorer(s, stage)];
+    case 'talk': return [h('p', {}, 'Use the sound in real talk for 3 to 5 minutes. A helper listens and scores.'),
+      ul(['Describe your favorite meal or game.','Explain how to make a sandwich.','Retell a story using: ' + allWords(s).slice(0, 4).join(', ') + '.','Ask and answer five questions.','Carry-over: pick one daily moment (breakfast, car ride) to use your new sound.']), scorer(s, stage)];
+    default: return [h('p', {}, 'Your progress for this sound:'),
+      h('table', {}, h('tr', {}, ['Step','Latest','Goal'].map(t => h('th', {}, t))), SCORED.map(k => {
+        const x = stats(s.id, k), d = x.days.at(-1);
+        return h('tr', {}, h('td', {}, STAGES.find(a => a[0] === k)[1]), h('td', {}, d ? d[1].c + '/' + d[1].t + ' on ' + d[0] : '—'), h('td', {}, x.mastered ? '✅ Met' : 'In progress'));
+      })),
+      h('h3', {}, 'Home practice plan'), ul(['Mon to Fri: 10 minutes, current step.','Sat: play a game using the word list.','Sun: rest, or re-do the listening game.','Once a week, record the same sentences and compare.']),
+      h('button', {type: 'button', class: 'noprint', onclick: () => window.print()}, '🖨 Print this sheet'),
+      h('div', {class: 'printonly'}, h('h3', {}, 'Practice words: ' + sym), h('p', {}, allWords(s).join(' · ')), ul(s.sentences))];
+  }
+}
+
+/* ---------- Pages ---------- */
+const soundLink = id => { const s = BY[id]; return h('a', {class: 'tile', href: '#/sound/' + id}, h('b', {}, s.parts ? s.label : '/' + s.ipa + '/'), h('small', {}, s.key)); };
+function pageHome() {
+  return [h('h2', {}, 'Speech sound practice, from first try to conversation'),
+    h('p', {}, 'Built around traditional articulation therapy: hear it, place it, say it alone, then in syllables, words, phrases, sentences and talk.'),
+    ol(['Read the safety notes.','Run the screening to find hard sounds, or use Problem finder.','Open a sound and follow steps 1 to 10.','Score each try. Move up at 80% on two days.']),
+    h('div', {class: 'row'}, h('a', {class: 'btn', href: '#/screen'}, 'Start screening'), h('a', {class: 'btn', href: '#/finder'}, 'Problem finder'), h('a', {class: 'btn', href: '#/sounds'}, 'All sounds')),
+    h('p', {class: 'warn'}, 'Education and practice aid only. It does not diagnose and does not replace a licensed speech-language pathologist. Sudden slurred or lost speech is an emergency: call your emergency number now.')];
+}
+function pageSounds() {
+  return [h('h2', {}, 'All sounds'), h('nav', {class: 'row'}, GROUPS.map(([g, n]) => h('button', {type: 'button', class: 'chip', onclick: () => $('g-' + g).scrollIntoView()}, n))),
+    GROUPS.map(([g, n]) => h('section', {id: 'g-' + g}, h('h3', {}, n), h('div', {class: 'grid'}, S.filter(s => s.group === g).map(s => soundLink(s.id)))))];
+}
+function pageSearch(q) {
+  const term = q.toLowerCase().replace(/[\/\s]/g, '');
+  const hits = S.filter(s => [s.id.replace('b_', ''), s.ipa, s.label, s.key].some(v => v.toLowerCase() === term) || allWords(s).some(w => w.toLowerCase() === term));
+  return [h('h2', {}, 'Search: ' + q), hits.length ? h('div', {class: 'grid'}, hits.map(s => soundLink(s.id))) : h('p', {}, 'No match. Try a letter pair such as "sh" or "br", or a practice word such as "rabbit".')];
+}
+function pageFinder() {
+  return [h('h2', {}, 'Problem finder'), h('p', {}, 'Pick what you hear.'),
+    PROBLEMS.map(([label, ids]) => h('details', {}, h('summary', {}, label), h('div', {class: 'grid'}, ids.split(' ').map(soundLink))))];
+}
+function pageScreen() {
+  const list = S.filter(s => !s.parts);
+  const result = h('div', {role: 'status'});
+  const paint = () => {
+    const miss = Object.keys(db.screen).filter(k => db.screen[k] === 0);
+    result.replaceChildren(h('h3', {}, 'Sounds to work on (' + miss.length + ')'),
+      miss.length ? h('div', {class: 'grid'}, miss.map(soundLink)) : h('p', {}, 'None marked yet.'));
+  };
+  const rows = list.map(s => {
+    const words = [s.words.initial[0], s.words.medial[0], s.words.final[0]].filter(Boolean);
+    const btns = [[1,'✓'],[0,'✗']].map(([v, t]) => h('button', {type: 'button', 'aria-pressed': String(db.screen[s.id] === v), 'aria-label': (v ? 'Correct ' : 'Needs work ') + s.key,
+      onclick: e => { db.screen[s.id] = v; save(); btns.forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); paint(); }}, t));
+    return h('div', {class: 'screenrow'}, h('b', {}, '/' + s.ipa + '/'), h('span', {}, words.join(', ')), h('span', {}, btns));
+  });
+  paint();
+  return [h('h2', {}, 'Quick screening'), h('p', {}, 'The speaker reads or names each word without hearing a model first. Mark ✓ if the target sound is right in every word, ✗ if not. Accent and dialect differences are not disorders.'),
+    h('button', {type: 'button', onclick: () => { db.screen = {}; save(); route(); }}, 'Clear answers'), rows, result];
+}
+function pageSound(id, stage) {
+  const s = BY[id], i = STAGE_IDS.indexOf(stage), n = S.indexOf(s);
+  const go = k => '#/sound/' + id + '/' + STAGE_IDS[k];
+  const title = s.parts ? s.label + ' blend  /' + s.ipa + '/' : '/' + s.ipa + '/ as in "' + s.key + '"';
+  return [h('div', {class: 'row between noprint'},
+      h('a', {href: '#/sound/' + S[(n + S.length - 1) % S.length].id}, '‹ Previous sound'), h('a', {href: '#/sounds'}, 'All sounds'), h('a', {href: '#/sound/' + S[(n + 1) % S.length].id}, 'Next sound ›')),
+    h('h2', {}, title),
+    s.age ? h('p', {class: 'small'}, 'Typical US English age (90% of children): ' + s.age + ' years;months. Crowe & McLeod, 2020.') : null,
+    h('div', {class: 'split'}, h('div', {class: 'noprint'}, mouthView(s), mediaTools()),
+      h('div', {},
+        h('nav', {class: 'steps noprint', 'aria-label': 'Therapy steps'}, STAGES.map(([k, name], idx) => h('a', {href: go(idx), 'aria-current': k === stage ? 'step' : null}, (idx + 1) + '. ' + name))),
+        h('section', {class: 'card'}, h('h3', {}, 'Step ' + (i + 1) + ' of 10: ' + STAGES[i][1]), stageBody(s, stage)),
+        h('div', {class: 'row between noprint'},
+          i > 0 ? h('a', {class: 'btn', href: go(i - 1)}, '‹ Back') : h('span'),
+          i < 9 ? h('a', {class: 'btn', href: go(i + 1)}, 'Next step ›') : h('a', {class: 'btn', href: '#/sounds'}, 'Choose next sound ›'))))];
+}
+function pageProgress() {
+  const msg = h('p', {role: 'status'});
+  const ids = Object.keys(db.tries);
+  const file = h('input', {type: 'file', accept: 'application/json,.json', 'aria-label': 'Import backup', onchange: async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      if (f.size > 1e6) throw 0;
+      const raw = JSON.parse(await f.text());
+      if (!raw || typeof raw.tries !== 'object') throw 0;
+      db = sanitize(raw); save(); route();
+    } catch { msg.textContent = 'That file is not a valid backup.'; }
+  }});
+  return [h('h2', {}, 'Progress'), storageOK ? null : h('p', {class: 'warn'}, 'This browser is blocking storage; progress lasts only until you close the page.'),
+    ids.length ? h('table', {}, h('tr', {}, ['Sound','Tries','Accuracy','Steps met'].map(t => h('th', {}, t))), ids.map(id => {
+      const all = Object.values(db.tries[id]).flatMap(d => Object.values(d));
+      const t = all.reduce((a, r) => a + r.t, 0), c = all.reduce((a, r) => a + r.c, 0);
+      return h('tr', {}, h('td', {}, h('a', {href: '#/sound/' + id + '/home'}, BY[id].label + ' (' + BY[id].key + ')')), h('td', {}, String(t)), h('td', {}, t ? Math.round(100 * c / t) + '%' : '—'), h('td', {}, SCORED.filter(k => stats(id, k).mastered).length + ' / ' + SCORED.length));
+    })) : h('p', {}, 'No practice recorded yet.'),
+    h('div', {class: 'row'},
+      h('button', {type: 'button', onclick: () => {
+        const u = URL.createObjectURL(new Blob([JSON.stringify(db)], {type: 'application/json'}));
+        h('a', {href: u, download: 'speech-progress-' + today() + '.json'}).click();
+        setTimeout(() => URL.revokeObjectURL(u), 5000);
+      }}, 'Export backup'),
+      h('label', {}, 'Import: ', file),
+      h('button', {type: 'button', class: 'bad', onclick: () => { if (confirm('Erase all saved progress on this device?')) { db = blank(); save(); route(); } }}, 'Erase all')), msg,
+    h('p', {class: 'small'}, 'Data stays in this browser. Do not enter names or health details. On a shared device, export and then erase.')];
+}
+function pageSafety() {
+  return [h('h2', {}, 'Safety and when to get help'),
+    h('p', {class: 'warn'}, 'Emergency: sudden slurred speech, loss of words, face drooping or arm weakness can mean stroke. Call your emergency number immediately.'),
+    h('h3', {}, 'See a licensed speech-language pathologist (and a doctor) if'),
+    ul(['Speech changed after illness, injury, surgery or for no clear reason.','There is trouble swallowing, choking, or food or liquid coming out of the nose.','Voice is hoarse for more than 3 weeks.','Speech sounds nasal, or there is a known or suspected palate difference.','A child is hard to understand for their age, is frustrated or avoids talking, or has lost skills.','There is stuttering, or possible hearing loss.','No progress after a few weeks of regular practice.']),
+    h('h3', {}, 'What this app does not do'),
+    ul(['It does not diagnose.','It does not judge your speech: a person scores each try.','It does not treat stuttering, voice, swallowing or language disorders.','It does not use non-speech mouth exercises (blowing, tongue push-ups), which are not supported as a way to improve speech sounds.']),
+    h('h3', {}, 'Privacy'),
+    ul(['No accounts, analytics or uploads by this app.','Camera and recordings stay in memory and are discarded when you leave the sound.','Spoken models use your browser\'s voices. An on-device voice is chosen when available; some browser voices send the text to the vendor.','Diagrams are simplified teaching drawings. Real mouths vary.'])];
+}
+function route() {
+  while (cleanups.length) cleanups.pop()();
+  if (synth) synth.cancel();
+  let parts = location.hash.replace(/^#\/?/, '').split('/');
+  try { parts = parts.map(decodeURIComponent); } catch { parts = ['home']; }
+  const [page, a, b] = parts;
+  const pages = {home: pageHome, sounds: pageSounds, finder: pageFinder, screen: pageScreen, progress: pageProgress, safety: pageSafety};
+  let nodes;
+  if (page === 'sound' && Object.hasOwn(BY, a)) nodes = pageSound(a, STAGE_IDS.includes(b) ? b : 'ready');
+  else if (page === 'search' && a) nodes = pageSearch(a.slice(0, 40));
+  else nodes = (Object.hasOwn(pages, page) ? pages[page] : pageHome)();
+  $('main').replaceChildren(...nodes.flat(Infinity).filter(Boolean));
+  document.querySelectorAll('header nav a').forEach(l => l.toggleAttribute('data-on', l.hash === '#/' + (page || 'home')));
+}
+/* Keep scroll position when moving between steps of the same sound */
+let lastKey = '';
+addEventListener('hashchange', () => {
+  const key = location.hash.split('/').slice(0, 3).join('/');
+  const y = scrollY; route();
+  scrollTo(0, key === lastKey ? y : 0); lastKey = key;
+});
+$('search').addEventListener('submit', e => {
+  e.preventDefault();
+  const q = $('q').value.trim();
+  if (q) location.hash = '#/search/' + encodeURIComponent(q);
+});
+load(); route();
+lastKey = location.hash.split('/').slice(0, 3).join('/');
+</script>
+</body>
+</html>
