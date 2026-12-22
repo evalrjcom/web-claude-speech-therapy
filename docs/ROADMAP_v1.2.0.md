@@ -1,4 +1,4 @@
-# Roadmap and suggestions: Speech Sound Studio v1.1.0
+# Roadmap and suggestions: Speech Sound Studio v1.2.0
 
 ## Improve effectiveness
 1. **SLP content review** of cues, word lists, pairs and diagrams. Do this first.

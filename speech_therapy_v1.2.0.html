@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zoizxuKmy7UFC6SO9XqQxIrvCbZj/vJ0yKc/sNdsj84='; style-src 'unsafe-inline'; media-src blob: mediastream:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-E+kyQS9tFTIWZq8MyaZb2cZoMz2vto6cWBGvZmsU4oI='; style-src 'unsafe-inline'; media-src blob: mediastream:; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Speech Sound Studio v1.1.0</title>
-<!-- speech_therapy_v1.1.0.html -->
+<title>Speech Sound Studio v1.2.0</title>
+<!-- speech_therapy_v1.2.0.html -->
 <style>
-/* v1.1.0 UI: new design system, manual dark mode, bottom tab bar on phones */
+/* v1.2.0 UI: new design system, manual dark mode, bottom tab bar on phones */
 :root{--bg:#f3f5fb;--card:#fff;--ink:#141c2e;--dim:#566079;--line:#dde3f0;--brand:#3454d1;--brand2:#6d3fd1;--on:#fff;--tongue:#e8707f;--lip:#c8485f;--soft:#e9a0a8;--ok:#14804a;--no:#c0392b;--shadow:0 1px 2px #10182812,0 6px 18px #1018280d;color-scheme:light}
 :root[data-theme=dark]{--bg:#0d1220;--card:#171e2e;--ink:#e9edf7;--dim:#a6b0c6;--line:#2b354d;--brand:#93adff;--brand2:#b79cff;--on:#0d1220;--ok:#4ccf8a;--no:#ff8578;--shadow:none;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(66px + env(safe-area-inset-bottom))}
@@ -46,6 +46,7 @@ dt{font-weight:600}dd{margin:0 0 8px}li{margin-bottom:4px}
 table{border-collapse:collapse;width:100%;margin-bottom:12px}td,th{border-bottom:1px solid var(--line);text-align:left;padding:6px}
 .screenrow{display:grid;grid-template-columns:3.5em 1fr auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
 details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}summary{cursor:pointer;font-weight:600}details .grid{margin-top:10px}
+.tipblock ul{margin-bottom:4px;padding-left:20px}.tipblock p{margin-top:0;overflow-wrap:anywhere}
 .views{display:grid;grid-template-columns:2fr 1fr;gap:8px}figure{margin:0;text-align:center}svg{width:100%;height:auto}figcaption{font-size:.8rem;color:var(--dim)}
 .legend{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;font-size:.75rem;color:var(--dim)}.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}.k-tongue::before{background:var(--tongue)}.k-lips::before{background:var(--lip)}.k-air::before{background:#2f9be0}.k-soft::before{background:var(--soft)}
 .head,.wall{fill:none;stroke:var(--dim);stroke-width:2.5}.cavity{fill:var(--line);opacity:.5}.bone{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round}
@@ -64,14 +65,14 @@ video{width:100%;max-height:260px;transform:scaleX(-1);border-radius:8px;margin-
 <body>
 <button type="button" class="skip" id="skip">Skip to content</button>
 <header><div class="bar">
-<h1>🗣 Speech Sound Studio <span class="small">v1.1.0</span></h1>
-<nav class="tabs" aria-label="Main"><a href="#/home"><span aria-hidden="true">🏠</span>Home</a><a href="#/screen"><span aria-hidden="true">📝</span>Screen</a><a href="#/finder"><span aria-hidden="true">🔍</span>Finder</a><a href="#/sounds"><span aria-hidden="true">🔤</span>Sounds</a><a href="#/progress"><span aria-hidden="true">📈</span>Progress</a><a href="#/safety"><span aria-hidden="true">🛟</span>Safety</a></nav>
+<h1>🗣 Speech Sound Studio <span class="small">v1.2.0</span></h1>
+<nav class="tabs" aria-label="Main"><a href="#/home"><span aria-hidden="true">🏠</span>Home</a><a href="#/screen"><span aria-hidden="true">📝</span>Screen</a><a href="#/finder"><span aria-hidden="true">🔍</span>Finder</a><a href="#/sounds"><span aria-hidden="true">🔤</span>Sounds</a><a href="#/tips"><span aria-hidden="true">💡</span>Tips</a><a href="#/progress"><span aria-hidden="true">📈</span>Progress</a><a href="#/safety"><span aria-hidden="true">🛟</span>Safety</a></nav>
 <button type="button" id="theme" aria-label="Switch light or dark theme">◐</button>
 <form id="search" role="search"><input type="search" id="q" maxlength="40" list="suggest" placeholder="Jump to: r, sh, ee, lisp, rabbit…" aria-label="Search sounds"><datalist id="suggest"></datalist><button>Go</button></form>
 </div></header>
 <main id="main"><noscript>This app needs JavaScript.</noscript></main>
 <div id="toast" role="status"></div>
-<footer class="small">Speech Sound Studio v1.1.0 (speech_therapy_v1.1.0.html). Practice aid, not medical care.</footer>
+<footer class="small">Speech Sound Studio v1.2.0 (speech_therapy_v1.2.0.html). Practice aid, not medical care.</footer>
 <script>
 'use strict';
 /* ---------- Clinical content (General American English) ---------- */
@@ -191,7 +192,7 @@ add('zh','ʒ','measure','fricative',['sh'],1,'oral','5;0–5;11',
 add('h','h','hat','fricative',['h'],0,'oral','2;0–2;11',
  st('Open your mouth and relax your tongue.|Get your mouth ready for the vowel that comes next.|Breathe out gently, as if fogging a mirror.|Glide into the vowel.'),
  'Sound is missing>Use the mirror-fog or hand-on-mouth test.|Harsh throat scrape>Use an easier, softer sigh.',
- 'hat,hi,house,hop,hand','ahead,behind,beehive,unhappy,greenhouse' /* v1.1.0 FIX: "forehead" is often said without /h/ */,'','Harry has a happy horse.|Hold my hand behind the house.|He hid ahead of us.','hat/at,hear/ear,hill/ill');
+ 'hat,hi,house,hop,hand','ahead,behind,beehive,unhappy,greenhouse' /* 1.1.0 FIX: "forehead" is often said without /h/ */,'','Harry has a happy horse.|Hold my hand behind the house.|He hid ahead of us.','hat/at,hear/ear,hill/ill');
 
 /* --- Affricates --- */
 add('ch','tʃ','chair','affricate',['chstop','sh'],0,'stop','4;0–4;11',
@@ -316,6 +317,62 @@ const PROBLEMS = [
  ['Drops a sound in blends ("poon" for "spoon")','b_sp b_st b_bl b_tr'],['Mixes up "sheep" and "ship"','iy ih'],['Mixes up "bed" and "bad"','eh ae'],
  ['Mixes up "cup", "cap" and "cop"','uh ae ah'],['Mixes up "pool" and "pull"','oo uu'],['Mixes up "coat" and "caught"','oh aw'],['Unclear gliding vowels (my, now, boy, say, go)','ai au oi ey oh']
 ];
+/* ---------- v1.2.0 NEW: teaching tips from published SLP sources ----------
+   Paraphrased, not quoted. Credentials are as printed on each page (read December 2026). */
+const SOURCES = {
+  lowery: ['Mary Lowery, M.S., CCC-SLP', 'Cues for Children with Speech Errors (Handy Handouts)', 'https://www.handyhandouts.com/pdf/6_CuesforChildren.pdf'],
+  barnesR: ['Abby Barnes, M.S., CCC-SLP', 'Teaching children the R sound (Expressable)', 'https://www.expressable.com/learning-center/speech-sounds/teaching-children-the-r-sound-what-you-need-to-know'],
+  sherred: ['Leanne Sherred, M.S., CCC-SLP', 'Helping children pronounce the S sound (Expressable)', 'https://expressable.com/learning-center/speech-sounds/helping-children-pronounce-the-s-sound'],
+  barnesTH: ['Abby Barnes, M.S., CCC-SLP', 'Helping children pronounce their TH sounds (Expressable)', 'https://expressable.com/learning-center/speech-sounds/helping-children-pronounce-their-th-sounds'],
+  asha: ['American Speech-Language-Hearing Association (professional association)', 'Tips for parents and caregivers', 'https://www.asha.org/about/press-room/articles/tips-for-parents-and-caregivers-supporting-your-child-who-has-a-communication-disorder/']
+};
+const GENERAL_TIPS = [
+  ['lowery', ['Model the sound correctly during meals, calendar time and other routines. The child does not have to repeat it.',
+    'Praise correct tries. Do not correct every missed word.',
+    'Point out the target sound in schoolwork, books and signs.',
+    'Ask the child\'s own speech-language pathologist which prompts they use, so home and therapy match.']],
+  ['asha', ['In everyday talk, let the child finish. Do not interrupt to correct; save correcting for practice time.',
+    'Give full attention and respond warmly when the child communicates.',
+    'Talk about daily activities, read and sing together.',
+    'Use the language you are most comfortable with. A second language does not delay speech.',
+    'Cut distractions, give one small step at a time, and keep screens from replacing face-to-face talk.']]
+];
+/* [source, sound test, label, tips] */
+const R_IDS = ['r','er','ar','or','air','ear'], TH_IDS = ['th','dh','b_thr'];
+const lowery = (ids, tip) => ['lowery', s => ids.includes(s.id), ids, [tip]];
+const SOUND_TIPS = [
+  lowery(['p','b'], 'Simple cue: press the lips together, then pop them open.'),
+  lowery(['m'], 'Simple cue: press the lips together and hum.'),
+  lowery(['t','d'], 'Simple cue: lift the tip of the tongue.'),
+  lowery(['k','g'], 'Simple cue: lift the back of the tongue and pull it back.'),
+  lowery(['f'], 'Simple cue: rest the top teeth on the lower lip and blow, like an angry cat.'),
+  lowery(['l'], 'Simple cue: lift the tongue tip.'),
+  lowery(['sh','ch','j'], 'Simple cue: make round lips.'),
+  lowery(['s'], 'Call it the snake sound: smile and blow. If the tongue shows, cue "behind the teeth". If it sounds slushy, cue air straight out.'),
+  lowery(['r'], 'Simple cue: pull the tongue up and back and growl.'),
+  lowery(['th','dh'], 'Simple cue: tongue tip between the teeth, then blow.'),
+  ['lowery', s => s.group === 'sblend' || ['b_spl','b_spr','b_str','b_scr','b_squ'].includes(s.id), null,
+    ['Remind the child to include the snake sound, so every consonant is heard.']],
+  ['barnesR', s => R_IDS.includes(s.id) || s.group === 'rblend', null, [
+    'Try both a bunched and a curled-back tongue. Keep whichever gives a clear R.',
+    'Show the shape with your hand or a play-dough tongue, and let the child watch in a mirror.',
+    'Cue a tight, strong tongue, like tensing an arm muscle, with its back sides against the top back molars.',
+    'Practice about 10 minutes a day, using turn-taking games, books and picture collages.',
+    'This author advances at about 90% accuracy without help, stricter than this app\'s 80%.']],
+  ['sherred', s => s.id === 's' || s.id === 'z', null, [
+    'Say the sound rightly and wrongly; the child judges which was correct.',
+    'Give the sound a playful name, such as the slithering snake, and keep the name that works.',
+    'Tongue tip up or down are both worth trying, with air flowing out the front.',
+    'Tap "t-t-t", then stretch the fourth one into a long S.',
+    'With an adult helping, hold a straw at the front teeth to feel and hear where the air goes.']],
+  ['barnesTH', s => TH_IDS.includes(s.id), null, [
+    'Model the sound alone, then in syllables. Move to words at about 80% correct.',
+    'Work on one TH (voiced or voiceless) before the other.',
+    'Use a mirror, and listening pairs such as "think" and "fink".',
+    'Use silly sentences and fill-in-the-blank stories, then retell a story in conversation.',
+    'Keep sessions short and fun: a few minutes, 2 to 3 times a week.']]
+];
+const tipsFor = s => SOUND_TIPS.filter(t => t[1](s));
 /* ---------- Helpers (no innerHTML anywhere: all text goes through textContent) ---------- */
 const $ = id => document.getElementById(id);
 function h(tag, attrs, ...kids) {
@@ -339,8 +396,8 @@ const today = () => { const d = new Date(); return d.getFullYear() + '-' + Strin
 
 /* ---------- Storage (validated on every load; survives blocked storage) ---------- */
 const KEY = 'speech-practice-v1';
-const blank = () => ({tries: {}, screen: {}, last: null}); // v1.1.0 NEW: last page, for "Continue"
-const isMap = v => !!v && typeof v === 'object' && !Array.isArray(v); // v1.1.0 FIX: null and arrays are not maps
+const blank = () => ({tries: {}, screen: {}, last: null}); // 1.1.0 NEW: last page, for "Continue"
+const isMap = v => !!v && typeof v === 'object' && !Array.isArray(v); // 1.1.0 FIX: null and arrays are not maps
 function sanitize(raw) {
   const out = blank();
   if (!isMap(raw)) return out;
@@ -364,17 +421,17 @@ function load() {
   let text = null;
   try { text = localStorage.getItem(KEY); } catch { storageOK = false; return; } // keep in-memory data if storage is blocked
   try { db = sanitize(JSON.parse(text)); }
-  catch { db = blank(); try { localStorage.setItem(KEY + '-corrupt', text); } catch {} } // v1.1.0 FIX: keep unreadable data instead of overwriting it
+  catch { db = blank(); try { localStorage.setItem(KEY + '-corrupt', text); } catch {} } // 1.1.0 FIX: keep unreadable data instead of overwriting it
 }
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(db)); }
-  catch { if (storageOK) toast('Progress cannot be saved in this browser.'); storageOK = false; } // v1.1.0 FIX: tell the user once
+  catch { if (storageOK) toast('Progress cannot be saved in this browser.'); storageOK = false; } // 1.1.0 FIX: tell the user once
 }
-/* v1.1.0 FIX: re-read before every write so two open tabs no longer erase each other's tries */
+/* 1.1.0 FIX: re-read before every write so two open tabs no longer erase each other's tries */
 function update(change) { if (storageOK) load(); change(db); save(); }
 addEventListener('storage', e => { if (e.key === KEY || e.key === null) load(); });
 
-/* v1.1.0 NEW: short status messages */
+/* 1.1.0 NEW: short status messages */
 let toastTimer = 0;
 function toast(text) {
   const t = $('toast'); t.textContent = text; t.classList.add('show');
@@ -384,7 +441,7 @@ function toast(text) {
 /* ---------- Speech output (prefers on-device voices) ---------- */
 const synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
 let rate = 0.8;
-/* v1.1.0 FIX: Chrome loads voices late, so cache them and refresh on change (the first tap could use an online voice) */
+/* 1.1.0 FIX: Chrome loads voices late, so cache them and refresh on change (the first tap could use an online voice) */
 let voices = [];
 const loadVoices = () => { voices = synth.getVoices().filter(x => /^en[-_]/i.test(x.lang)); };
 if (synth) { loadVoices(); synth.addEventListener?.('voiceschanged', loadVoices); }
@@ -533,7 +590,7 @@ function mouthView(s) {
   }
   function tick(now) {
     const dt = Math.min(now - (last || now), 60) * speed; last = now;
-    if (visible) { time = (time + dt) % total; clock += dt; render(); } // v1.1.0 PERF: no redraw while scrolled away
+    if (visible) { time = (time + dt) % total; clock += dt; render(); } // 1.1.0 PERF: no redraw while scrolled away
     raf = requestAnimationFrame(tick);
   }
   const playBtn = h('button', {type: 'button', onclick: () => setPlay(!playing)});
@@ -551,7 +608,7 @@ function mouthView(s) {
   const speeds = h('select', {'aria-label': 'Animation speed', onchange: e => { speed = +e.target.value; }},
     [['1','Normal'],['0.5','Slow'],['0.25','Very slow']].map(([v, l]) => h('option', {value: v}, l)));
   return h('div', {class: 'card'},
-    h('div', {class: 'legend'}, ['Tongue','Lips','Air','Soft palate'].map(n => h('span', {class: 'k-' + n.split(' ')[0].toLowerCase()}, n))), // v1.1.0 UI: diagram key
+    h('div', {class: 'legend'}, ['Tongue','Lips','Air','Soft palate'].map(n => h('span', {class: 'k-' + n.split(' ')[0].toLowerCase()}, n))), // 1.1.0 UI: diagram key
     h('div', {class: 'views'},
       h('figure', {}, side, h('figcaption', {}, 'Side view (face looks left)')),
       h('figure', {}, front, h('figcaption', {}, 'Front view (mirror this)'),
@@ -575,7 +632,7 @@ function mediaTools() {
       const s = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'user'}});
       if (dead) return stop(s);
       cam = s; video.srcObject = s; video.muted = true; video.hidden = false; await video.play();
-    } catch { stop(cam); cam = null; video.hidden = true; note.textContent = 'Camera unavailable or permission denied. Use a hand mirror.'; } // v1.1.0 FIX: release a camera that failed to play
+    } catch { stop(cam); cam = null; video.hidden = true; note.textContent = 'Camera unavailable or permission denied. Use a hand mirror.'; } // 1.1.0 FIX: release a camera that failed to play
     finally { camBusy = false; }
   });
   recBtn.addEventListener('click', async () => {
@@ -601,7 +658,7 @@ function mediaTools() {
     } catch { stop(mic); note.textContent = 'Microphone unavailable or permission denied.'; }
     finally { micBusy = false; }
   });
-  /* v1.1.0 SECURITY: never leave the camera or microphone on in a hidden tab */
+  /* 1.1.0 SECURITY: never leave the camera or microphone on in a hidden tab */
   const hidden = () => { if (!document.hidden) return; if (rec && rec.state === 'recording') rec.stop(); stop(cam); cam = null; video.hidden = true; };
   document.addEventListener('visibilitychange', hidden);
   onLeave(() => { document.removeEventListener('visibilitychange', hidden); dead = true; clearTimeout(timer); if (rec && rec.state === 'recording') rec.stop(); stop(cam); stop(mic); if (url) URL.revokeObjectURL(url); });
@@ -619,10 +676,10 @@ function stats(id, stage) {
   const days = Object.entries(db.tries[id]?.[stage] || {}).sort();
   const good = r => r.c / r.t >= 0.8, full = d => d.filter(([, r]) => r.t >= 20);
   return {days, today: db.tries[id]?.[stage]?.[today()] || {c: 0, t: 0},
-    mastered: full(days).length >= 2 && full(days).slice(-2).every(([, r]) => good(r))}; // v1.1.0 FIX: a new, unfinished day no longer resets "Met"
+    mastered: full(days).length >= 2 && full(days).slice(-2).every(([, r]) => good(r))}; // 1.1.0 FIX: a new, unfinished day no longer resets "Met"
 }
 function scorer(s, stage) {
-  const out = h('p', {class: 'score', role: 'status'}), bar = h('progress', {max: 20, value: 0, 'aria-label': 'Tries today'}); // v1.1.0 UI
+  const out = h('p', {class: 'score', role: 'status'}), bar = h('progress', {max: 20, value: 0, 'aria-label': 'Tries today'}); // 1.1.0 UI
   const history = [];
   const paint = () => {
     const x = stats(s.id, stage), r = x.today;
@@ -674,13 +731,13 @@ function listenGame(s) {
       if (!open) return;
       open = false; n++; const ok = i === answer; right += ok;
       msg.textContent = (ok ? '✓ Yes. ' : '✗ It was "' + pair[answer] + '". ') + right + ' of ' + n + ' correct.';
-      // v1.1.0 NEW: rounds of 10 with a clear result
+      // 1.1.0 NEW: rounds of 10 with a clear result
       if (n === 10) { msg.textContent += right >= 8 ? ' Ready to practice saying it.' : ' Listen to the words again, then try another round.'; right = n = 0; }
     }}, w)));
   }
   next();
   box.append(h('p', {}, 'Press Play, then pick the word you heard. Aim for 8 of 10 before you practice saying it.'),
-    h('div', {class: 'row'}, h('button', {type: 'button', onclick: () => say(pair[answer])}, '🔊 Play word'), // v1.1.0 FIX: replay works after answering
+    h('div', {class: 'row'}, h('button', {type: 'button', onclick: () => say(pair[answer])}, '🔊 Play word'), // 1.1.0 FIX: replay works after answering
       h('button', {type: 'button', onclick: () => { next(); msg.textContent = ''; say(pair[answer]); }}, 'Next pair')), choices, msg);
   return box;
 }
@@ -692,6 +749,7 @@ function stageBody(s, stage) {
     case 'listen': return [h('p', {}, 'Train the ear first. Today\'s target is ' + sym + ', ' + cueWord + '.'), listenGame(s)];
     case 'place': return [h('h3', {}, 'Set your mouth, step by step'), ol(s.steps),
       s.parts ? h('p', {}, 'Practice the parts: ', s.parts.map(p => h('a', {class: 'chip', href: '#/sound/' + p}, '/' + BY[p].ipa + '/ ' + BY[p].key))) : null,
+      tipsFor(s).length ? [h('h3', {}, 'Tips from speech-language pathologists'), tipsFor(s).map(t => tipBlock(t[0], t[3]))] : null, // v1.2.0 NEW
       h('h3', {}, 'If it sounds wrong'), h('dl', {}, s.fixes.flatMap(([p, f]) => [h('dt', {}, p), h('dd', {}, f)]))];
     case 'alone': return [h('p', {}, 'Say ' + sym + ' by itself 20 times. Check the diagram and the mirror each time.'),
       h('p', {}, s.air === 'stop' ? 'Quick sounds: say them crisply without adding a big "uh".' : 'Long sounds: hold for 2 to 3 seconds, smooth and easy.'),
@@ -715,13 +773,30 @@ function stageBody(s, stage) {
   }
 }
 
+/* v1.2.0 NEW: source credit under each group of tips */
+function tipBlock(source, items) {
+  const [who, title, url] = SOURCES[source];
+  return h('div', {class: 'tipblock'}, ul(items),
+    h('p', {class: 'small'}, 'Source: ' + who + ', ', h('a', {href: url, target: '_blank', rel: 'noopener noreferrer'}, title)));
+}
+function pageTips() {
+  const card = (name, ...kids) => h('details', {}, h('summary', {}, name), kids);
+  const group = (name, source) => { const t = SOUND_TIPS.filter(x => x[0] === source); return card(name, t.map(x => tipBlock(source, x[3]))); };
+  return [h('h2', {}, 'Teaching tips'),
+    h('p', {}, 'Ideas for parents, teachers and helpers, summarized from published pages. The authors have not reviewed or endorsed this app, and licenses were not checked with state boards.'),
+    h('section', {class: 'card'}, h('h3', {}, 'For every sound'), GENERAL_TIPS.map(([s, items]) => tipBlock(s, items))),
+    card('Quick cues by sound', SOUND_TIPS.filter(x => x[0] === 'lowery').map(x => h('div', {},
+      h('p', {}, x[2] ? x[2].map(id => h('a', {class: 'chip', href: '#/sound/' + id + '/place'}, '/' + BY[id].ipa + '/')) : h('b', {}, 'S blends')), ul(x[3]))), tipBlock('lowery', [])),
+    group('R sound', 'barnesR'), group('S and Z', 'sherred'), group('TH sounds', 'barnesTH')];
+}
+
 /* ---------- Pages ---------- */
-/* v1.1.0 UI: tiles show progress at a glance */
+/* 1.1.0 UI: tiles show progress at a glance */
 const status = id => db.tries[id] ? (SCORED.some(k => stats(id, k).mastered) ? 'met' : 'started') : db.screen[id] === 0 ? 'work' : '';
 const soundName = s => s.parts ? s.label : '/' + s.ipa + '/';
 const soundLink = id => { const s = BY[id], st = status(id);
   return h('a', {class: 'tile ' + st, href: '#/sound/' + id, title: {met: 'A step is met', started: 'Practice started', work: 'Marked in screening'}[st]}, h('b', {}, soundName(s)), h('small', {}, s.key)); };
-/* v1.1.0 NEW: practice totals and day streak */
+/* 1.1.0 NEW: practice totals and day streak */
 function totals() {
   const days = new Set(); let tries = 0;
   for (const stages of Object.values(db.tries)) for (const d of Object.values(stages)) for (const [day, r] of Object.entries(d)) if (r.t) { days.add(day); tries += r.t; }
@@ -740,14 +815,14 @@ function pageHome() {
     t.tries ? h('div', {class: 'stats'}, [[t.streak, 'day streak'], [t.days, 'practice days'], [t.tries, 'tries']].map(([v, l]) => h('div', {}, h('b', {}, String(v)), h('small', {}, l)))) : null,
     miss.length ? h('section', {class: 'card'}, h('h3', {}, 'From your screening'), h('div', {class: 'grid'}, miss.slice(0, 12).map(soundLink))) : null,
     h('div', {class: 'actions'}, action('#/screen', '📝', 'Screening', 'Find hard sounds'), action('#/finder', '🔍', 'Problem finder', 'Pick what you hear'),
-      action('#/sounds', '🔤', 'All sounds', S.length + ' sounds and blends'), action('#/safety', '🛟', 'Safety', 'When to get help')),
+      action('#/sounds', '🔤', 'All sounds', S.length + ' sounds and blends'), action('#/tips', '💡', 'Teaching tips', 'From published SLP sources'), action('#/safety', '🛟', 'Safety', 'When to get help')),
     h('p', {class: 'warn'}, 'Education and practice aid only. It does not diagnose and does not replace a licensed speech-language pathologist. Sudden slurred or lost speech is an emergency: call your emergency number now.')];
 }
 function pageSounds() {
   return [h('h2', {}, 'All sounds'), h('nav', {class: 'row'}, GROUPS.map(([g, n]) => h('button', {type: 'button', class: 'chip', onclick: () => $('g-' + g).scrollIntoView()}, n))),
     GROUPS.map(([g, n]) => h('section', {id: 'g-' + g}, h('h3', {}, n), h('div', {class: 'grid'}, S.filter(s => s.group === g).map(s => soundLink(s.id)))))];
 }
-/* v1.1.0 FIX: plain spellings and common terms now find sounds ("ee", "ah", "lisp", "th sound") */
+/* 1.1.0 FIX: plain spellings and common terms now find sounds ("ee", "ah", "lisp", "th sound") */
 const ALIASES = {ee:'iy', ay:'ey', a:'ae ey', e:'eh iy', i:'ih ai', o:'oh ah', u:'uh oo', ah:'ah', aw:'aw', oa:'oh', oo:'oo uu', ow:'au oh', oy:'oi', eye:'ai', uh:'uh schwa',
   er:'er', ir:'er', ur:'er', are:'ar', ore:'or', zh:'zh', th:'th dh', ng:'ng', ch:'ch', q:'b_qu', x:'b_-ks', lisp:'s z', stopping:'f s v z sh', fronting:'k g ng', gliding:'r l'};
 function pageSearch(q) {
@@ -765,7 +840,7 @@ function pageFinder() {
 function pageScreen() {
   const list = S.filter(s => !s.parts);
   const result = h('div', {role: 'status'});
-  const meter = h('progress', {max: list.length, value: 0, 'aria-label': 'Screening answered'}), count = h('p', {class: 'small'}); // v1.1.0 UI
+  const meter = h('progress', {max: list.length, value: 0, 'aria-label': 'Screening answered'}), count = h('p', {class: 'small'}); // 1.1.0 UI
   const paint = () => {
     const miss = Object.keys(db.screen).filter(k => db.screen[k] === 0);
     meter.value = Object.keys(db.screen).length; count.textContent = meter.value + ' of ' + list.length + ' answered';
@@ -780,10 +855,10 @@ function pageScreen() {
   });
   paint();
   return [h('h2', {}, 'Quick screening'), h('p', {}, 'The speaker reads or names each word without hearing a model first. Mark ✓ if the target sound is right in every word, ✗ if not. Accent and dialect differences are not disorders.'),
-    h('button', {type: 'button', onclick: () => { if (confirm('Clear all screening answers?')) { update(d => { d.screen = {}; }); route(); } }}, 'Clear answers'), // v1.1.0 FIX: ask first
+    h('button', {type: 'button', onclick: () => { if (confirm('Clear all screening answers?')) { update(d => { d.screen = {}; }); route(); } }}, 'Clear answers'), // 1.1.0 FIX: ask first
     h('div', {class: 'card sticky'}, count, meter), h('div', {class: 'card'}, rows), result];
 }
-/* v1.1.0 FIX: the diagram, camera and recording stay alive between steps; only the step panel is redrawn */
+/* 1.1.0 FIX: the diagram, camera and recording stay alive between steps; only the step panel is redrawn */
 function stepPanel(id, stage) {
   const s = BY[id], i = STAGE_IDS.indexOf(stage), go = k => '#/sound/' + id + '/' + STAGE_IDS[k];
   update(d => { d.last = {id, stage}; });
@@ -812,11 +887,11 @@ function pageProgress() {
     try {
       if (f.size > 1e6) throw 0;
       const raw = JSON.parse(await f.text());
-      if (!isMap(raw) || !isMap(raw.tries)) throw 0; // v1.1.0 FIX: {"tries":null} used to erase all progress
+      if (!isMap(raw) || !isMap(raw.tries)) throw 0; // 1.1.0 FIX: {"tries":null} used to erase all progress
       if (!confirm('Replace the progress on this device with this backup?')) return;
       db = sanitize(raw); save(); route(); toast('Backup imported.');
     } catch { msg.textContent = 'That file is not a valid backup.'; }
-    finally { e.target.value = ''; } // v1.1.0 FIX: the same file can be chosen again
+    finally { e.target.value = ''; } // 1.1.0 FIX: the same file can be chosen again
   }});
   return [h('h2', {}, 'Progress'), storageOK ? null : h('p', {class: 'warn'}, 'This browser is blocking storage; progress lasts only until you close the page.'),
     ids.length ? h('table', {}, h('tr', {}, ['Sound','Tries','Accuracy','Steps met'].map(t => h('th', {}, t))), ids.map(id => {
@@ -844,21 +919,21 @@ function pageSafety() {
     h('h3', {}, 'Privacy'),
     ul(['No accounts, analytics or uploads by this app.','Camera and recordings stay in memory and are discarded when you leave the sound.','Spoken models use your browser\'s voices. An on-device voice is chosen when available; some browser voices send the text to the vendor.','Diagrams are simplified teaching drawings. Real mouths vary.'])];
 }
-/* v1.1.0: router reuses the sound page between steps, sets the page title and moves focus for screen readers */
+/* 1.1.0: router reuses the sound page between steps, sets the page title and moves focus for screen readers */
 let shown = '';
 function route(event) {
   if (synth) synth.cancel();
   let parts = location.hash.replace(/^#\/?/, '').split('/');
   try { parts = parts.map(decodeURIComponent); } catch { parts = ['home']; }
   const [page, a, b] = parts;
-  const pages = {home: pageHome, sounds: pageSounds, finder: pageFinder, screen: pageScreen, progress: pageProgress, safety: pageSafety};
+  const pages = {home: pageHome, sounds: pageSounds, finder: pageFinder, screen: pageScreen, progress: pageProgress, safety: pageSafety, tips: pageTips};
   const isSound = page === 'sound' && Object.hasOwn(BY, a), stage = STAGE_IDS.includes(b) ? b : 'ready';
   const key = isSound ? 'sound/' + a : page + '/' + (a || '');
   document.querySelectorAll('.tabs a').forEach(l => l.toggleAttribute('data-on', l.hash === '#/' + (isSound ? 'sounds' : page || 'home')));
   if (event && isSound && key === shown && $('panel')) {
     $('panel').replaceChildren(...stepPanel(a, stage).flat(Infinity).filter(Boolean));
     showStep();
-    const head = $('panel').querySelector('h3'); head.setAttribute('tabindex', '-1'); head.focus({preventScroll: true}); // v1.1.0 UX: keep keyboard focus in the step
+    const head = $('panel').querySelector('h3'); head.setAttribute('tabindex', '-1'); head.focus({preventScroll: true}); // 1.1.0 UX: keep keyboard focus in the step
     return;
   }
   while (cleanups.length) cleanups.pop()();
@@ -868,12 +943,12 @@ function route(event) {
   else nodes = (Object.hasOwn(pages, page) ? pages[page] : pageHome)();
   $('main').replaceChildren(...nodes.flat(Infinity).filter(Boolean));
   const title = $('main').querySelector('h2');
-  document.title = (title ? title.textContent + ' · ' : '') + 'Speech Sound Studio v1.1.0';
+  document.title = (title ? title.textContent + ' · ' : '') + 'Speech Sound Studio v1.2.0';
   if (event) { scrollTo(0, 0); title?.setAttribute('tabindex', '-1'); title?.focus({preventScroll: true}); }
   shown = key;
   showStep();
 }
-/* v1.1.0 UX: keep the current step visible in the sideways-scrolling stepper on phones */
+/* 1.1.0 UX: keep the current step visible in the sideways-scrolling stepper on phones */
 function showStep() {
   const a = document.querySelector('.steps [aria-current]');
   if (a) a.parentNode.scrollLeft = a.offsetLeft - a.parentNode.offsetLeft - 40;
@@ -887,7 +962,7 @@ $('search').addEventListener('submit', e => {
   if (location.hash === next) route(e); else location.hash = next;
 });
 $('skip').addEventListener('click', () => { $('main').setAttribute('tabindex', '-1'); $('main').focus(); });
-/* v1.1.0 NEW: search suggestions and a saved light/dark choice */
+/* 1.1.0 NEW: search suggestions and a saved light/dark choice */
 $('suggest').append(...S.map(s => h('option', {value: s.parts ? s.label : s.id}, s.ipa + ' ' + s.key)));
 const THEME = 'speech-practice-theme', dark = matchMedia('(prefers-color-scheme: dark)');
 let theme = null; try { theme = localStorage.getItem(THEME); } catch {}

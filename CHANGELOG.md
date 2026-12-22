@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0 (2026-12-21)
+- Added a Teaching tips page and per-sound tips on step 3, summarized from named
+  speech-language pathologists (CCC-SLP) and ASHA, with source links
+
 ## 1.1.0 (2026-12-21)
 ### Fixed
 - Recording and camera were lost when changing steps

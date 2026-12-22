@@ -1,4 +1,4 @@
-# User Guide: Speech Sound Studio v1.1.0
+# User Guide: Speech Sound Studio v1.2.0
 
 ## From start to finish
 1. Open **Safety** and check whether you should see a professional first.
@@ -24,6 +24,10 @@
 
 **Home** shows your streak and a Continue button. Colored tile edges mean: orange, marked
 in screening; blue, started; green, a step is met. **◐** switches light and dark.
+
+## Teaching tips
+Open **Tips** for advice for helpers, or step 3 (Place) on a sound for tips on that sound.
+Each group links to its source. Not every sound has one.
 
 ## Tools
 - **Animation:** pause, slow down, or drag the slider.

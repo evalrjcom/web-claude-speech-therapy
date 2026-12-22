@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Verify (or --fix) the CSP script hash and version consistency for v1.1.0."""
+"""Verify (or --fix) the CSP script hash and version consistency for v1.2.0."""
 import base64, hashlib, pathlib, re, sys
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 APP = ROOT / f"speech_therapy_v{VERSION}.html"
 
