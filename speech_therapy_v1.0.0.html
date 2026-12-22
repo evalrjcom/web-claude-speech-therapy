@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IAnBGWlxNzgv5MedIsKYB/nm88urK2cI8M8kJvb5wcU='; style-src 'unsafe-inline'; media-src blob: mediastream:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-whHtDgAUmB/Qv7fhKKlN8OnYHBlRRSftR1FzpKsl2zo='; style-src 'unsafe-inline'; media-src blob: mediastream:; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Speech Sound Studio v1.0.0</title>
 <!-- speech_therapy_v1.0.0.html -->
@@ -644,7 +644,7 @@ function stageBody(s, stage) {
     case 'words': return [h('p', {}, 'Tap a word to hear it, then say it 3 times. Master one position before the next.'),
       Object.entries(s.words).filter(([, l]) => l.length).map(([pos, l]) => [h('h3', {}, pos[0].toUpperCase() + pos.slice(1) + ' position'), wordGrid(l)]), scorer(s, stage)];
     case 'phrases': { const w = allWords(s).slice(0, 8);
-      return [h('p', {}, 'Say each phrase. Keep the target sound clear.'), h('div', {class: 'words'}, w.map((x, i) => speakBtn(['I see ','Say ','Find the word ','Not '][i % 4] + x))), scorer(s, stage)]; }
+      return [h('p', {}, 'Say each phrase. Keep the target sound clear.'), h('div', {class: 'words'}, w.map((x, i) => speakBtn(['Say X again','I said X','The word is X','X, one more time'][i % 4].replace('X', x)))), scorer(s, stage)]; }
     case 'sentences': return [h('p', {}, 'Read or repeat. First slowly, then at a normal pace.'), h('div', {class: 'words col'}, s.sentences.map(x => speakBtn(x))), scorer(s, stage)];
     case 'talk': return [h('p', {}, 'Use the sound in real talk for 3 to 5 minutes. A helper listens and scores.'),
       ul(['Describe your favorite meal or game.','Explain how to make a sandwich.','Retell a story using: ' + allWords(s).slice(0, 4).join(', ') + '.','Ask and answer five questions.','Carry-over: pick one daily moment (breakfast, car ride) to use your new sound.']), scorer(s, stage)];
