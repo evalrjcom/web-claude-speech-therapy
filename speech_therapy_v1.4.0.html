@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Hq1BwrqEVngWMIrWzYAFLLZpzMOXjKinhMgnOvnolIc='; style-src 'unsafe-inline'; media-src blob: mediastream:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1AW2wHdGn6e76VZlJqzPEZbfmbyxQ2eGxE1toC0x5pI='; style-src 'unsafe-inline'; media-src blob: mediastream:; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Speech Sound Studio v1.3.0</title>
-<!-- speech_therapy_v1.3.0.html -->
+<title>Speech Sound Studio v1.4.0</title>
+<!-- speech_therapy_v1.4.0.html -->
 <style>
 /* 1.1.0 UI: new design system, manual dark mode, bottom tab bar on phones */
 :root{--bg:#f3f5fb;--card:#fff;--ink:#141c2e;--dim:#566079;--line:#dde3f0;--brand:#3454d1;--brand2:#6d3fd1;--on:#fff;--tongue:#e8707f;--lip:#c8485f;--soft:#e9a0a8;--ok:#14804a;--no:#c0392b;--shadow:0 1px 2px #10182812,0 6px 18px #1018280d;color-scheme:light}
 :root[data-theme=dark]{--bg:#0d1220;--card:#171e2e;--ink:#e9edf7;--dim:#a6b0c6;--line:#2b354d;--brand:#93adff;--brand2:#b79cff;--on:#0d1220;--ok:#4ccf8a;--no:#ff8578;--shadow:none;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(66px + env(safe-area-inset-bottom))}
-a{color:var(--brand)}h2{font-size:1.5rem;line-height:1.2;margin:.4em 0}h2:focus{outline:none}h3{margin:.3em 0 .6em;font-size:1.05rem}
+a{color:var(--brand)}h2{font-size:1.5rem;line-height:1.2;margin:.4em 0}h2:focus{outline:none}h3[tabindex]:focus{outline:none} /* 1.4.0 UI: no box around a step title after Next */
+h3{margin:.3em 0 .6em;font-size:1.05rem}
 header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
 .bar,main,footer{max-width:1060px;margin:auto;padding:12px 16px}.bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-block:10px}
 h1{font-size:1.1rem;margin:0;flex:1;white-space:nowrap}form{display:flex;gap:6px;order:3;width:100%}input[type=search]{flex:1;min-width:0}
@@ -40,7 +41,7 @@ button[aria-pressed=true]{background:var(--brand);color:var(--on)}.good{border-c
 .steps a.done::after{content:" ✓";color:var(--ok)}.steps a[aria-current]{background:var(--brand);color:var(--on)}
 @media(min-width:860px){.steps{flex-wrap:wrap}}
 progress{width:100%;height:8px;accent-color:var(--brand);margin-bottom:10px}
-.scorebar{border-top:1px solid var(--line);margin-top:14px;padding-top:4px}.sticky{position:sticky;top:122px;z-index:2}@media(min-width:860px){.sticky{top:72px}}
+.scorebar{border-top:1px solid var(--line);margin-top:14px;padding-top:4px}.sticky{position:sticky;top:var(--head,122px);z-index:2}section[id^=g-]{scroll-margin-top:calc(var(--head,122px) + 8px)} /* 1.4.0 FIX: follow the real header height */
 .small{font-size:.85rem;color:var(--dim)}.warn{border-left:5px solid #d98200;background:var(--card);border-radius:8px;padding:10px 12px}
 dt{font-weight:600}dd{margin:0 0 8px}li{margin-bottom:4px}
 table{border-collapse:collapse;width:100%;margin-bottom:12px}td,th{border-bottom:1px solid var(--line);text-align:left;padding:6px}
@@ -72,20 +73,24 @@ video{width:100%;max-height:260px;transform:scaleX(-1);border-radius:8px;margin-
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:10;background:var(--card);padding:8px}
 .printonly{display:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:359px){h1{font-size:.95rem}.bar{gap:6px}}input[type=file]{max-width:100%;min-width:0}label{max-width:100%}
+@media(hover:none){.keys{display:none}}
+/* 1.4.0 FIX: printing from dark mode gave black text on a dark card */
+@media print{:root,:root[data-theme=dark]{--bg:#fff;--card:#fff;--ink:#000;--dim:#444;--line:#ccc;--brand:#1c3ca8;--ok:#14804a;color-scheme:light}}
 @media print{header,footer,.noprint,#toast{display:none!important}.printonly{display:block}.split{display:block}body{background:#fff;color:#000;padding:0}.card{box-shadow:none}}
 </style>
 </head>
 <body>
 <button type="button" class="skip" id="skip">Skip to content</button>
 <header><div class="bar">
-<h1>🗣 Speech Sound Studio <span class="small">v1.3.0</span></h1>
+<h1>🗣 Speech Sound Studio <span class="small">v1.4.0</span></h1>
 <nav class="tabs" aria-label="Main"><a href="#/home"><span aria-hidden="true">🏠</span>Home</a><a href="#/screen"><span aria-hidden="true">📝</span>Screen</a><a href="#/finder"><span aria-hidden="true">🔍</span>Finder</a><a href="#/sounds"><span aria-hidden="true">🔤</span>Sounds</a><a href="#/tips"><span aria-hidden="true">💡</span>Tips</a><a href="#/progress"><span aria-hidden="true">📈</span>Progress</a><a href="#/safety"><span aria-hidden="true">🛟</span>Safety</a></nav>
 <button type="button" id="theme" aria-label="Switch light or dark theme">◐</button>
 <form id="search" role="search"><input type="search" id="q" maxlength="40" list="suggest" placeholder="Jump to: r, sh, ee, lisp, rabbit…" aria-label="Search sounds"><datalist id="suggest"></datalist><button>Go</button></form>
 </div></header>
 <main id="main"><noscript>This app needs JavaScript.</noscript></main>
 <div id="toast" role="status"></div>
-<footer class="small">Speech Sound Studio v1.3.0 (speech_therapy_v1.3.0.html). Practice aid, not medical care.</footer>
+<footer class="small">Speech Sound Studio v1.4.0 (speech_therapy_v1.4.0.html). Practice aid, not medical care.</footer>
 <script>
 'use strict';
 /* ---------- Clinical content (General American English) ---------- */
@@ -311,12 +316,24 @@ function blend(label, parts, words, sents, pos) {
  ['squ','s k w','square,squirrel,squeeze,squid','The squirrel sat in the square.|Squeeze the squid toy.'],
  ['shr','sh r','shrimp,shrink,shrub,shred','The shrimp hid in the shrub.|Shred the paper.']
 ].forEach(b => blend(...b));
-[['-st','s t','nest,fast,toast,list'],['-sk','s k','desk,mask,ask,tusk'],['-sp','s p','wasp,crisp,clasp,gasp'],
- ['-nd','n d','hand,pond,wind,sand'],['-nt','n t','tent,ant,paint,plant'],['-mp','m p','jump,lamp,camp,stamp'],
- ['-nk','ng k','pink,bank,sink,trunk'],['-lt','l t','belt,salt,melt,bolt'],['-ld','l d','cold,gold,field,child'],
- ['-lk','l k','milk,silk,elk,bulk'],['-lp','l p','help,gulp,scalp,pulp'],['-ft','f t','gift,left,raft,soft'],
- ['-pt','p t','kept,slept,wept,adapt'],['-ct','k t','fact,act,duct,insect'],['-ts','t s','hats,boats,cats,nuts'],['-ks','k s','box,socks,six,ducks']
-].forEach(([l,p,w]) => { const a = w.split(','); blend(l, p, w, 'I can say ' + a[0] + ' and ' + a[1] + '.|Look at the ' + a[2] + ' and the ' + a[3] + '.', 'final'); });
+/* 1.4.0 FIX: real sentences; the old template produced lines such as "Look at the wept and the adapt." */
+[['-st','s t','nest,fast,toast,list','The nest is in the forest.|Make the toast fast.'],
+ ['-sk','s k','desk,mask,ask,tusk','Put the mask on the desk.|Ask about the tusk.'],
+ ['-sp','s p','wasp,crisp,clasp,gasp','A wasp sat on the crisp.|I heard him gasp at the clasp.'],
+ ['-nd','n d','hand,pond,wind,sand','Hold my hand by the pond.|The wind blew the sand.'],
+ ['-nt','n t','tent,ant,paint,plant','The ant went in the tent.|Paint the plant.'],
+ ['-mp','m p','jump,lamp,camp,stamp','Jump over the lamp.|Bring a stamp to camp.'],
+ ['-nk','ng k','pink,bank,sink,trunk','The pink cup is in the sink.|Put the trunk by the bank.'],
+ ['-lt','l t','belt,salt,melt,bolt','The salt will melt the ice.|Buckle your belt.'],
+ ['-ld','l d','cold,gold,field,child','The child is cold.|I found gold in the field.'],
+ ['-lk','l k','milk,silk,elk,bulk','The elk drank milk.|We buy silk in bulk.'],
+ ['-lp','l p','help,gulp,scalp,pulp','Can you help me?|Gulp the juice with the pulp.'],
+ ['-ft','f t','gift,left,raft,soft','Open the gift on the raft.|The soft hat is on the left.'],
+ ['-pt','p t','kept,slept,wept,adapt','The baby slept.|He kept the map.'],
+ ['-ct','k t','fact,act,duct,insect','An insect is in the duct.|That is a fact.'],
+ ['-ts','t s','hats,boats,cats,nuts','The cats have hats.|She sees boats and nuts.'],
+ ['-ks','k s','box,socks,six,ducks','Six ducks wear socks.|The box has six rocks.']
+].forEach(([l,p,w,sents]) => blend(l, p, w, sents, 'final'));
 S.forEach(s => { BY[s.id] = s; s.label = s.label || s.ipa; });
 
 const GROUPS = [['vowel','Vowels'],['rcolored','R-colored vowels'],['diphthong','Diphthongs'],['stop','Stops'],['nasal','Nasals'],['fricative','Fricatives'],['affricate','Affricates'],['liquid','Liquids (L, R)'],['glide','Glides'],['lblend','L-blends'],['rblend','R-blends'],['sblend','S-blends'],['wblend','W-blends'],['final','Final blends']];
@@ -421,7 +438,7 @@ function sanitize(raw) {
     for (const [stage, days] of Object.entries(stages)) {
       if (!STAGE_IDS.includes(stage) || !days || typeof days !== 'object') continue;
       for (const [day, r] of Object.entries(days)) {
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !r || !count(r.c) || !count(r.t) || r.c > r.t) continue;
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !r || !count(r.c) || !count(r.t) || !r.t || r.c > r.t) continue; // 1.4.0 FIX: drop empty days left by Undo
         ((out.tries[id] ||= {})[stage] ||= {})[day] = {c: r.c, t: r.t};
       }
     }
@@ -442,7 +459,8 @@ function save() {
 }
 /* 1.1.0 FIX: re-read before every write so two open tabs no longer erase each other's tries */
 function update(change) { if (storageOK) load(); change(db); save(); }
-addEventListener('storage', e => { if (e.key === KEY || e.key === null) load(); });
+let repaint = null; // 1.4.0 FIX: the score on screen now follows changes made in another tab
+addEventListener('storage', e => { if (e.key === KEY || e.key === null) { load(); repaint?.(); } });
 
 /* 1.1.0 NEW: short status messages */
 let toastTimer = 0;
@@ -453,7 +471,9 @@ function toast(text) {
 
 /* ---------- Speech output (prefers on-device voices) ---------- */
 const synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
-let rate = 0.8;
+const RATE_KEY = 'speech-practice-rate', RATES = [['0.6','Slow'],['0.8','Normal'],['1','Fast']];
+let rate = 0.8; // 1.4.0 NEW: the listener can choose the speed
+try { const r = localStorage.getItem(RATE_KEY); if (RATES.some(x => x[0] === r)) rate = +r; } catch {}
 /* 1.1.0 FIX: Chrome loads voices late, so cache them and refresh on change (the first tap could use an online voice) */
 let voices = [];
 const loadVoices = () => { voices = synth.getVoices().filter(x => /^en[-_]/i.test(x.lang)); };
@@ -468,8 +488,12 @@ function say(text) {
   const u = new SpeechSynthesisUtterance(text);
   const v = voice(); if (v) u.voice = v;
   u.lang = 'en-US'; u.rate = rate;
+  u.onerror = e => { if (e.error !== 'canceled' && e.error !== 'interrupted') toast('This browser could not play the voice.'); }; // 1.4.0 FIX: was silent
   synth.speak(u);
 }
+const speedPicker = () => h('label', {class: 'small noprint'}, 'Voice speed ', h('select', {onchange: e => {
+  rate = +e.target.value; try { localStorage.setItem(RATE_KEY, e.target.value); } catch {} }},
+  RATES.map(([v, l]) => h('option', {value: v, selected: +v === rate}, l))));
 const speakBtn = (word, text) => h('button', {type: 'button', class: 'word', 'aria-label': 'Hear ' + word, onclick: () => say(word)}, '🔊 ' + (text || word));
 
 /* ---------- Mouth diagrams (1.3.0: high-definition vector anatomy) ---------- */
@@ -782,15 +806,20 @@ function mediaTools() {
   const stop = stream => stream && stream.getTracks().forEach(t => t.stop());
   const camBtn = h('button', {type: 'button'}, '🪞 Mirror');
   const recBtn = h('button', {type: 'button'}, '🎙 Record');
+  /* 1.4.0 UX: one place turns the camera off, and the button shows whether it is on */
+  const camOff = () => { stop(cam); cam = null; video.srcObject = null; video.hidden = true; camBtn.setAttribute('aria-pressed', 'false'); };
+  camBtn.setAttribute('aria-pressed', 'false');
   camBtn.addEventListener('click', async () => {
     if (camBusy) return;
-    if (cam) { stop(cam); cam = null; video.hidden = true; return; }
+    if (cam) return camOff();
     camBusy = true;
     try {
       const s = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'user'}});
-      if (dead) return stop(s);
-      cam = s; video.srcObject = s; video.muted = true; video.hidden = false; await video.play();
-    } catch { stop(cam); cam = null; video.hidden = true; note.textContent = 'Camera unavailable or permission denied. Use a hand mirror.'; } // 1.1.0 FIX: release a camera that failed to play
+      if (dead || document.hidden) return stop(s); // 1.4.0 SECURITY: permission can arrive after the tab is hidden
+      cam = s; video.srcObject = s; video.muted = true; video.hidden = false; camBtn.setAttribute('aria-pressed', 'true');
+      s.getTracks().forEach(t => t.addEventListener('ended', () => { if (cam === s) camOff(); })); // 1.4.0 FIX: unplugged or revoked camera
+      await video.play();
+    } catch { camOff(); note.textContent = 'Camera unavailable or permission denied. Use a hand mirror.'; } // 1.1.0 FIX: release a camera that failed to play
     finally { camBusy = false; }
   });
   recBtn.addEventListener('click', async () => {
@@ -800,7 +829,7 @@ function mediaTools() {
     micBusy = true;
     try {
       const s = await navigator.mediaDevices.getUserMedia({audio: true});
-      if (dead) return stop(s);
+      if (dead || document.hidden) return stop(s); // 1.4.0 SECURITY: same as the camera
       mic = s; const chunks = [];
       rec = new MediaRecorder(s);
       rec.ondataavailable = e => e.data.size && chunks.push(e.data);
@@ -817,7 +846,7 @@ function mediaTools() {
     finally { micBusy = false; }
   });
   /* 1.1.0 SECURITY: never leave the camera or microphone on in a hidden tab */
-  const hidden = () => { if (!document.hidden) return; if (rec && rec.state === 'recording') rec.stop(); stop(cam); cam = null; video.hidden = true; };
+  const hidden = () => { if (!document.hidden) return; if (rec && rec.state === 'recording') rec.stop(); camOff(); };
   document.addEventListener('visibilitychange', hidden);
   onLeave(() => { document.removeEventListener('visibilitychange', hidden); dead = true; clearTimeout(timer); if (rec && rec.state === 'recording') rec.stop(); stop(cam); stop(mic); if (url) URL.revokeObjectURL(url); });
   return h('div', {class: 'card noprint'}, h('div', {class: 'row'}, camBtn, recBtn), video, audio, note);
@@ -839,28 +868,39 @@ function stats(id, stage) {
 function scorer(s, stage) {
   const out = h('p', {class: 'score', role: 'status'}), bar = h('progress', {max: 20, value: 0, 'aria-label': 'Tries today'}); // 1.1.0 UI
   const history = [];
+  /* 1.4.0 FIX: tick the step as soon as the goal is met */
+  const tick = () => document.querySelector('.steps [aria-current]')?.classList.toggle('done', stats(s.id, stage).mastered);
   const paint = () => {
     const x = stats(s.id, stage), r = x.today;
     bar.value = Math.min(r.t, 20);
     out.textContent = 'Today: ' + r.c + ' / ' + r.t + (r.t ? ' (' + Math.round(100 * r.c / r.t) + '%)' : '') +
-      (x.mastered ? '  ✅ Goal met on 2 days. Move to the next step.' : '  Goal: 80% of 20+ tries on 2 days.');
+      (x.mastered ? ' · ✅ Goal met on 2 days. Move to the next step.' : ' · Goal: 80% of 20+ tries on 2 days.');
   };
   const mark = ok => {
     const day = today();
     update(d => { const r = (((d.tries[s.id] ||= {})[stage] ||= {})[day] ||= {c: 0, t: 0}); r.t++; r.c += ok; });
-    history.push([day, ok]); paint();
+    history.push([day, ok]); paint(); tick();
     if (stats(s.id, stage).today.t === 20) toast('20 tries today. Nice work.');
   };
   const undo = () => {
     const last = history.pop(); if (!last) return;
-    update(d => { const r = d.tries[s.id]?.[stage]?.[last[0]]; if (r && r.t) { r.t--; r.c = Math.max(0, Math.min(r.c - last[1], r.t)); } });
-    paint();
+    update(d => {
+      const stages = d.tries[s.id], days = stages?.[stage], r = days?.[last[0]];
+      if (!r || !r.t) return;
+      r.t--; r.c = Math.max(0, Math.min(r.c - last[1], r.t));
+      if (r.t) return;
+      delete days[last[0]]; // 1.4.0 FIX: an undone try no longer marks the sound as "started"
+      if (!Object.keys(days).length) delete stages[stage];
+      if (!Object.keys(stages).length) delete d.tries[s.id];
+    });
+    paint(); tick();
   };
-  paint();
+  paint(); repaint = paint;
+  /* 1.4.0 NEW: G / N / U keys let a helper score without aiming at buttons */
+  const btn = (key, cls, fn, text) => h('button', {type: 'button', class: cls, 'data-key': key, 'aria-keyshortcuts': key.toUpperCase(), onclick: fn}, text);
   return h('div', {class: 'scorebar noprint'}, out, bar, h('div', {class: 'row'},
-    h('button', {type: 'button', class: 'good big', onclick: () => mark(1)}, '✓ Good'),
-    h('button', {type: 'button', class: 'bad big', onclick: () => mark(0)}, '✗ Not yet'),
-    h('button', {type: 'button', onclick: undo}, '↶ Undo')));
+    btn('g', 'good big', () => mark(1), '✓ Good'), btn('n', 'bad big', () => mark(0), '✗ Not yet'), btn('u', '', undo, '↶ Undo')),
+    h('p', {class: 'small keys'}, 'Keyboard: G good, N not yet, U undo.'));
 }
 const ul = (items, cls) => h('ul', {class: cls}, items.map(i => h('li', {}, i)));
 const ol = items => h('ol', {}, items.map(i => h('li', {}, i)));
@@ -983,10 +1023,21 @@ function pageSounds() {
 /* 1.1.0 FIX: plain spellings and common terms now find sounds ("ee", "ah", "lisp", "th sound") */
 const ALIASES = {ee:'iy', ay:'ey', a:'ae ey', e:'eh iy', i:'ih ai', o:'oh ah', u:'uh oo', ah:'ah', aw:'aw', oa:'oh', oo:'oo uu', ow:'au oh', oy:'oi', eye:'ai', uh:'uh schwa',
   er:'er', ir:'er', ur:'er', are:'ar', ore:'or', zh:'zh', th:'th dh', ng:'ng', ch:'ch', q:'b_qu', x:'b_-ks', lisp:'s z', stopping:'f s v z sh', fronting:'k g ng', gliding:'r l'};
+/* 1.4.0 FIX: "th sound", "the k", "s blends" or "nasals" used to find nothing */
+const FILLER = ['the','sound','sounds','letter'];
+function groupIds(term) {
+  const key = term.replace(/-/g, '').replace(/s$/, '');
+  const blends = ['lblend','rblend','sblend','wblend','final'], vowels = ['vowel','rcolored','diphthong'];
+  const sets = {vowel: vowels, blend: blends, consonant: GROUPS.map(g => g[0]).filter(g => !vowels.includes(g) && !blends.includes(g)),
+    rcoloredvowel: ['rcolored'], diphthong: ['diphthong'], stop: ['stop'], nasal: ['nasal'], fricative: ['fricative'], affricate: ['affricate'],
+    liquid: ['liquid'], glide: ['glide'], lblend: ['lblend'], rblend: ['rblend'], sblend: ['sblend'], wblend: ['wblend'], finalblend: ['final']};
+  return Object.hasOwn(sets, key) ? S.filter(s => sets[key].includes(s.group)).map(s => s.id) : [];
+}
 function pageSearch(q) {
-  const term = q.toLowerCase().replace(/[\/\s]/g, '');
+  const words = q.toLowerCase().split(/\s+/).filter(w => w && !FILLER.includes(w));
+  const term = (words.length ? words.join('') : q.toLowerCase()).replace(/[\/\s"']/g, '');
   const exact = Object.hasOwn(ALIASES, term) ? ALIASES[term].split(' ') : [];
-  let ids = [...exact, ...S.filter(s => [s.id.replace('b_', ''), s.ipa, s.label, s.key].some(v => v.toLowerCase() === term) || allWords(s).some(w => w.toLowerCase() === term)).map(s => s.id)];
+  let ids = [...exact, ...groupIds(term), ...S.filter(s => [s.id.replace('b_', ''), s.ipa, s.label, s.key].some(v => v.toLowerCase() === term) || allWords(s).some(w => w.toLowerCase() === term)).map(s => s.id)];
   if (!ids.length && term.length > 2) ids = PROBLEMS.filter(p => p[0].toLowerCase().replace(/\s/g, '').includes(term)).flatMap(p => p[1].split(' '));
   ids = [...new Set(ids)].filter(i => Object.hasOwn(BY, i));
   return [h('h2', {}, 'Search: ' + q), ids.length ? h('div', {class: 'grid'}, ids.map(soundLink)) : h('p', {}, 'No match. Try a letter pair such as "sh" or "br", or a practice word such as "rabbit".')];
@@ -1023,7 +1074,7 @@ function stepPanel(id, stage) {
   return [h('nav', {class: 'steps noprint', 'aria-label': 'Therapy steps'}, STAGES.map(([k, name], idx) =>
       h('a', {href: go(idx), class: stats(id, k).mastered ? 'done' : null, 'aria-current': k === stage ? 'step' : null}, (idx + 1) + '. ' + name))),
     h('progress', {class: 'noprint', max: 10, value: i + 1, 'aria-label': 'Step ' + (i + 1) + ' of 10'}),
-    h('section', {class: 'card'}, h('h3', {}, 'Step ' + (i + 1) + ' of 10: ' + STAGES[i][1]), stageBody(s, stage)),
+    h('section', {class: 'card'}, h('h3', {}, 'Step ' + (i + 1) + ' of 10: ' + STAGES[i][1]), synth && ['listen','alone','words','phrases','sentences'].includes(stage) ? speedPicker() : null, stageBody(s, stage)),
     h('div', {class: 'row between noprint'},
       i > 0 ? h('a', {class: 'btn ghost', href: go(i - 1)}, '‹ Back') : h('span'),
       i < 9 ? h('a', {class: 'btn', href: go(i + 1)}, 'Next step ›') : h('a', {class: 'btn', href: '#/sounds'}, 'Choose next sound ›'))];
@@ -1043,11 +1094,14 @@ function pageProgress() {
   const file = h('input', {type: 'file', accept: 'application/json,.json', 'aria-label': 'Import backup', onchange: async e => {
     const f = e.target.files[0]; if (!f) return;
     try {
-      if (f.size > 1e6) throw 0;
+      if (f.size > 5e6) throw 0; // 1.4.0 FIX: a long history exceeded 1 MB, so the app refused its own export
       const raw = JSON.parse(await f.text());
       if (!isMap(raw) || !isMap(raw.tries)) throw 0; // 1.1.0 FIX: {"tries":null} used to erase all progress
-      if (!confirm('Replace the progress on this device with this backup?')) return;
-      db = sanitize(raw); save(); route(); toast('Backup imported.');
+      const next = sanitize(raw), n = x => Object.keys(x.tries).length;
+      if (Object.keys(raw.tries).length && !n(next)) throw 0; // 1.4.0 FIX: a file with no usable entries would erase everything
+      load(); // 1.4.0 NEW: say what will be replaced
+      if (!confirm('The backup has practice for ' + n(next) + ' sound(s); this device has ' + n(db) + '. Replace what is on this device?')) return;
+      db = next; save(); route(); toast('Backup imported.');
     } catch { msg.textContent = 'That file is not a valid backup.'; }
     finally { e.target.value = ''; } // 1.1.0 FIX: the same file can be chosen again
   }});
@@ -1101,7 +1155,7 @@ function route(event) {
   else nodes = (Object.hasOwn(pages, page) ? pages[page] : pageHome)();
   $('main').replaceChildren(...nodes.flat(Infinity).filter(Boolean));
   const title = $('main').querySelector('h2');
-  document.title = (title ? title.textContent + ' · ' : '') + 'Speech Sound Studio v1.3.0';
+  document.title = (title ? title.textContent + ' · ' : '') + 'Speech Sound Studio v1.4.0';
   if (event) { scrollTo(0, 0); title?.setAttribute('tabindex', '-1'); title?.focus({preventScroll: true}); }
   shown = key;
   showStep();
@@ -1111,7 +1165,16 @@ function showStep() {
   const a = document.querySelector('.steps [aria-current]');
   if (a) a.parentNode.scrollLeft = a.offsetLeft - a.parentNode.offsetLeft - 40;
 }
+addEventListener('keydown', e => {
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input,select,textarea')) return;
+  const b = document.querySelector('#panel [data-key="' + (/^[gnu]$/i.test(e.key) ? e.key.toLowerCase() : '') + '"]');
+  if (b) { e.preventDefault(); b.click(); }
+});
 addEventListener('hashchange', route);
+/* 1.4.0 FIX: the header wraps to different heights; it used to cover group headings and the screening meter */
+const measureHead = () => document.documentElement.style.setProperty('--head', document.querySelector('header').offsetHeight + 'px');
+if (window.ResizeObserver) new ResizeObserver(measureHead).observe(document.querySelector('header'));
+measureHead();
 $('search').addEventListener('submit', e => {
   e.preventDefault();
   const q = $('q').value.trim();

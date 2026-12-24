@@ -1,4 +1,4 @@
-# User Guide: Speech Sound Studio v1.3.0
+# User Guide: Speech Sound Studio v1.4.0
 
 ## From start to finish
 1. Open **Safety** and check whether you should see a professional first.
@@ -21,6 +21,11 @@
 
 5. Press **✓ Good** or **✗ Not yet** after each try. A step is met at 80% or better on
    20+ tries on each of your two most recent days with at least 20 tries for that step.
+
+On a computer, **G**, **N** and **U** score Good, Not yet and Undo.
+Choose **Voice speed** (Slow, Normal, Fast) on the listening and speaking steps.
+
+Search also takes groups and phrases such as "s blends", "nasals" or "th sound".
 
 **Home** shows your streak and a Continue button. Colored tile edges mean: orange, marked
 in screening; blue, started; green, a step is met. **◐** switches light and dark.

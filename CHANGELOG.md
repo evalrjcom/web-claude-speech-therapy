@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.4.0 (2026-12-24)
+### Fixed
+- 16 final-blend sentence sets were machine-made and partly meaningless
+- Search found nothing for "th sound", "the k", "s blends", "nasals" and similar
+- The header covered group headings and the screening meter
+- Undo left an empty record that marked the sound as started
+- Printing from dark mode was unreadable; Progress scrolled sideways on small phones
+- Camera or microphone could stay on if permission arrived after the tab was hidden
+- A large backup could be exported but not imported; a file with no usable data could erase progress
+- A failed voice gave no message
+### Added
+- G / N / U keyboard scoring, voice speed choice, camera on/off state, backup counts before import
+
 ## 1.3.0 (2026-12-22)
 - High-definition vector side view: nasal cavity, palate, tongue muscle, teeth, epiglottis, voice box
 - Detailed front view with lips, individual teeth and tongue

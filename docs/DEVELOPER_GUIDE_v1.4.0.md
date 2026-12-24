@@ -1,6 +1,6 @@
-# Developer Guide: Speech Sound Studio v1.3.0
+# Developer Guide: Speech Sound Studio v1.4.0
 
-One self-contained file, `speech_therapy_v1.3.0.html`. No dependencies or build step.
+One self-contained file, `speech_therapy_v1.4.0.html`. No dependencies or build step.
 
 ## Layout of the script
 | Part | Purpose |
@@ -8,6 +8,7 @@ One self-contained file, `speech_therapy_v1.3.0.html`. No dependencies or build 
 | `POSE` | Side-view tongue points, jaw opening (0–1), lip shape |
 | `add` / `vowel` / `blend` | Sound table |
 | `PROBLEMS` | Problem finder mapping |
+| `ALIASES`, `FILLER`, `groupIds` | Search terms |
 | `SOURCES`, `GENERAL_TIPS`, `SOUND_TIPS` | Teaching tips; paraphrase only, and add only pages that state the author's credential |
 | `frames`, `mouthView` | Animation timeline and controls |
 | `sideView`, `frontView` | Vector anatomy; static parts drawn once, moving parts updated per frame |
@@ -19,13 +20,20 @@ One self-contained file, `speech_therapy_v1.3.0.html`. No dependencies or build 
 ## After any script edit
 The CSP allows only the script whose SHA-256 it lists:
 
-    python3 tools/check_v1.3.0.py --fix   # rewrite the hash
-    python3 tools/check_v1.3.0.py         # verify hash and version names
+    python3 tools/check_v1.4.0.py --fix   # rewrite the hash
+    python3 tools/check_v1.4.0.py         # verify hash and version names
 
 ## Releasing a new version
 Rename the app, both guides and the check tool to the new version. Update every in-file
 version string, `index.html`, `README.md` and `CHANGELOG.md`. Then run the check.
 The storage key `speech-practice-v1` changes only if the data format breaks.
+
+## Browser storage
+| Key | Holds |
+|---|---|
+| `speech-practice-v1` | Progress (validated by `sanitize`) |
+| `speech-practice-theme` | Light or dark |
+| `speech-practice-rate` | Voice speed |
 
 ## Security notes
 - No `innerHTML`, `eval` or network requests; `connect-src 'none'`.
