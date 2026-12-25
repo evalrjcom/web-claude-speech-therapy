@@ -1,6 +1,6 @@
-# Developer Guide: Speech Sound Studio v1.4.0
+# Developer Guide: Speech Sound Studio v1.5.0
 
-One self-contained file, `speech_therapy_v1.4.0.html`. No dependencies or build step.
+One self-contained file, `speech_therapy_v1.5.0.html`. No dependencies or build step.
 
 ## Layout of the script
 | Part | Purpose |
@@ -13,15 +13,16 @@ One self-contained file, `speech_therapy_v1.4.0.html`. No dependencies or build 
 | `frames`, `mouthView` | Animation timeline and controls |
 | `sideView`, `frontView` | Vector anatomy; static parts drawn once, moving parts updated per frame |
 | `CONTACT`, `VOWEL_AT`, `PLACES`/`MANNERS` | Contact points and the two placement charts |
-| `sanitize` | Validates all stored or imported progress |
+| `sanitize`, `cleanPlan` | Validate all stored, imported or linked data |
+| `trendChart`, `pageGame`, `pagePlan` | Trend chart, two-player game, homework links |
 | `update` | Reload, change, save: use it for every write |
 | `route` | Hash router; step changes redraw only `#panel`, other moves run cleanups |
 
 ## After any script edit
 The CSP allows only the script whose SHA-256 it lists:
 
-    python3 tools/check_v1.4.0.py --fix   # rewrite the hash
-    python3 tools/check_v1.4.0.py         # verify hash and version names
+    python3 tools/check_v1.5.0.py --fix   # rewrite the hash
+    python3 tools/check_v1.5.0.py         # verify hash and version names
 
 ## Releasing a new version
 Rename the app, both guides and the check tool to the new version. Update every in-file
@@ -34,6 +35,13 @@ The storage key `speech-practice-v1` changes only if the data format breaks.
 | `speech-practice-v1` | Progress (validated by `sanitize`) |
 | `speech-practice-theme` | Light or dark |
 | `speech-practice-rate` | Voice speed |
+
+## Data shapes
+- A day: `{c, t, m?: {c, t}, v?: {c, t}}`. `c`/`t` are correct and total tries; `m` and `v`
+  are the cued share. `alone()` subtracts them. Old records count as alone.
+- `plan`: up to 8 `{id, stage}` items. Link form: `index.html#/plan/r.words,s.alone`.
+  Keep sound ids stable and free of `.` and `,` so old links keep working.
+- A release older than 1.5.0 sharing the same storage discards help levels and the plan.
 
 ## Security notes
 - No `innerHTML`, `eval` or network requests; `connect-src 'none'`.

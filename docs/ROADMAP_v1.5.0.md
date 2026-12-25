@@ -1,4 +1,4 @@
-# Roadmap and suggestions: Speech Sound Studio v1.4.0
+# Roadmap and suggestions: Speech Sound Studio v1.5.0
 
 ## Improve effectiveness
 1. **SLP content review** of cues, word lists, pairs and diagrams. Do this first.
@@ -21,8 +21,4 @@
 | Clinician mode: assigned targets, PDF report | Links home practice to therapy | Needs consent; health-data rules may apply |
 | Picture games and rewards for children | More tries per session | Keep scoring honest |
 | On-device speech scoring | Feedback without a helper | Unreliable for disordered speech; validate first |
-| Accuracy trend chart per sound | Shows progress and plateaus | Small samples are noisy |
-| Cue-level scoring (alone, after model, with visual cue) | Matches how therapists track independence | More taps per try |
-| Two-player minimal-pair game: speaker says, listener picks | Tests whether speech is understood | Listener familiarity inflates scores |
-| Shareable practice plan link (sound and step only) | A therapist can assign homework | Keep names and health data out of links |
 | Spanish and other languages | Wider reach | Needs native-speaker SLP content |

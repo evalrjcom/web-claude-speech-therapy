@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0 (2026-12-24)
+- Accuracy trend chart per sound (step 10 and Progress), alone versus with help
+- Help level on each try: alone, after model, visual cue. Only tries alone count toward the goal
+- Two-player minimal-pair game on one device
+- Homework links holding only sound and step codes; `index.html` now keeps the link's `#` part
+
 ## 1.4.0 (2026-12-24)
 ### Fixed
 - 16 final-blend sentence sets were machine-made and partly meaningless

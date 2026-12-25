@@ -1,4 +1,4 @@
-# User Guide: Speech Sound Studio v1.4.0
+# User Guide: Speech Sound Studio v1.5.0
 
 ## From start to finish
 1. Open **Safety** and check whether you should see a professional first.
@@ -19,16 +19,30 @@
 | 9 Conversation | Real talk with a listener |
 | 10 Review | Progress, home plan, print |
 
-5. Press **✓ Good** or **✗ Not yet** after each try. A step is met at 80% or better on
-   20+ tries on each of your two most recent days with at least 20 tries for that step.
+5. Press **✓ Good** or **✗ Not yet** after each try. First set **Help given**: *Alone*,
+   *After model* (the helper or app said it first) or *Visual cue* (mirror, gesture, picture).
+   A step is met at 80% or better on your two most recent days with 20+ tries **alone**.
 
-On a computer, **G**, **N** and **U** score Good, Not yet and Undo.
+On a computer, **G**, **N** and **U** score Good, Not yet and Undo; **1**, **2**, **3** set the help level.
 Choose **Voice speed** (Slow, Normal, Fast) on the listening and speaking steps.
 
 Search also takes groups and phrases such as "s blends", "nasals" or "th sound".
 
 **Home** shows your streak and a Continue button. Colored tile edges mean: orange, marked
 in screening; blue, started; green, a step is met. **◐** switches light and dark.
+
+## Trend chart
+Step 10 and **Progress** chart accuracy by practice day: solid line for tries alone, dashed
+for tries with help. Hollow points have fewer than 20 tries, so read them with care.
+
+## Two-player word game
+From Home or step 2. The speaker sees a secret word, says it and hides it; the listener picks
+which of two words they heard. Ten rounds. Scores are not saved.
+
+## Homework link
+From Home, add up to 8 sound-and-step items and press **Copy link**. Whoever opens it can
+save the list to their Home page. The link contains no names or results. Create links from
+the published website; a copy opened from a file makes links that work only on that computer.
 
 ## Teaching tips
 Open **Tips** for advice for helpers, or step 3 (Place) on a sound for tips on that sound.

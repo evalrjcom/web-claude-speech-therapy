@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1AW2wHdGn6e76VZlJqzPEZbfmbyxQ2eGxE1toC0x5pI='; style-src 'unsafe-inline'; media-src blob: mediastream:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vKEQrkPQevyls4j3/U487HbTOeBpfqAdcCqKgZ4eyEg='; style-src 'unsafe-inline'; media-src blob: mediastream:; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Speech Sound Studio v1.4.0</title>
-<!-- speech_therapy_v1.4.0.html -->
+<title>Speech Sound Studio v1.5.0</title>
+<!-- speech_therapy_v1.5.0.html -->
 <style>
 /* 1.1.0 UI: new design system, manual dark mode, bottom tab bar on phones */
 :root{--bg:#f3f5fb;--card:#fff;--ink:#141c2e;--dim:#566079;--line:#dde3f0;--brand:#3454d1;--brand2:#6d3fd1;--on:#fff;--tongue:#e8707f;--lip:#c8485f;--soft:#e9a0a8;--ok:#14804a;--no:#c0392b;--shadow:0 1px 2px #10182812,0 6px 18px #1018280d;color-scheme:light}
@@ -71,6 +71,13 @@ details{background:var(--card);border:1px solid var(--line);border-radius:12px;p
 video{width:100%;max-height:260px;transform:scaleX(-1);border-radius:8px;margin-top:8px}audio{width:100%;margin-top:8px}[hidden]{display:none!important}
 #toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:90vw}#toast.show{opacity:1}
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:10;background:var(--card);padding:8px}
+/* 1.5.0 NEW: help level, trend chart, pair game, homework */
+:root{--s1:#2a78d6;--s2:#eb6834}:root[data-theme=dark]{--s1:#3987e5;--s2:#d95926}
+.cues{margin-bottom:8px}.cues button{flex:1;font-size:.85rem;padding:6px 8px}.cues .small{width:100%}
+.trend{max-width:520px;display:block;margin:auto}.trend .grid-line{stroke:var(--line);stroke-width:1}.trend .goal{stroke:var(--dim);stroke-width:1;stroke-dasharray:2 3}.trend text{font-size:9px;fill:var(--dim)}
+.trend .l1{fill:none;stroke:var(--s1);stroke-width:2}.trend .l2{fill:none;stroke:var(--s2);stroke-width:2;stroke-dasharray:6 4}.trend .p1{fill:var(--s1);stroke:var(--s1);stroke-width:2}.trend .p2{fill:var(--s2);stroke:var(--s2);stroke-width:2}.trend .few{fill:var(--card)}.trend .hit{fill:transparent;stroke:none}.trend .mark:focus{outline:none}.trend .mark:focus .hit{stroke:var(--brand)}
+.key1,.key2{display:inline-block;width:18px;border-top:3px solid var(--s1);vertical-align:middle;margin-right:4px}.key2{border-top:3px dashed var(--s2);margin-left:12px}
+.secret{font-size:2.4rem;font-weight:700;text-align:center;margin:20px 0}input[readonly]{width:100%}
 .printonly{display:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:359px){h1{font-size:.95rem}.bar{gap:6px}}input[type=file]{max-width:100%;min-width:0}label{max-width:100%}
@@ -83,14 +90,14 @@ video{width:100%;max-height:260px;transform:scaleX(-1);border-radius:8px;margin-
 <body>
 <button type="button" class="skip" id="skip">Skip to content</button>
 <header><div class="bar">
-<h1>🗣 Speech Sound Studio <span class="small">v1.4.0</span></h1>
+<h1>🗣 Speech Sound Studio <span class="small">v1.5.0</span></h1>
 <nav class="tabs" aria-label="Main"><a href="#/home"><span aria-hidden="true">🏠</span>Home</a><a href="#/screen"><span aria-hidden="true">📝</span>Screen</a><a href="#/finder"><span aria-hidden="true">🔍</span>Finder</a><a href="#/sounds"><span aria-hidden="true">🔤</span>Sounds</a><a href="#/tips"><span aria-hidden="true">💡</span>Tips</a><a href="#/progress"><span aria-hidden="true">📈</span>Progress</a><a href="#/safety"><span aria-hidden="true">🛟</span>Safety</a></nav>
 <button type="button" id="theme" aria-label="Switch light or dark theme">◐</button>
 <form id="search" role="search"><input type="search" id="q" maxlength="40" list="suggest" placeholder="Jump to: r, sh, ee, lisp, rabbit…" aria-label="Search sounds"><datalist id="suggest"></datalist><button>Go</button></form>
 </div></header>
 <main id="main"><noscript>This app needs JavaScript.</noscript></main>
 <div id="toast" role="status"></div>
-<footer class="small">Speech Sound Studio v1.4.0 (speech_therapy_v1.4.0.html). Practice aid, not medical care.</footer>
+<footer class="small">Speech Sound Studio v1.5.0 (speech_therapy_v1.5.0.html). Practice aid, not medical care.</footer>
 <script>
 'use strict';
 /* ---------- Clinical content (General American English) ---------- */
@@ -426,20 +433,38 @@ const today = () => { const d = new Date(); return d.getFullYear() + '-' + Strin
 
 /* ---------- Storage (validated on every load; survives blocked storage) ---------- */
 const KEY = 'speech-practice-v1';
-const blank = () => ({tries: {}, screen: {}, last: null}); // 1.1.0 NEW: last page, for "Continue"
+const blank = () => ({tries: {}, screen: {}, last: null, plan: []}); // 1.5.0 NEW: saved homework
+/* 1.5.0 NEW: help levels. A day keeps totals {c,t}; cued tries are also counted in m (model) or v (visual). */
+const CUES = [['i','Alone'],['m','After model'],['v','Visual cue']];
+const alone = r => ({c: r.c - (r.m?.c || 0) - (r.v?.c || 0), t: r.t - (r.m?.t || 0) - (r.v?.t || 0)});
+const PLAN_MAX = 8;
+function cleanPlan(list) { // 1.5.0 SECURITY: links and backups may only name known sounds and steps
+  const out = [], seen = new Set();
+  for (const x of list.slice(0, 40)) {
+    if (!x || !Object.hasOwn(BY, x.id) || !STAGE_IDS.includes(x.stage) || seen.has(x.id + '.' + x.stage)) continue;
+    seen.add(x.id + '.' + x.stage); out.push({id: x.id, stage: x.stage});
+    if (out.length === PLAN_MAX) break;
+  }
+  return out;
+} // 1.1.0 NEW: last page, for "Continue"
 const isMap = v => !!v && typeof v === 'object' && !Array.isArray(v); // 1.1.0 FIX: null and arrays are not maps
 function sanitize(raw) {
   const out = blank();
   if (!isMap(raw)) return out;
   if (isMap(raw.last) && Object.hasOwn(BY, raw.last.id) && STAGE_IDS.includes(raw.last.stage)) out.last = {id: raw.last.id, stage: raw.last.stage};
   const count = n => Number.isInteger(n) && n >= 0 && n < 1e6;
+  if (Array.isArray(raw.plan)) out.plan = cleanPlan(raw.plan);
   for (const [id, stages] of Object.entries(raw.tries || {})) {
     if (!Object.hasOwn(BY, id) || !stages || typeof stages !== 'object') continue;
     for (const [stage, days] of Object.entries(stages)) {
       if (!STAGE_IDS.includes(stage) || !days || typeof days !== 'object') continue;
       for (const [day, r] of Object.entries(days)) {
         if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !r || !count(r.c) || !count(r.t) || !r.t || r.c > r.t) continue; // 1.4.0 FIX: drop empty days left by Undo
-        ((out.tries[id] ||= {})[stage] ||= {})[day] = {c: r.c, t: r.t};
+        const keep = {c: r.c, t: r.t};
+        for (const k of ['m','v']) { const x = r[k]; if (x && count(x.c) && count(x.t) && x.t && x.c <= x.t) keep[k] = {c: x.c, t: x.t}; }
+        const a = alone(keep);
+        if (a.c < 0 || a.c > a.t) continue; // 1.5.0: cued tries can never exceed the day's totals
+        ((out.tries[id] ||= {})[stage] ||= {})[day] = keep;
       }
     }
   }
@@ -861,35 +886,45 @@ const STAGE_IDS = STAGES.map(s => s[0]);
 const SCORED = ['alone','syll','words','phrases','sentences','talk'];
 function stats(id, stage) {
   const days = Object.entries(db.tries[id]?.[stage] || {}).sort();
-  const good = r => r.c / r.t >= 0.8, full = d => d.filter(([, r]) => r.t >= 20);
+  const good = r => r.c / r.t >= 0.8;
+  const full = d => d.map(([, r]) => alone(r)).filter(r => r.t >= 20); // 1.5.0: only tries given alone count toward the goal
   return {days, today: db.tries[id]?.[stage]?.[today()] || {c: 0, t: 0},
-    mastered: full(days).length >= 2 && full(days).slice(-2).every(([, r]) => good(r))}; // 1.1.0 FIX: a new, unfinished day no longer resets "Met"
+    mastered: full(days).length >= 2 && full(days).slice(-2).every(good)}; // 1.1.0 FIX: a new, unfinished day no longer resets "Met"
 }
+let cue = 'i'; // 1.5.0: help level for the next try; reset for each new sound
 function scorer(s, stage) {
-  const out = h('p', {class: 'score', role: 'status'}), bar = h('progress', {max: 20, value: 0, 'aria-label': 'Tries today'}); // 1.1.0 UI
+  const out = h('p', {class: 'score', role: 'status'}), bar = h('progress', {max: 20, value: 0, 'aria-label': 'Tries given alone today'}); // 1.1.0 UI
   const history = [];
   /* 1.4.0 FIX: tick the step as soon as the goal is met */
   const tick = () => document.querySelector('.steps [aria-current]')?.classList.toggle('done', stats(s.id, stage).mastered);
   const paint = () => {
     const x = stats(s.id, stage), r = x.today;
-    bar.value = Math.min(r.t, 20);
-    out.textContent = 'Today: ' + r.c + ' / ' + r.t + (r.t ? ' (' + Math.round(100 * r.c / r.t) + '%)' : '') +
-      (x.mastered ? ' · ✅ Goal met on 2 days. Move to the next step.' : ' · Goal: 80% of 20+ tries on 2 days.');
+    bar.value = Math.min(alone(r).t, 20);
+    const parts = r.m || r.v ? CUES.map(([k, name]) => { const p = k === 'i' ? alone(r) : r[k]; return p && p.t ? ' · ' + name + ' ' + p.c + '/' + p.t : ''; }).join('') : '';
+    out.textContent = 'Today: ' + r.c + ' / ' + r.t + (r.t ? ' (' + Math.round(100 * r.c / r.t) + '%)' : '') + parts +
+      (x.mastered ? ' · ✅ Goal met on 2 days. Move to the next step.' : ' · Goal: 80% of 20+ tries alone on 2 days.');
   };
   const mark = ok => {
-    const day = today();
-    update(d => { const r = (((d.tries[s.id] ||= {})[stage] ||= {})[day] ||= {c: 0, t: 0}); r.t++; r.c += ok; });
-    history.push([day, ok]); paint(); tick();
-    if (stats(s.id, stage).today.t === 20) toast('20 tries today. Nice work.');
+    const day = today(), level = cue;
+    update(d => {
+      const r = (((d.tries[s.id] ||= {})[stage] ||= {})[day] ||= {c: 0, t: 0}); r.t++; r.c += ok;
+      if (level !== 'i') { const p = (r[level] ||= {c: 0, t: 0}); p.t++; p.c += ok; }
+    });
+    history.push([day, ok, level]); paint(); tick();
+    if (level === 'i' && alone(stats(s.id, stage).today).t === 20) toast('20 tries alone today. Nice work.');
   };
   const undo = () => {
     const last = history.pop(); if (!last) return;
+    const [day, ok, level] = last;
     update(d => {
-      const stages = d.tries[s.id], days = stages?.[stage], r = days?.[last[0]];
-      if (!r || !r.t) return;
-      r.t--; r.c = Math.max(0, Math.min(r.c - last[1], r.t));
+      const stages = d.tries[s.id], days = stages?.[stage], r = days?.[day];
+      if (!r) return;
+      const p = level === 'i' ? alone(r) : r[level];
+      if (!p || !p.t || (ok ? !p.c : p.c >= p.t)) return; // another tab changed this day: leave it alone
+      r.t--; r.c -= ok;
+      if (level !== 'i') { p.t--; p.c -= ok; if (!p.t) delete r[level]; }
       if (r.t) return;
-      delete days[last[0]]; // 1.4.0 FIX: an undone try no longer marks the sound as "started"
+      delete days[day]; // 1.4.0 FIX: an undone try no longer marks the sound as "started"
       if (!Object.keys(days).length) delete stages[stage];
       if (!Object.keys(stages).length) delete d.tries[s.id];
     });
@@ -898,9 +933,11 @@ function scorer(s, stage) {
   paint(); repaint = paint;
   /* 1.4.0 NEW: G / N / U keys let a helper score without aiming at buttons */
   const btn = (key, cls, fn, text) => h('button', {type: 'button', class: cls, 'data-key': key, 'aria-keyshortcuts': key.toUpperCase(), onclick: fn}, text);
-  return h('div', {class: 'scorebar noprint'}, out, bar, h('div', {class: 'row'},
+  const cues = CUES.map(([k, name], i) => h('button', {type: 'button', 'data-key': String(i + 1), 'aria-keyshortcuts': String(i + 1), 'aria-pressed': String(cue === k),
+    onclick: () => { cue = k; cues.forEach((c, j) => c.setAttribute('aria-pressed', String(j === i))); }}, name));
+  return h('div', {class: 'scorebar noprint'}, out, bar, h('div', {class: 'row cues', role: 'group', 'aria-label': 'Help given'}, h('span', {class: 'small'}, 'Help given:'), cues), h('div', {class: 'row'},
     btn('g', 'good big', () => mark(1), '✓ Good'), btn('n', 'bad big', () => mark(0), '✗ Not yet'), btn('u', '', undo, '↶ Undo')),
-    h('p', {class: 'small keys'}, 'Keyboard: G good, N not yet, U undo.'));
+    h('p', {class: 'small keys'}, 'Keyboard: G good, N not yet, U undo, 1 to 3 help level.'));
 }
 const ul = (items, cls) => h('ul', {class: cls}, items.map(i => h('li', {}, i)));
 const ol = items => h('ol', {}, items.map(i => h('li', {}, i)));
@@ -944,7 +981,8 @@ function stageBody(s, stage) {
   const cueWord = 'the sound in "' + s.key + '"';
   switch (stage) {
     case 'ready': return [ol(['Choose a quiet room. Turn off TV and music.','Sit tall, feet supported, shoulders relaxed.','Have a mirror (or the Mirror button) and a drink of water.','Take three easy breaths: in through the nose, out through the mouth.','Plan 10 to 15 minutes. Short daily practice beats one long weekly session.','Hearing matters: if hearing has not been checked recently, arrange a hearing test.'])];
-    case 'listen': return [h('p', {}, 'Train the ear first. Today\'s target is ' + sym + ', ' + cueWord + '.'), listenGame(s)];
+    case 'listen': return [h('p', {}, 'Train the ear first. Today\'s target is ' + sym + ', ' + cueWord + '.'), listenGame(s),
+      pairsOf(s).length ? h('p', {}, h('a', {href: '#/game/' + s.id}, '👥 Two-player word game')) : null];
     case 'place': return [h('h3', {}, 'Set your mouth, step by step'), ol(s.steps),
       s.parts ? h('p', {}, 'Practice the parts: ', s.parts.map(p => h('a', {class: 'chip', href: '#/sound/' + p}, '/' + BY[p].ipa + '/ ' + BY[p].key))) : null,
       tipsFor(s).length ? [h('h3', {}, 'Tips from speech-language pathologists'), tipsFor(s).map(t => tipBlock(t[0], t[3]))] : null, // 1.2.0 NEW
@@ -960,15 +998,150 @@ function stageBody(s, stage) {
     case 'sentences': return [h('p', {}, 'Read or repeat. First slowly, then at a normal pace.'), h('div', {class: 'words col'}, s.sentences.map(x => speakBtn(x))), scorer(s, stage)];
     case 'talk': return [h('p', {}, 'Use the sound in real talk for 3 to 5 minutes. A helper listens and scores.'),
       ul(['Describe your favorite meal or game.','Explain how to make a sandwich.','Retell a story using: ' + allWords(s).slice(0, 4).join(', ') + '.','Ask and answer five questions.','Carry-over: pick one daily moment (breakfast, car ride) to use your new sound.']), scorer(s, stage)];
-    default: return [h('p', {}, 'Your progress for this sound:'),
+    default: return [h('p', {}, 'Your progress for this sound:'), trendChart(s.id),
       h('table', {}, h('tr', {}, ['Step','Latest','Goal'].map(t => h('th', {}, t))), SCORED.map(k => {
         const x = stats(s.id, k), d = x.days.at(-1);
-        return h('tr', {}, h('td', {}, STAGES.find(a => a[0] === k)[1]), h('td', {}, d ? d[1].c + '/' + d[1].t + ' on ' + d[0] : '—'), h('td', {}, x.mastered ? '✅ Met' : 'In progress'));
+        return h('tr', {}, h('td', {}, stageName(k)), h('td', {}, d ? d[1].c + '/' + d[1].t + ' on ' + d[0] : '—'), h('td', {}, x.mastered ? '✅ Met' : 'In progress'));
       })),
       h('h3', {}, 'Home practice plan'), ul(['Mon to Fri: 10 minutes, current step.','Sat: play a game using the word list.','Sun: rest, or re-do the listening game.','Once a week, record the same sentences and compare.']),
       h('button', {type: 'button', class: 'noprint', onclick: () => window.print()}, '🖨 Print this sheet'),
       h('div', {class: 'printonly'}, h('h3', {}, 'Practice words: ' + sym), h('p', {}, allWords(s).join(' · ')), ul(s.sentences))];
   }
+}
+
+/* 1.5.0 NEW: accuracy by practice day, alone versus with help */
+function trendChart(id) {
+  const box = h('div', {class: 'trendbox'}), plot = h('div');
+  const pick = h('select', {'aria-label': 'Step shown in the chart', onchange: () => draw()},
+    h('option', {value: ''}, 'All steps'), SCORED.map(k => h('option', {value: k}, STAGES.find(a => a[0] === k)[1])));
+  const add = (a, b) => ({c: a.c + b.c, t: a.t + b.t}), pct = p => Math.round(100 * p.c / p.t);
+  function draw() {
+    const byDay = new Map();
+    for (const k of pick.value ? [pick.value] : SCORED) for (const [day, r] of Object.entries(db.tries[id]?.[k] || {})) {
+      const d = byDay.get(day) || {i: {c: 0, t: 0}, help: {c: 0, t: 0}}, a = alone(r);
+      d.i = add(d.i, a); d.help = add(d.help, {c: r.c - a.c, t: r.t - a.t}); byDay.set(day, d);
+    }
+    const all = [...byDay].sort(), days = all.slice(-30);
+    if (!days.length) { plot.replaceChildren(h('p', {class: 'small'}, 'No tries recorded for this step yet.')); return; }
+    const root = svg('svg', {viewBox: '0 0 320 160', class: 'hd trend', role: 'group', 'aria-label': 'Accuracy by practice day'});
+    const X = n => days.length === 1 ? 172 : 40 + n * 264 / (days.length - 1), Y = v => 134 - v * 1.2;
+    const text = (x, y, anchor, t) => { svg('text', {x, y, 'text-anchor': anchor}, root).textContent = t; };
+    for (const v of [0, 50, 100]) { svg('path', {class: 'grid-line', d: `M30 ${Y(v)} H312`}, root); text(27, Y(v) + 3, 'end', v + '%'); }
+    svg('path', {class: 'goal', d: `M30 ${Y(80)} H312`}, root);
+    text(X(0), 150, days.length === 1 ? 'middle' : 'start', days[0][0]);
+    if (days.length > 1) text(X(days.length - 1), 150, 'end', days.at(-1)[0]);
+    const read = h('p', {class: 'small', role: 'status'}, 'Tap a point for its numbers. Hollow points have fewer than 20 tries.');
+    for (const [key, cls, name] of [['i','1','Alone'], ['help','2','With help']]) {
+      let d = '', pen = false;
+      days.forEach(([, v], n) => { const p = v[key]; if (!p.t) { pen = false; return; } d += (pen ? 'L' : 'M') + X(n) + ' ' + Y(100 * p.c / p.t); pen = true; });
+      if (d) svg('path', {class: 'l' + cls, d}, root);
+      days.forEach(([day, v], n) => {
+        const p = v[key]; if (!p.t) return;
+        const label = day + ': ' + name + ' ' + p.c + '/' + p.t + ' (' + pct(p) + '%)', x = X(n), y = Y(100 * p.c / p.t);
+        const g = svg('g', {class: 'mark', tabindex: 0, role: 'img', 'aria-label': label}, root);
+        svg('title', {}, g).textContent = label;
+        svg('circle', {class: 'hit', cx: x, cy: y, r: 10}, g);
+        const dot = 'p' + cls + (p.t < 20 ? ' few' : '');
+        if (key === 'i') svg('circle', {class: dot, cx: x, cy: y, r: 3.5}, g);
+        else svg('rect', {class: dot, x: x - 3, y: y - 3, width: 6, height: 6}, g);
+        for (const ev of ['pointerenter', 'focus', 'click']) g.addEventListener(ev, () => { read.textContent = label; });
+      });
+    }
+    const cell = p => p.t ? p.c + '/' + p.t + ' (' + pct(p) + '%)' : '—';
+    plot.replaceChildren(root,
+      h('p', {class: 'small'}, h('span', {class: 'key1'}), 'Alone', h('span', {class: 'key2'}), 'With help', ' · dotted line: 80% goal'), read,
+      h('details', {}, h('summary', {}, 'Numbers' + (all.length > 30 ? ' (last 30 practice days)' : '')),
+        h('table', {}, h('tr', {}, ['Day','Alone','With help'].map(t => h('th', {}, t))),
+          days.map(([day, v]) => h('tr', {}, h('td', {}, day), h('td', {}, cell(v.i)), h('td', {}, cell(v.help)))))));
+  }
+  box.append(h('label', {class: 'small noprint'}, 'Show ', pick), plot);
+  draw();
+  return box;
+}
+
+/* 1.5.0 NEW: two players, one device. The speaker says a secret word; the listener picks what they heard. */
+const pairsOf = s => s.pairs.filter(([a, b]) => a !== 'thun' && b !== 'thun');
+function pageGame(id) {
+  const list = S.filter(s => pairsOf(s).length);
+  const s = list.find(x => x.id === id) || list.find(x => x.id === db.last?.id) || BY.r;
+  const stage = h('div', {class: 'card'});
+  let round = 0, right = 0, missed = [], pair, target;
+  const button = (text, fn, cls) => h('button', {type: 'button', class: cls || 'big', onclick: fn}, text);
+  const show = (focus, ...nodes) => { stage.replaceChildren(...nodes.flat(Infinity).filter(Boolean)); if (focus) stage.querySelector('button')?.focus({preventScroll: true}); };
+  const head = () => h('p', {class: 'small'}, 'Round ' + (round + 1) + ' of 10 · understood ' + right);
+  function ready(focus) {
+    pair = pairsOf(s)[Math.floor(Math.random() * pairsOf(s).length)]; target = Math.floor(Math.random() * 2);
+    show(focus, head(), h('p', {}, 'Give the device to the speaker. Listener, look away.'), h('div', {class: 'row'}, button('Show my word', secret)));
+  }
+  function secret() {
+    show(true, head(), h('p', {}, 'Speaker: say this word once or twice. No pointing or hints.'), h('p', {class: 'secret'}, pair[target]),
+      h('div', {class: 'row'}, button('Hide and pass to listener', choose)));
+  }
+  function choose() {
+    show(true, head(), h('p', {}, 'Listener: which word did you hear?'), h('div', {class: 'row'}, pair.map((w, i) => button(w, () => answer(i)))));
+  }
+  function answer(i) {
+    const ok = i === target; right += ok; round++;
+    if (!ok) missed.push(pair[target] + ' (heard "' + pair[i] + '")');
+    const done = round === 10;
+    show(true, h('h3', {}, ok ? '✓ Understood' : '✗ The word was "' + pair[target] + '"'),
+      done ? [h('p', {}, 'Result: ' + right + ' of 10 understood.'), missed.length ? [h('p', {}, 'Practice these:'), ul(missed)] : null] : null,
+      h('div', {class: 'row'}, button(done ? 'Play again' : 'Next word', () => { if (done) { round = right = 0; missed = []; } ready(true); })));
+  }
+  ready(false);
+  return [h('h2', {}, 'Two-player word game'),
+    h('p', {}, 'Tests whether a listener can tell the words apart. Scores are not saved: a familiar listener often guesses well.'),
+    h('label', {}, 'Sound ', h('select', {onchange: e => { location.hash = '#/game/' + e.target.value; }},
+      list.map(x => h('option', {value: x.id, selected: x === s}, soundName(x) + ' as in ' + x.key)))), stage,
+    h('a', {href: '#/sound/' + s.id + '/listen'}, '‹ Back to ' + soundName(s))];
+}
+
+/* 1.5.0 NEW: homework links. The link holds only sound and step codes, never names or results. */
+const stageName = k => STAGES.find(a => a[0] === k)[1];
+const planCode = plan => plan.map(x => x.id + '.' + x.stage).join(',');
+const parsePlan = text => cleanPlan(String(text).slice(0, 600).split(',').map(x => { const [id, stage] = x.split('.'); return {id, stage}; }));
+const planList = plan => h('ul', {}, plan.map(x => { const n = alone(stats(x.id, x.stage).today).t;
+  return h('li', {}, h('a', {href: '#/sound/' + x.id + '/' + x.stage}, soundName(BY[x.id]) + ' · ' + stageName(x.stage)),
+    SCORED.includes(x.stage) ? ' · ' + n + ' of 20 tries alone today' : ''); }));
+function pagePlan(code) {
+  const given = code ? parsePlan(code) : [];
+  if (given.length) {
+    const saved = () => planCode(db.plan) === planCode(given);
+    const keep = h('button', {type: 'button', onclick: () => {
+      load();
+      if (db.plan.length && !saved() && !confirm('Replace the homework already saved on this device?')) return;
+      update(d => { d.plan = given; }); keep.disabled = true; keep.textContent = '✓ Saved on Home';
+    }}, saved() ? '✓ Saved on Home' : 'Save to Home on this device');
+    keep.disabled = saved();
+    return [h('h2', {}, 'Homework'), h('section', {class: 'card'}, planList(given), keep), h('a', {href: '#/plan'}, 'Make a different list')];
+  }
+  const items = [], shown = h('div'), link = h('div');
+  const sound = h('select', {'aria-label': 'Sound'}, S.map(s => h('option', {value: s.id, selected: s.id === db.last?.id}, soundName(s) + ' as in ' + s.key)));
+  const step = h('select', {'aria-label': 'Step'}, STAGES.map(([k, name]) => h('option', {value: k, selected: k === 'words'}, name)));
+  const paint = () => {
+    link.replaceChildren();
+    shown.replaceChildren(items.length ? h('ul', {}, items.map((x, i) => h('li', {}, soundName(BY[x.id]) + ' · ' + stageName(x.stage) + ' ',
+      h('button', {type: 'button', 'aria-label': 'Remove ' + BY[x.id].label + ' ' + stageName(x.stage), onclick: () => { items.splice(i, 1); paint(); }}, '✕'))))
+      : h('p', {class: 'small'}, 'Nothing added yet. Up to ' + PLAN_MAX + ' items.'));
+  };
+  const addItem = () => {
+    const next = cleanPlan([...items, {id: sound.value, stage: step.value}]);
+    if (next.length === items.length) return toast(items.length === PLAN_MAX ? 'The list is full.' : 'Already on the list.');
+    items.push(next.at(-1)); paint();
+  };
+  const make = async () => {
+    if (!items.length) return toast('Add at least one item first.');
+    const url = new URL('index.html', location.href.split('#')[0]).href + '#/plan/' + planCode(items);
+    const field = h('input', {type: 'text', readonly: true, value: url, 'aria-label': 'Homework link'});
+    link.replaceChildren(field, location.protocol === 'file:' ? h('p', {class: 'warn'}, 'You opened this app from a file, so this link works only on this computer. Use the published website to send links.') : '');
+    field.select();
+    try { await navigator.clipboard.writeText(url); toast('Link copied.'); } catch { toast('Select the link and copy it.'); }
+  };
+  paint();
+  return [h('h2', {}, 'Homework link'), h('p', {}, 'Choose what to practice, then send the link. It holds only sounds and steps, with no names or results.'),
+    code ? h('p', {class: 'warn'}, 'That homework link has nothing this app recognizes. Ask for a new one.') : null,
+    h('section', {class: 'card'}, h('div', {class: 'row'}, sound, step, h('button', {type: 'button', onclick: addItem}, '+ Add')), shown,
+      h('button', {type: 'button', class: 'btn', onclick: make}, 'Copy link'), link)];
 }
 
 /* 1.2.0 NEW: source credit under each group of tips */
@@ -1011,9 +1184,11 @@ function pageHome() {
       last ? h('a', {class: 'btn light', href: '#/sound/' + last.id + '/' + last.stage}, 'Continue ' + soundName(BY[last.id]) + ' · step ' + (STAGE_IDS.indexOf(last.stage) + 1) + ' ›')
            : h('a', {class: 'btn light', href: '#/screen'}, 'Start with a screening ›')),
     t.tries ? h('div', {class: 'stats'}, [[t.streak, 'day streak'], [t.days, 'practice days'], [t.tries, 'tries']].map(([v, l]) => h('div', {}, h('b', {}, String(v)), h('small', {}, l)))) : null,
+    db.plan.length ? h('section', {class: 'card'}, h('h3', {}, 'Your homework'), planList(db.plan),
+      h('button', {type: 'button', onclick: () => { if (confirm('Remove the homework list from this device?')) { update(d => { d.plan = []; }); route(); } }}, 'Remove homework')) : null,
     miss.length ? h('section', {class: 'card'}, h('h3', {}, 'From your screening'), h('div', {class: 'grid'}, miss.slice(0, 12).map(soundLink))) : null,
     h('div', {class: 'actions'}, action('#/screen', '📝', 'Screening', 'Find hard sounds'), action('#/finder', '🔍', 'Problem finder', 'Pick what you hear'),
-      action('#/sounds', '🔤', 'All sounds', S.length + ' sounds and blends'), action('#/tips', '💡', 'Teaching tips', 'From published SLP sources'), action('#/safety', '🛟', 'Safety', 'When to get help')),
+      action('#/sounds', '🔤', 'All sounds', S.length + ' sounds and blends'), action('#/tips', '💡', 'Teaching tips', 'From published SLP sources'), action('#/game', '👥', 'Two-player game', 'Can a listener tell?'), action('#/plan', '🔗', 'Homework link', 'Send practice'), action('#/safety', '🛟', 'Safety', 'When to get help')),
     h('p', {class: 'warn'}, 'Education and practice aid only. It does not diagnose and does not replace a licensed speech-language pathologist. Sudden slurred or lost speech is an emergency: call your emergency number now.')];
 }
 function pageSounds() {
@@ -1080,6 +1255,7 @@ function stepPanel(id, stage) {
       i < 9 ? h('a', {class: 'btn', href: go(i + 1)}, 'Next step ›') : h('a', {class: 'btn', href: '#/sounds'}, 'Choose next sound ›'))];
 }
 function pageSound(id, stage) {
+  cue = 'i';
   const s = BY[id], n = S.indexOf(s);
   const title = s.parts ? s.label + ' blend  /' + s.ipa + '/' : '/' + s.ipa + '/ as in "' + s.key + '"';
   return [h('div', {class: 'row between noprint pager'},
@@ -1091,6 +1267,10 @@ function pageSound(id, stage) {
 function pageProgress() {
   const msg = h('p', {role: 'status'});
   const ids = Object.keys(db.tries);
+  const chart = h('div'), shownId = ids.includes(db.last?.id) ? db.last.id : ids[0]; // 1.5.0 NEW: trend per sound
+  if (shownId) chart.append(trendChart(shownId));
+  const chooser = ids.length ? h('section', {class: 'card'}, h('h3', {}, 'Accuracy trend'), h('label', {}, 'Sound ',
+    h('select', {onchange: e => chart.replaceChildren(trendChart(e.target.value))}, ids.map(i => h('option', {value: i, selected: i === shownId}, BY[i].label + ' (' + BY[i].key + ')')))), chart) : null;
   const file = h('input', {type: 'file', accept: 'application/json,.json', 'aria-label': 'Import backup', onchange: async e => {
     const f = e.target.files[0]; if (!f) return;
     try {
@@ -1111,6 +1291,7 @@ function pageProgress() {
       const t = all.reduce((a, r) => a + r.t, 0), c = all.reduce((a, r) => a + r.c, 0);
       return h('tr', {}, h('td', {}, h('a', {href: '#/sound/' + id + '/home'}, BY[id].label + ' (' + BY[id].key + ')')), h('td', {}, String(t)), h('td', {}, t ? Math.round(100 * c / t) + '%' : '—'), h('td', {}, SCORED.filter(k => stats(id, k).mastered).length + ' / ' + SCORED.length));
     })) : h('p', {}, 'No practice recorded yet.'),
+    chooser,
     h('div', {class: 'row'},
       h('button', {type: 'button', onclick: () => {
         const u = URL.createObjectURL(new Blob([JSON.stringify(db)], {type: 'application/json'}));
@@ -1138,7 +1319,7 @@ function route(event) {
   let parts = location.hash.replace(/^#\/?/, '').split('/');
   try { parts = parts.map(decodeURIComponent); } catch { parts = ['home']; }
   const [page, a, b] = parts;
-  const pages = {home: pageHome, sounds: pageSounds, finder: pageFinder, screen: pageScreen, progress: pageProgress, safety: pageSafety, tips: pageTips};
+  const pages = {home: pageHome, sounds: pageSounds, finder: pageFinder, screen: pageScreen, progress: pageProgress, safety: pageSafety, tips: pageTips, game: pageGame, plan: pagePlan};
   const isSound = page === 'sound' && Object.hasOwn(BY, a), stage = STAGE_IDS.includes(b) ? b : 'ready';
   const key = isSound ? 'sound/' + a : page + '/' + (a || '');
   document.querySelectorAll('.tabs a').forEach(l => l.toggleAttribute('data-on', l.hash === '#/' + (isSound ? 'sounds' : page || 'home')));
@@ -1152,10 +1333,10 @@ function route(event) {
   let nodes;
   if (isSound) nodes = pageSound(a, stage);
   else if (page === 'search' && a) nodes = pageSearch(a.slice(0, 40));
-  else nodes = (Object.hasOwn(pages, page) ? pages[page] : pageHome)();
+  else nodes = (Object.hasOwn(pages, page) ? pages[page] : pageHome)(a);
   $('main').replaceChildren(...nodes.flat(Infinity).filter(Boolean));
   const title = $('main').querySelector('h2');
-  document.title = (title ? title.textContent + ' · ' : '') + 'Speech Sound Studio v1.4.0';
+  document.title = (title ? title.textContent + ' · ' : '') + 'Speech Sound Studio v1.5.0';
   if (event) { scrollTo(0, 0); title?.setAttribute('tabindex', '-1'); title?.focus({preventScroll: true}); }
   shown = key;
   showStep();
@@ -1167,7 +1348,7 @@ function showStep() {
 }
 addEventListener('keydown', e => {
   if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input,select,textarea')) return;
-  const b = document.querySelector('#panel [data-key="' + (/^[gnu]$/i.test(e.key) ? e.key.toLowerCase() : '') + '"]');
+  const b = document.querySelector('#panel [data-key="' + (/^[gnu123]$/i.test(e.key) ? e.key.toLowerCase() : '') + '"]');
   if (b) { e.preventDefault(); b.click(); }
 });
 addEventListener('hashchange', route);
